@@ -28,21 +28,95 @@ export function saveVehicle(vehicle){return JSON.stringify(loadVehicle(vehicle))
 export function stepVehicle(vehicle,controls={},dt=1/60,environment={}){
   finite(dt,'dt');
   if(dt<=0||dt>0.1) throw new RangeError('dt must be in (0, 0.1]');
+  if(typeof environment?.canOccupy!=='function') throw new TypeError('vehicle world collision predicate required');
   const v=loadVehicle(vehicle),cfg=VEHICLE_PRESETS[v.type];
   const throttle=clamp(finite(controls.throttle??0,'throttle'),-1,1);
   const brake=clamp(finite(controls.brake??0,'brake'),0,1);
   const steer=clamp(finite(controls.steering??0,'steering'),-1,1);
   const active=v.health>0&&v.fuel>0;
   const drag=cfg.drag*v.speed*Math.abs(v.speed)+cfg.rolling*Math.sign(v.speed);
-  let speed=v.speed+((active?throttle*cfg.acceleration:0)-drag-brake*cfg.braking*Math.sign(v.speed))*dt;
+  // Braking is dissipative: it cannot accelerate a nearly stopped chassis
+  // backward through zero, even when throttle is held simultaneously.
+  const driven=v.speed+((active?throttle*cfg.acceleration:0)-drag)*dt;
+  const brakeDelta=brake*cfg.braking*dt;
+  let speed=Math.sign(driven)*Math.max(0,Math.abs(driven)-brakeDelta);
+  // Math.sign(negative) * 0 yields -0, which breaks strict state equality
+  // and can leak into deterministic snapshots after braking in reverse.
+  if(speed===0) speed=0;
   if(Math.sign(speed)!==Math.sign(v.speed)&&throttle===0) speed=0;
   if(Math.abs(speed)<0.02&&throttle===0) speed=0;
   speed=clamp(speed,-cfg.maxSpeed*.35,cfg.maxSpeed);
   const heading=angle(v.heading+Math.tan(steer*cfg.steering)*speed/cfg.wheelbase*dt);
   const candidate={x:v.position.x+Math.sin(heading)*speed*dt,y:v.position.y,z:v.position.z+Math.cos(heading)*speed*dt};
-  if(environment.canOccupy&&!environment.canOccupy(candidate,v)) speed=0;
+  // Sweep the chassis through nearby positions rather than testing only the
+  // endpoint: even a slow frame can cross a thin committed voxel obstacle.
+  // Keep the collision contract independent of render detail and camera LOD.
+  let blocked=false;
+  if(environment.canOccupy){
+    const dx=candidate.x-v.position.x,dz=candidate.z-v.position.z;
+    const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/0.25));
+    for(let i=1;i<=steps;i++){
+      const t=i/steps;
+      if(!environment.canOccupy({x:v.position.x+dx*t,y:v.position.y,z:v.position.z+dz*t},{...v,heading:angle(v.heading+angle(heading-v.heading)*t)})){
+        blocked=true;break;
+      }
+    }
+  }
+  if(blocked) speed=0;
   else v.position=candidate;
-  v.heading=heading;v.speed=speed;
+  // A rejected sweep must not commit its final orientation: the chassis could
+  // rotate into the same wall that stopped translation.
+  v.heading=blocked?v.heading:heading;v.speed=speed;
   if(active) v.fuel=Math.max(0,v.fuel-Math.abs(throttle)*dt*.002);
   return v;
+}
+
+/**
+ * Bounded fixed-step adapter for a frame scheduler. The caller owns accumulator
+ * state so world/player/vehicle clocks can share a single fixed simulation rate.
+ * Excess wall-clock time is deliberately discarded instead of causing an
+ * unbounded catch-up spiral after a tab suspension or Android backgrounding.
+ * No visual-detail input changes the simulation step.
+ */
+export function advanceVehicleFrame(vehicle,controls,frameSeconds,environment={},clock={remainder:0},options={}){
+  finite(frameSeconds,'frameSeconds');
+  if(frameSeconds<0) throw new RangeError('frameSeconds must be nonnegative');
+  const step=options.step??1/60;
+  const maxSteps=options.maxSteps??4;
+  finite(step,'step');
+  if(step<=0||step>0.1) throw new RangeError('step must be in (0, 0.1]');
+  if(!Number.isInteger(maxSteps)||maxSteps<1||maxSteps>16) throw new RangeError('maxSteps must be an integer from 1 to 16');
+  // Validate the mandatory world adapter even on frames with zero physics steps.
+  // Otherwise a paused/low-delta frame can hide a disconnected collision source.
+  if(environment.requireCollision !== undefined && typeof environment.requireCollision !== 'boolean') {
+    throw new TypeError('requireCollision must be a boolean');
+  }
+  if(environment.groundHeightAt !== undefined && typeof environment.groundHeightAt !== 'function') throw new TypeError('groundHeightAt must be a function');
+  if(environment.groundHeightAt && typeof environment.canOccupy !== 'function') throw new TypeError('groundHeightAt requires a canonical world collision adapter');
+  if(environment.maxGroundStep !== undefined && (!Number.isFinite(environment.maxGroundStep)||environment.maxGroundStep<0)) throw new RangeError('maxGroundStep must be finite and nonnegative');
+  if(environment.canOccupy !== undefined && typeof environment.canOccupy !== 'function') {
+    throw new TypeError('canOccupy must be a function');
+  }
+  if(environment.requireCollision === true && typeof environment.canOccupy !== 'function') {
+    throw new TypeError('A canonical world collision adapter is required');
+  }
+  const previous=finite(clock.remainder??0,'remainder');
+  if(previous<0||previous>=step) throw new RangeError('remainder must be in [0, step)');
+  const accumulated=Math.min(previous+frameSeconds,step*maxSteps);
+  const steps=Math.min(maxSteps,Math.floor((accumulated+step*1e-9)/step));
+  let next=vehicle;
+  let collisionQueries=0;
+  let groundSupportQueries=0;
+  const measuredEnvironment={...environment};
+  if(typeof environment.canOccupy==='function') measuredEnvironment.canOccupy=(position,body)=>{
+    collisionQueries++;
+    return environment.canOccupy(position,body);
+  };
+  if(typeof environment.groundHeightAt==='function') measuredEnvironment.groundHeightAt=(position,body)=>{
+    groundSupportQueries++;
+    return environment.groundHeightAt(position,body);
+  };
+  for(let i=0;i<steps;i++) next=stepVehicle(next,controls,step,measuredEnvironment);
+  const remainder=Math.max(0,Math.min(step*(1-1e-9),accumulated-steps*step));
+  return {vehicle:next,clock:{remainder},steps,collisionQueries,groundSupportQueries,droppedSeconds:Math.max(0,previous+frameSeconds-accumulated)};
 }
