@@ -118,9 +118,6 @@ try{
   return true;
  })()`);
  assert.equal(await evalPage('document.getElementById("city-look-knob").style.transform'),'','right thumbstick must recenter after release');
- await request('Emulation.setDeviceMetricsOverride',{width:412,height:915,deviceScaleFactor:2,mobile:true});
- await request('Emulation.setTouchEmulationEnabled',{enabled:false});
-
  if(view.gl){
   assert.equal(view.hidden,false,'first person is default when WebGL works');
   assert.equal(await evalPage('document.getElementById("city-jump").hidden'),false,'mobile jump must be visible in first person');
@@ -168,6 +165,9 @@ try{
   assert.ok(aligned,'touch-look correction must converge to the fortress approach heading');
   const restoredYaw=await evalPage('Number(document.getElementById("city-voxel-status").dataset.lookYaw)');
   assert.ok(Math.abs(yawDelta(restoredYaw,firstYaw))<.06,'fortress traversal must start on its original approach heading');
+ await request('Emulation.setDeviceMetricsOverride',{width:412,height:915,deviceScaleFactor:2,mobile:true});
+ await request('Emulation.setTouchEmulationEnabled',{enabled:false});
+
   console.log('Terrain traversal heading '+JSON.stringify({firstYaw,restoredYaw,traversalStart}));
   await request('Input.dispatchKeyEvent',{type:'keyDown',key:'w',code:'KeyW',windowsVirtualKeyCode:87});
   try{

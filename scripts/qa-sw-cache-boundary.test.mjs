@@ -12,21 +12,21 @@ function harness(){
   async open(name){if(!store.has(name))store.set(name,new Set());return {async addAll(urls){urls.forEach(url=>store.get(name).add(url));}};},
   async keys(){return [...store.keys()];},
   async delete(name){return store.delete(name);},
-  async match(req){const url=typeof req==='string'?req:req.url;return [...store.values()].some(set=>set.has(url))?{cached:true,url}:undefined;}
+  async match(req){const url=typeof req==='string'?req:req.url;return [...store.values()].some(set=>set.has(url))?new Response(url):undefined;}
  };
  const self={location:{origin:'https://example.test'},registration:{scope},clients:{claim:async()=>{}},addEventListener:(type,fn)=>handlers.set(type,fn)};
  let networkAvailable=true;
  const fetch=async request=>{requests.push(request.url);if(!networkAvailable)throw new Error('offline');return {network:true};};
- vm.runInNewContext(source,{self,caches,fetch,URL});
+ vm.runInNewContext(source,{self,caches,fetch,URL,Response,Headers});
  async function dispatch(type,request){let task;const event={request,waitUntil:p=>task=p,respondWith:p=>task=p};handlers.get(type)(event);return task&&await task;}
  return {dispatch,store,requests,setNetworkAvailable(value){networkAvailable=value;}};
 }
-test('worker shell cache remains bounded and excludes gameplay, wallet and token assets',async()=>{
+test('worker shell cache remains bounded and includes Solo and excludes wallet and token assets',async()=>{
  const h=harness();await h.dispatch('install');
  const all=[...h.store.values()].flatMap(set=>[...set]);
- assert.equal(all.length,4);
+ assert.equal(all.length,16);
  assert.ok(all.every(url=>url.startsWith(scope)));
- assert.ok(all.every(url=>!/(city[.]html|city[.]js|wallet|token|api|reward)/i.test(url)));
+ assert.ok(all.every(url=>!/(city[.]js|wallet|token|api|reward)/i.test(url)));
 });
 test('worker does not intercept wallet, API or cross-origin requests',async()=>{
  const h=harness();await h.dispatch('install');
@@ -43,13 +43,14 @@ test('worker removes obsolete owned caches without deleting unrelated caches',as
  assert.equal(h.store.has('other-app'),true);
 });
 
-test('offline navigation currently returns notice, not a playable Solo bootstrap (release blocker)',async()=>{
+test('offline Solo navigation restricts scripts and disables network connections',async()=>{
  const h=harness();await h.dispatch('install');h.setNetworkAvailable(false);
  const response=await h.dispatch('fetch',{url:scope+'city.html?terrain=1',method:'GET',mode:'navigate'});
- assert.equal(response?.cached,true);
- assert.equal(response?.url,scope+'offline.html');
- // This test records CURRENT behavior; release acceptance must replace this
- // expectation with the canonical playable Solo entry and persisted interaction.
+ assert.equal(response.status,200);
+ const policy=response.headers.get('content-security-policy');
+ assert.ok(policy.includes('city-terrain-mode.js'));
+ assert.ok(policy.includes("connect-src 'none'"));
+ assert.ok(!policy.includes('wallet-mobile.js'));
 });
 
 test('non-GET navigation and unlisted same-origin assets bypass service-worker interception',async()=>{

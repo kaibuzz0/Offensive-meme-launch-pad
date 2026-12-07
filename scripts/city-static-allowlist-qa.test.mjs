@@ -19,7 +19,7 @@ test('static serving remains allowlisted and never exposes repository secrets', 
   }
   const homepage=await fetch(base+'/');
   assert.equal(homepage.status,200);
-  assert.match(homepage.headers.get('content-type')||'',/text\\/html/);
+  assert.match(homepage.headers.get('content-type')||'',/text\/html/);
   assert.equal(homepage.headers.get('x-content-type-options'),'nosniff');
   const head=await fetch(base+'/city.html',{method:'HEAD'});
   assert.equal(head.status,200);

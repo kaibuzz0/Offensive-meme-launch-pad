@@ -72,7 +72,7 @@
   // A temporarily unloaded gate index must not abort a teleport or frame.
   function gateClear(x,y,z){
    if(!world.gateRoad)return true;
-   if(typeof world.gateRoad.obstructs!=='function')return false;
+   if(typeof world.gateRoad.obstructs!=='function')return Array.isArray(world.gateRoad.parts);
    try{return world.gateRoad.obstructs(x,y,z,world.PLAYER_HEIGHT,RADIUS)===false;}
    catch(_error){return false;}
   }
@@ -88,17 +88,14 @@
    return blocked;
   }
   function structureBlocks(x,y,z){
-   if(world.gateRoad?.obstructs===undefined)return false;
-   if(typeof world.gateRoad.obstructs!=='function')throw new TypeError('gateRoad.obstructs must be a function');
-   if(work)work.structuralQueries++;
-   const blocked=world.gateRoad.obstructs(x,y,z,world.PLAYER_HEIGHT,RADIUS);
-   if(typeof blocked!=='boolean')throw new TypeError('gateRoad.obstructs must return a boolean');
-   return blocked;
+   if(work && world.gateRoad)work.structuralQueries++;
+   return !gateClear(x,y,z)||!structureClear(x,y,z);
   }
   function teleport(x,z,referenceY=Infinity){
    // A save restore or fast-travel destination must obey the same static
    // collision footprint as walking. Reject invalid destinations atomically.
-   const floor=floorAt(x,z,referenceY);
+   const base=floorAt(x,z,referenceY);
+   const floor=base===null?null:Math.max(base,Number.isFinite(referenceY)?roofSupportAt(x,referenceY,z):-Infinity);
    if(floor===null||!Number.isFinite(floor))return false;
    if(structureBlocks(x,floor,z))return false;
    if(editBlocks(x,floor,z))return false;
@@ -116,6 +113,7 @@
   function moveAxis(axis,delta){
    // Sweep in quarter-voxel increments so a fast mobile frame cannot tunnel
    // through a one-cell wall or cave boundary between endpoint samples.
+   if(delta===0)return false;
    const segments=Math.max(1,Math.ceil(Math.abs(delta)/.25));
    const part=delta/segments;
    let moved=false;
@@ -125,15 +123,13 @@
     const nz=axis==='z'?state.z+part:state.z;
     const floor=floorAt(nx,nz,state.y);
     if(floor===null)break;
-    if(structureBlocks(nx,Math.max(state.y,floor),nz))break;
-    if(editBlocks(nx,Math.max(state.y,floor),nz))break;
     const climb=floor-state.y;
     if(climb>(state.grounded?MAX_STEP:.18))break;
     // Airborne motion stays at the current feet height; only a grounded
     // step-up occupies the raised floor. Use the same candidate pose for
     // structural and cave collision queries.
     const proposedY=state.grounded?Math.max(state.y,floor):state.y;
-    if(world.gateRoad?.obstructs(nx,proposedY,nz,world.PLAYER_HEIGHT,RADIUS))break;
+    if(structureBlocks(nx,proposedY,nz)||editBlocks(nx,proposedY,nz))break;
     // Sample the proposed elevated feet position across the capsule radius.
     // A gallery with a
     // solid roof must fit the entire player before entering it laterally.
@@ -299,7 +295,7 @@
    const terrainFloor=floorAt(state.x,state.z,state.y);
    const floor=terrainFloor===null?null:Math.max(terrainFloor,roofSupportAt(state.x,state.y,state.z));
    if(floor!==null&&state.y<=floor){state.y=floor;state.vy=0;state.grounded=true;}
-   else if(floor!==null&&state.y>floor+.01)state.grounded=false;
+   else if(floor!==null&&state.y>floor+.01&&!structuralLanding)state.grounded=false;
    const result=snapshot();
    failed=false;
    return result;

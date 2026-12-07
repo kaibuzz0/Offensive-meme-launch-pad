@@ -212,23 +212,17 @@
  function recoverPerspective(factory){
   let replacement=null;
   try{replacement=factory();}catch(err){status.dataset.rendererError=String(err?.message||err).slice(0,120);}
-  if(!replacement){
-   // A renderer allocation failure must not change the gameplay mode or
-   // discard the current world/player state. Retain the retry opportunity.
-   contextInterrupted=true;
-   status.textContent='3D renderer unavailable · retry rendering';
-   renderHint.textContent='Renderer unavailable · retry with the graphics control';
-   renderHint.hidden=false;
-   return false;
-  }
   const previous=perspective;
   perspective=replacement;
-  firstPerson=true;
-  // Keep listening for WebGL restoration while software fallback is active.
-  contextInterrupted=!!replacement.software&&contextInterrupted;
-  if(previous!==replacement)try{previous?.dispose();}catch{}
+  firstPerson=!!replacement;
+  try{previous?.dispose();}catch{}
   syncView();
-  return true;
+  if(!replacement){
+   status.textContent='3D unavailable · switch to 2D map';
+   renderHint.textContent='3D unavailable · use the 2D map control';
+   renderHint.hidden=false;
+  }
+  return !!replacement;
  }
  voxelCanvas.addEventListener('webglcontextlost',event=>{
   event.preventDefault();
@@ -237,6 +231,7 @@
  });
  voxelCanvas.addEventListener('webglcontextrestored',()=>{
   if(!contextInterrupted)return;
+  contextInterrupted=false;
   recoverPerspective(openPerspective);
  });
  function syncView(){
@@ -531,7 +526,7 @@
     player.yaw+=lookStick.x*dt*2.55;
     player.pitch=Math.max(-1.32,Math.min(1.32,player.pitch-lookStick.y*dt*1.95));
     if(physics){
-     const available=physicsAccumulator+elapsed;
+     const available=physicsAccumulator+(Number.isFinite(elapsed)?Math.max(0,elapsed):0);
      const budget=PHYSICS_STEP*MAX_PHYSICS_STEPS;
      physicsDroppedSeconds+=Math.max(0,available-budget);
      physicsAccumulator=Math.min(budget,available);
