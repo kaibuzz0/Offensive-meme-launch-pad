@@ -291,7 +291,8 @@
  }
  function claimSeal(){
   if(!running||paused||!firstPerson||atlas||!atGate()||sealClaimed)return;
-  sealClaimed=put(sealKey(),'1');
+  const saved=put(sealKey(),'1');
+  sealClaimed=saved&&get(sealKey())==='1';
   gateButton.textContent=sealClaimed?'Gate seal collected':'Save unavailable · retry';
  }
  gateButton.textContent='Claim gate seal';
@@ -305,6 +306,7 @@
  supplyButton.style.cssText='position:absolute;right:16px;bottom:104px;z-index:4;padding:12px 16px;background:#31462a;color:#f2ffcb;border:1px solid #b9d46c;border-radius:6px;min-height:48px';
  gateButton.insertAdjacentElement('afterend',supplyButton);
  const supplyKey=()=> 'meme-city-road-supplies-v1:'+seed;
+ let roadBuild=window.CityRoadBuilding?.create(seed,localStorage)||null;
  let suppliesClaimed=get(supplyKey())==='1';
  function atSupplies(){
   const cache=voxel?.gateRoad?.supplies;
@@ -314,11 +316,30 @@
  }
  function claimSupplies(){
   if(!running||paused||!firstPerson||atlas||!atSupplies()||suppliesClaimed)return;
-  suppliesClaimed=put(supplyKey(),'1');
-  supplyButton.textContent=suppliesClaimed?'8 supplies recovered':'Save unavailable · retry';
+  // Do not acknowledge an inventory pickup unless the legacy save can be read back.
+  // Preserve this record for the canonical journal migration; never delete it here.
+  const saved=put(supplyKey(),'1')&&get(supplyKey())==='1';
+  suppliesClaimed=saved;
+  supplyButton.textContent=saved?'8 supplies recovered':'Save unavailable · retry';
   updateHud();
  }
  supplyButton.addEventListener('click',claimSupplies);
+ // A second tab may claim the same seed's cache while this tab is running.
+ // Refresh the visible action state rather than presenting a stale pickup.
+ window.addEventListener('storage',event=>{
+  if(event.storageArea!==window.localStorage)return;
+  if(event.key===sealKey()){
+   sealClaimed=get(sealKey())==='1';
+   gateButton.textContent=sealClaimed?'Gate seal collected':'Claim gate seal';
+   gateButton.disabled=sealClaimed;
+   return;
+  }
+  if(event.key!==supplyKey())return;
+  suppliesClaimed=get(supplyKey())==='1';
+  supplyButton.textContent=suppliesClaimed?'8 supplies recovered':'Collect 8 builder supplies';
+  supplyButton.hidden=suppliesClaimed||!atSupplies();
+  updateHud();
+ });
  function interactRoad(){if(atGate()&&!sealClaimed)claimSeal();else claimSupplies();}
  // Right-hand look control uses its own pointer capture independently of
  // the left movement thumbstick, including simultaneous multi-touch input.
@@ -377,13 +398,23 @@
   put(POS+seed,JSON.stringify({version:world.version,seed,x:player.x,y:player.y,yaw:player.yaw,pitch:player.pitch,vertical}));
  }
  function spawnNewWorld(){
-  savePosition();seed=randomSeed();put(KEY,seed);
+  savePosition();
+  const nextSeed=randomSeed();
+  // Never switch the active world when its seed cannot be restored on reload.
+  if(!put(KEY,nextSeed)||get(KEY)!==nextSeed){
+   // A silent/partial storage write must not strand the previous world.
+   put(KEY,seed);
+   window.alert('Unable to save the new world seed. Your current world is unchanged.');
+   return;
+  }
+  seed=nextSeed;
   world=engine.createTerrain(seed,definitions);
   voxel=voxelApi?.createVoxelWorld(world)||null;
   player=restore();
   resetVoxel();
   sealClaimed=get(sealKey())==='1';gateButton.textContent=sealClaimed?'Gate seal collected':'Claim gate seal';
   suppliesClaimed=get(supplyKey())==='1';supplyButton.textContent=suppliesClaimed?'8 supplies recovered':'Collect 8 builder supplies';
+  roadBuild=window.CityRoadBuilding?.create(seed,localStorage)||null;
   lastSave=0;atlas=false;updateHud();
  }
  const button=document.createElement('button');
@@ -417,7 +448,8 @@
   const distance=road?Math.hypot(road.gateX-player.x,road.gateZ-player.y):Infinity;
   $('#district').textContent=distance<65?(sealClaimed?'FORTRESS ROAD · SEAL COLLECTED':'FORTRESS GATE · '+Math.round(distance*.25)+' m'):current?.name?.toUpperCase()||'GENERATING';
   $('#save-state').textContent='Terrain world seed '+seed.slice(0,12)+'… · gate '+(sealClaimed?'claimed':'open')+' · builder supplies '+(suppliesClaimed?'8':'0')+'/8 · local save';
-  $('#population').textContent='Fortress Road · '+(suppliesClaimed?'8 supplies saved':'roadside supplies ahead');
+  $('#population').textContent='Fortress Road · '+(roadBuild?.placed?'workbench built':suppliesClaimed?'8 supplies ready to build':'roadside supplies ahead');
+  $('#save-state').textContent+=(roadBuild?.placed?' · workbench built':'')+(roadBuild?.crafted?' · torch crafted':'');
  }
  function resize(){
   const rect=canvas.getBoundingClientRect();
@@ -477,6 +509,9 @@
   if(keys.has('s')||keys.has('ArrowDown')||held.has('down'))y+=1;
   const mag=Math.hypot(x,y);return mag>1?{x:x/mag,y:y/mag}:{x,y};
  }
+ // Single bounded physics clock; rendering quality never changes collision timing.
+ const PHYSICS_STEP=1/60,MAX_PHYSICS_STEPS=4;
+ let physicsAccumulator=0,physicsDroppedSeconds=0,physicsPeakWorkMs=0;
  function frame(t){
   // RAF timestamps can predate a start/resume event that reset `last`.
   // Keep the shared physics step finite and nonnegative on either renderer.
@@ -491,15 +526,43 @@
     player.yaw+=lookStick.x*dt*2.55;
     player.pitch=Math.max(-1.32,Math.min(1.32,player.pitch-lookStick.y*dt*1.95));
     if(physics){
-     const position=physics.tick({right:move.x,forward:-move.y,yaw:player.yaw,
-      jump:keys.has(' ')||jumpHeld||jumpQueued},dt);
-     jumpQueued=false;
+     const available=physicsAccumulator+(Number.isFinite(elapsed)?Math.max(0,elapsed):0);
+     const budget=PHYSICS_STEP*MAX_PHYSICS_STEPS;
+     physicsDroppedSeconds+=Math.max(0,available-budget);
+     physicsAccumulator=Math.min(budget,available);
+     const input={right:move.x,forward:-move.y,yaw:player.yaw,
+      jump:keys.has(' ')||jumpHeld||jumpQueued};
+     let steps=0;
+     const workStart=performance.now();
+     while(physicsAccumulator+1e-9>=PHYSICS_STEP&&steps<MAX_PHYSICS_STEPS){
+      physics.tick(input,PHYSICS_STEP);
+      physicsAccumulator=Math.max(0,physicsAccumulator-PHYSICS_STEP);
+      if(jumpQueued){jumpQueued=false;input.jump=keys.has(' ')||jumpHeld;}
+      steps++;
+     }
+     const workMs=performance.now()-workStart;
+     physicsPeakWorkMs=Math.max(physicsPeakWorkMs,workMs);
+     const position=physics.snapshot();
      player.x=position.x;player.y=position.z;
+     status.dataset.physicsSteps=String(steps);
+     status.dataset.physicsWorkMs=workMs.toFixed(3);
+     status.dataset.physicsPeakWorkMs=physicsPeakWorkMs.toFixed(3);
+     status.dataset.physicsDroppedMs=(physicsDroppedSeconds*1000).toFixed(1);
+     status.dataset.physicsActiveBodies='1';
+     status.dataset.physicsUnavailable='false';
     }else{
-     const nx=player.x+move.x*dt*5,nz=player.y+move.y*dt*5;
-     if(Math.abs(nx)<999900&&Math.abs(nz)<999900){player.x=nx;player.y=nz;}
+     // Never fall back to uncollided movement when the world controller fails.
+     physicsAccumulator=0;
+     status.dataset.physicsSteps='0';
+     status.dataset.physicsActiveBodies='0';
+     status.dataset.physicsUnavailable='true';
+     renderHint.hidden=false;
+     renderHint.textContent='Movement unavailable · reload to restore world physics';
     }
-   }else{player.x+=move.x*dt*5;player.y+=move.y*dt*5;}
+   }else{
+    // Atlas is a read-only view, not a second collision-free controller.
+    physicsAccumulator=0;status.dataset.physicsSteps='0';
+   }
    status.dataset.worldX=String(player.x);status.dataset.worldZ=String(player.y);
    status.dataset.lookYaw=String(player.yaw);status.dataset.lookPitch=String(player.pitch);
    status.dataset.inputForward=String(move.y);status.dataset.keyCount=String(keys.size);
@@ -551,7 +614,7 @@
     }
    }else drawWorld(size.w,size.h);
    if(t-lastSave>1100){lastSave=t;savePosition();updateHud();}
-  }
+  }else{physicsAccumulator=0;status.dataset.physicsSteps='0';}
   requestAnimationFrame(frame);
  }
  $('#pause-toggle').addEventListener('click',()=>{paused=!paused;$('#pause-toggle').textContent=paused?'▶ Resume':'Ⅱ Pause';});
@@ -578,9 +641,9 @@
   keys.add(e.key.length===1?e.key.toLowerCase():e.key);
  });
  window.addEventListener('keyup',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;if(keys.delete(key))savePosition();});
- window.addEventListener('blur',()=>{keys.clear();held.clear();stick.x=0;stick.y=0;lookStick.x=lookStick.y=0;lookPointerId=null;lookKnob.style.transform='';jumpHeld=false;jumpQueued=false;savePosition();});
+ window.addEventListener('blur',()=>{physicsAccumulator=0;keys.clear();held.clear();stick.x=0;stick.y=0;lookStick.x=lookStick.y=0;lookPointerId=null;lookKnob.style.transform='';jumpHeld=false;jumpQueued=false;savePosition();});
  window.addEventListener('pagehide',savePosition);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){physicsAccumulator=0;savePosition();}});
  for(const b of document.querySelectorAll('[data-move]')){
   const dir=b.dataset.move;
   b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(dir);b.setPointerCapture?.(e.pointerId);});
@@ -602,7 +665,7 @@
  joystick.addEventListener('pointercancel',releaseStick);
  joystick.addEventListener('lostpointercapture',releaseStick);
  start.addEventListener('click',()=>{
-  intro.hidden=true;intro.style.display='none';running=true;last=performance.now();resize();updateHud();syncView();canvas.focus();
+  intro.hidden=true;intro.style.display='none';running=true;physicsAccumulator=0;last=performance.now();resize();updateHud();syncView();canvas.focus();
  });
  updateHud();requestAnimationFrame(frame);
 })();

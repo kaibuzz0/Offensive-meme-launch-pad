@@ -175,6 +175,7 @@ test('seeded fortress pieces clip into every intersecting chunk without seam gap
     assert.equal(matching.length,1,'each touched chunk owns exactly one fragment');
     const q=matching[0];
     assert.equal(q.structureId,'starter-fortress:'+w.seed);
+    assert.equal(q.fragmentId,'starter-gate:'+w.seed+':'+i+':'+cx+':'+cz,'fragments have unique render identities while sharing a source ID');
     assert.ok(q.x>=cx*16&&q.x+q.w<=cx*16+16+1e-8);
     assert.ok(q.z>=cz*16&&q.z+q.d<=cz*16+16+1e-8);
     fragments.push(q);
@@ -210,14 +211,150 @@ test('fortress roadside foliage follows the local biome and avoids unsafe slopes
   for(let t=4;t<=28;t+=8)for(const side of [-1,1]){
    const x=road.x+side*8,z=road.z+t;
    const col=w.surfaceAt(x,z),plant=w.featureAt(x,z);
-   if(col.water||col.mouth||col.slope>18){
-    assert.equal(plant,null);
+   // Decorative roadside planting must yield to the actual fortress collision
+   // footprint, including tower and wall overhangs outside the graded road.
+   const blocked=w.gateRoad.foundation(x,z)||
+    w.gateRoad.obstructs(x+.5,col.height+1,z+.5,20,.5);
+   if(blocked||col.water||col.mouth||col.slope>18){
+    assert.equal(plant,null,'blocked or unsafe roadside tiles cannot grow foliage');
     continue;
    }
    const expected=col.group==='desert'||col.group==='salt'?'cactus':
     col.group==='fungal'?'mushroom':col.group==='tropical'?'palm':
     ['evergreen','tundra','alpine'].includes(col.group)?'pine':'tree';
    assert.equal(plant?.type,expected);
+  }
+ }
+});
+
+test('roadside wildlife has one deterministic chunk owner and safe terrain footing',()=>{
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
+  const world=create(seed),road=world.gateRoad;
+  const x=road.x+3,z=road.z+22,cx=Math.floor(x/16),cz=Math.floor(z/16);
+  const actors=world.chunkAt(cx,cz).npc;
+  assert.equal(actors.length,1);
+  const actor=actors[0];
+  assert.equal(actor.id,'wildlife:'+world.seed+':fortress-road:0');
+  assert.equal(actor.species,'fox');
+  assert.equal(actor.kind,'wildlife','shared actor renderer dispatches on kind');
+  assert.equal(actor.y,world.surfaceAt(x,z).height+1);
+  assert.equal(world.surfaceAt(x,z).water,false);
+  assert.deepEqual(plain(actors),plain(create(seed).chunkAt(cx,cz).npc));
+  for(const [dx,dz] of [[-1,0],[1,0],[0,-1],[0,1]])
+   assert.equal(world.chunkAt(cx+dx,cz+dz).npc.filter(a=>a.id===actor.id).length,0);
+ }
+});
+
+test('roadside wildlife descriptors remain bounded, immutable and seed-isolated',()=>{
+ const ids=new Set();
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
+  const w=create(seed),x=w.gateRoad.x+3,z=w.gateRoad.z+22;
+  const cx=Math.floor(x/w.CHUNK_SIZE),cz=Math.floor(z/w.CHUNK_SIZE);
+  const actor=w.chunkAt(cx,cz).npc[0];
+  assert.ok(Object.isFrozen(actor),'generated actor definition must be immutable');
+  assert.ok(Object.isFrozen(w.chunkAt(cx,cz).npc),'chunk population must be immutable');
+  for(const key of ['x','y','z','homeX','homeZ','range'])
+   assert.ok(Number.isFinite(actor[key]),key+' must be finite');
+  assert.ok(actor.range>0&&actor.range<=8,'bounded home radius');
+  assert.equal(actor.worldgenVersion,1);
+  assert.equal(actor.homeX,actor.x);
+  assert.equal(actor.homeZ,actor.z);
+  assert.equal(ids.has(actor.id),false,'different world seeds must not share persistence IDs');
+  ids.add(actor.id);
+  const repeat=w.chunkAt(cx,cz).npc[0];
+  assert.strictEqual(actor,repeat,'chunk reload reuses the same immutable actor descriptor');
+  assert.deepEqual(plain(actor),plain(repeat),'unloading/reloading a chunk must not reroll actors');
+ }
+});
+
+test('nearby actor queries reuse canonical chunk identities without allocating terrain chunks',()=>{
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
+  const w=create(seed),x=w.gateRoad.x+3,z=w.gateRoad.z+22;
+  const cx=Math.floor(x/w.CHUNK_SIZE),cz=Math.floor(z/w.CHUNK_SIZE);
+  const actor=w.chunkAt(cx,cz).npc[0];
+  const near=w.actorsNear(x,z,0);
+  assert.ok(near.includes(actor),'nearby queries must include the canonical actor descriptor');
+  assert.strictEqual(near.find(candidate=>candidate.id===actor.id),actor,'nearby actor identity must match chunk ownership');
+  assert.strictEqual(w.actorById(actor.id),actor);
+  assert.equal(w.actorById('retired:actor'),null);
+  assert.equal(w.actorById(null),null);
+  assert.equal(w.actorsNear(x+20,z,5).length,0);
+  assert.equal(w.actorsNear(x,z,-1).length,0);
+  assert.equal(w.actorsNear(NaN,z,5).length,0);
+  assert.equal(w.actorsNear(x,z,Infinity).length,0);
+ }
+});
+
+
+test('actor lookup does not materialize terrain chunks or grow cached terrain on distant queries',()=>{
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
+  const w=create(seed),x=w.gateRoad.x+3,z=w.gateRoad.z+22;
+  const before=w.cacheSize(),caves=w.caveCacheSize();
+  for(let i=0;i<100;i++){
+   assert.equal(w.actorsNear(x+1000+i,z+1000,4).length,0);
+   assert.equal(w.actorById('unknown:'+i),null);
+  }
+  assert.equal(w.cacheSize(),before,'distant actor queries must not sample terrain');
+  assert.equal(w.caveCacheSize(),caves,'actor queries must not generate caves');
+  const actor=w.actorsNear(x,z,1)[0];
+  assert.ok(actor,'nearby actor must be discoverable without chunk materialization');
+  assert.strictEqual(w.actorById(actor.id),actor);
+ }
+});
+
+test('WebGL wildlife silhouette is generated only in its canonical near-detail chunk',()=>{
+ for(const seed of ['fortress-road','fortress-highlands']){
+  const world=create(seed),x=world.gateRoad.x+3,z=world.gateRoad.z+22;
+  const cx=Math.floor(x/16),cz=Math.floor(z/16);
+  assert.equal(world.chunkAt(cx,cz).npc.length,1);
+  const withoutActors={...world,chunkAt:(a,b)=>({...world.chunkAt(a,b),npc:[]})};
+  const withFox=ctx.CityVoxelRenderer.generateMesh(world,cx,cz,1);
+  const withoutFox=ctx.CityVoxelRenderer.generateMesh(withoutActors,cx,cz,1);
+  assert.ok(withFox.vertices>withoutFox.vertices,'fox must contribute visible WebGL triangles');
+  assert.equal(withFox.vertices-withoutFox.vertices,240,'fox geometry must remain bounded');
+  const far=ctx.CityVoxelRenderer.generateMesh(world,cx,cz,4);
+  const farWithout=ctx.CityVoxelRenderer.generateMesh(withoutActors,cx,cz,4);
+  assert.equal(far.vertices,farWithout.vertices,'distant LOD must not duplicate actor meshes');
+ }
+});
+
+
+test('lodge keeper placement uses an explicit stable floor instead of structure array order',()=>{
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow']){
+  const world=create(seed),floor=world.gateRoad.lodgeFloor;
+  assert.ok(floor&&Object.isFrozen(floor),'lodge floor must be a stable immutable landmark');
+  const actor=world.actorById('npc:'+world.seed+':roadside-lodge:keeper');
+  assert.ok(actor,'keeper remains discoverable by persistence identity');
+  assert.equal(actor.x,floor.x+4);
+  assert.equal(actor.z,floor.z+4);
+  assert.ok(actor.y>=floor.y+1,'keeper stands above the lodge floor');
+  assert.deepEqual(plain(floor),plain(create(seed).gateRoad.lodgeFloor));
+  assert.strictEqual(world.actorById(actor.id),actor);
+ }
+});
+
+test('roadside actor IDs survive cache churn and never duplicate across adjacent chunk snapshots',()=>{
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow']){
+  const world=create(seed);
+  const expected=['npc:'+world.seed+':roadside-lodge:keeper'];
+  const keeper=world.actorById(expected[0]);
+  assert.ok(keeper,'keeper must remain addressable without a loaded terrain chunk');
+  const fox=world.actorsNear(world.gateRoad.x+3,world.gateRoad.z+22,2).find(a=>a.species==='fox');
+  assert.ok(fox,'roadside wildlife must be discoverable');
+  const actors=[keeper,fox];
+  for(const actor of actors){
+   const cx=Math.floor(actor.x/world.CHUNK_SIZE),cz=Math.floor(actor.z/world.CHUNK_SIZE);
+   const owners=[];
+   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){
+    const chunk=world.chunkAt(cx+dx,cz+dz);
+    if(chunk.npc.some(candidate=>candidate.id===actor.id))owners.push([cx+dx,cz+dz]);
+   }
+   assert.deepEqual(owners,[[cx,cz]],'actor must belong to exactly one streamed chunk');
+  }
+  for(let i=0;i<64;i++)world.surfaceAt(1000+i*7,-1000-i*11);
+  for(const actor of actors){
+   assert.strictEqual(world.actorById(actor.id),actor,'cache churn must preserve actor identity');
+   assert.deepEqual(plain(world.actorById(actor.id)),plain(create(seed).actorById(actor.id)));
   }
  }
 });

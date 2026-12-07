@@ -7,6 +7,17 @@
 
 **Current baseline (source-level, not public acceptance):** The existing first-person route is `city.html?terrain=1`, with seeded biomes, quarter-meter voxel definitions, caves, WebGL and a bounded meshing pipeline. These features must be verified in the current running build rather than assumed from documentation. Keep existing saves and old URLs recoverable **during migration**, not as permanent separate editions.
 
+
+## Living-world terrain edit integration gate (2026-11-19; #45/#55/#56)
+
+**Source-level finding, not a shipped feature:** `city-terrain-mode.js` on main has no wildlife invalidation call, while draft PR #161 exposes `invalidateAtVoxel(x, z)` for the wildlife chunk cache. The integration owner must first establish which canonical gameplay path commits voxel edits; do not attach invalidation to a speculative UI click or a rejected edit. The current `city-terrain-mode.js` still describes a separate terrain mode and save; its retirement depends on the versioned migration and parity gate above.
+
+**Required shared edit event:** after a successful, durable terrain-edit transaction, publish the changed **world-space voxel X/Z** (including negative coordinates) to the active wildlife manager. Do not invalidate before ledger validation or after failed edits. For multi-voxel operations, deduplicate affected chunk keys and invalidate each exactly once; include adjacent chunks only if their actual habitat sampling footprint overlaps the edit. An unloaded chunk requires no eager generation: its next activation must sample the edited terrain. Retain immutable seeded population descriptors and separate mutable actor state. In multiplayer, accept only server-authorized edit commits.
+
+**Exact-head acceptance before merging #161:** (1) rejected edit leaves cached wildlife and terrain unchanged; (2) successful edit invalidates the affected chunk, preserving neighbor cache and stable actor IDs; (3) negative X/Z and chunk-boundary edits map correctly; (4) unload/re-enter and save/reload preserve the terrain edit and regenerate habitat from the edited column; (5) WebGL and compatibility renderer agree on actor positions, collisions and interactions; (6) homepage Play → fortress → wooded road → lodge demonstrates the same result with offline Solo. Run `npm test`, `npm run check`, desktop/mobile Chromium smoke and compare measured frame-time/cache budgets against #47/#57 baseline. Record PR head SHA and actual browser evidence; a green unit test is not a public release.
+
+**Ownership:** #48 publishes the committed edit/ledger event; #45/#55 consumes it and maintains population/cache invariants; #46 renders shared actor descriptors; #49 owns physical collisions; #43 resolves PR #161 dependency and migration order; #47/#57 validate exact-head parity and runtime budgets. No new dependency is justified for this event bridge.
+
 ## ChatGPT hourly development automations (GitHub research paused)
 
 **Scheduled GitHub-only research is paused by user request (November 6, 2026).** [`meme-city-council.yml`](../.github/workflows/meme-city-council.yml) is now **manual-dispatch only**, with no cron or automatic push trigger. The user's account currently supports five active **ChatGPT** scheduled tasks; those five hourly coding workstreams jointly own the 15 issues below, with launches staggered 12 minutes apart. Each ChatGPT run is instructed to implement code, update a scoped PR, and verify tests where connected execution tools permit. The old GitHub-only research scanner can still be invoked manually but is no longer a scheduled development task.
@@ -37,7 +48,16 @@ The workflow uses only `GITHUB_TOKEN` with `contents: read`, `pull-requests: rea
 
 The machine-readable source of role names, issue IDs, GitHub research queries, dependency edges and owner paths is [`DEVELOPMENT_COUNCIL.json`](DEVELOPMENT_COUNCIL.json).
 
-## Active release gate (2026-11-16; overrides historical stages below)
+
+## Release integration checkpoint — 2026-11-21 (source verified; not deployment acceptance)
+
+**Current delivery rung: A, blocked.** The main-branch `sw.js` precaches only `offline.html` and three icons, and navigation falls back to the offline information page. It does **not** establish wallet-free disconnected Solo. Do not mark offline Play accepted from static dependency audits or green unit tests. The existing overlapping offline-cache proposals (#201 and #228) must be reconciled into one bounded, version-consistent service-worker implementation; neither should be merged without exact-head browser evidence. Preserve the online Play path and original saves during this work.
+
+**Smallest cross-owner release batch:** #43 owns canonical homepage bootstrap, service-worker integration, save-migration sequencing and the PR merge queue. QA (#47/#57) inventories all game-entry scripts, dynamic imports, workers, CSS and assets; measures cached bytes and performs online install → network disconnect → homepage Play → first-person movement → interaction → save/reload → reconnect/update in desktop and emulated mobile Chromium, labeling physical Android separately. Physics (#49) verifies fortress-to-road traversal with shared collision. Living World (#45/#56) maintains stable seeded geometry/landmark identifiers. Sandbox (#48) verifies atomic pickup/workbench/place/reload with repeat-safe journal migration. Graphics (#46) verifies the *same* fortress, skyline, road and lit interior through accelerated and compatibility renderers and records startup/frame-time/draw/mesh impact. Flight (#53) remains gated on #52 shared seat/control/save, not a parallel scene.
+
+**Merge/retirement gate:** Confirm exact-head `npm test`, `npm run check`, original Solo regression, first-person Chromium, disconnected Solo, legacy-save migration/repeatability, renderer parity and live Pages homepage-to-game screenshots. A green PR without these required tests is not automatically eligible. Do not retire low/legacy entry URLs or public selectors until their old saves are preserved and their redirects are verified. Record separate states: implemented in PR, merged to main, deployed to Pages, and visually interacted with on the public URL. Existing research candidates in #44 take priority over duplicate searches; no new rendering dependency is approved without license and measured runtime review.
+
+## Active release gate (2026-11-16; historical checkpoint; newer release checkpoint above applies)
 
 The operative contract is [CANONICAL_GAME_RELEASE_CONTRACT.md](CANONICAL_GAME_RELEASE_CONTRACT.md). **Rung A is not yet visually accepted; do not treat Stage B/C descriptions below as permission to release parallel gameplay.** Current first complete route: homepage Play → wallet-free Solo → fortress/arch → wooded road → lit lodge/interior → pickup/workbench/place → reload. Preserve existing saves and public entry URLs until repeat-safe migration and WebGL/Canvas parity are proven. #43 owns entry, dependency review, release and deployment; #46 renderer and visual rig; #53 flight only after #52 shared vehicle seat/controller/save. #49 owns traversal and collision; #45/#56 own stable world/actor IDs; #48 owns the atomic item/edit ledger; #47/#57 own exact-head mobile/desktop Chromium and measured device budgets. Draft, failed, stacked or parity-unverified PRs are **not** merge candidates. In particular #168 depends on #157; #180 and #183 require fresh exact-head review; #161 remains draft. These PR observations are a 2026-11-16 checkpoint, not permanent statuses. No public visual acceptance or physical Android performance is asserted here.
 
@@ -47,7 +67,7 @@ The stages below are **historical workstream organization**, not the current rel
 
 **Stage A — protect and stabilize the engine (P0).** Owner 01 sequences and integrates; owners 02 and 05 assess dependencies and real Android performance; owners 07 and 15 harden 3D player/world physics and multiplayer state boundaries. Goal: stable first-person controller and consistent saved state under realistic movement and load.
 
-**Stage B — make the world interactive (P1).** Owners 03, 04 and 06 expand terrain realism, deterministic editable blocks, resources, crafting and building. Owner 14 establishes stealth and NPC entity interfaces. Goal: complete a seed-stable gameplay loop, not just a beautiful static map.
+**Stage B — make the canonical world interactive (P1).** Owners 03, 04 and 06 expand terrain realism, deterministic editable blocks, resources, crafting and building. Owner 14 establishes stealth and NPC entity interfaces. Goal: complete a seed-stable gameplay loop, not just a beautiful static map.
 
 **Stage C — feature modules (P2).** Owners 08–13 develop modular melee, guns/explosion gameplay, cars, planes, drones and wildlife. These should begin as independently testable simulations. They can be implemented in parallel but must not be attached to the playable world until the P0 interfaces and integration tests exist.
 
@@ -69,7 +89,7 @@ These are candidates, **not installed dependencies**. Confirm actual LICENSE fil
 
 1. **One world and backward compatibility.** No permanent parallel game editions. Preserve existing seeded biomes and prior save data; migrate Solo into the shared game while retaining wallet-free offline access. Redirect old URLs only after verified, recoverable migration and gameplay parity.
 2. **One responsibility per PR.** Each code-writing agent creates a separate workstream-specific branch and clearly documents the merge dependency. Avoid editing someone else's owner path without coordination through #43.
-3. **Always run tests first.** At minimum `npm test`, `npm run check`, and both the original-game and first-person Chromium browser smoke tests on the exact PR head.
+3. **Verify before merge.** Run `npm test`, `npm run check`, and canonical Play desktop/Android browser acceptance on the exact PR head; keep legacy-entry migration regression tests until redirects are verified. Distinguish emulator from physical Android evidence.
 4. **Security first.** Server authority for multiplayer inventories, damage, world edits and vehicle state; input validation; limit CPU/GPU/worker budgets; no credential or signing-key persistence in game saves.
 5. **Game-only weapons.** Guns, swords, knives, explosives and drones are fictional game mechanics, not real-world instructions.
 6. **No copyrighted code/assets without permission.** Only import code/assets after license review and attribution. Prefer original game materials and models.
@@ -82,6 +102,27 @@ These are candidates, **not installed dependencies**. Confirm actual LICENSE fil
 - ChatGPT owns five hourly scheduled automations covering all 15 workstreams, due to the active-task limit. These are distinct from the now manual-only GitHub scanner.
 - To start an eligible GitHub Copilot coding agent, open a numbered issue, choose **Assignees → Copilot**, and review its created PR. Availability depends on the repository and GitHub Copilot plan.
 - Pause research by disabling `meme-city-council.yml` in GitHub Actions or removing its scheduled trigger. Scheduled GitHub Actions runs are not precise real-time timers.
+
+
+## Release integration checkpoint — 2026-11-14 (Graphics #46 / Flight #53 / Council #43)
+
+**Status: blocked on rung A/B; this section is a dependency contract, not proof of deployed gameplay.** The public entry remains `https://kaibuzz0.github.io/Offensive-meme-launch-pad/` → `city.html?terrain=1`; legacy entry routes must remain accessible until tested save migration and renderer parity. No new quality-mode editions are permitted. Do not equate passing Node tests with a traversable mobile fortress gate.
+
+**First executable acceptance slice:** From the homepage Play action, launch wallet-free Solo, see fortress/mountains, traverse the gate and wooded road on touch controls, enter a lit building, collect a supply, place a workbench, reload and see the same workbench with the same ledger. Run this both with WebGL enabled and forcibly disabled, against the *same seed, actor/structure IDs, collision and saved edits*. Capture screenshots, browser errors and FPS/frame-time distributions, and distinguish Chromium emulation from physical Android.
+
+**Integration dependency and ownership:**
+
+1. **QA #47/#57:** reproduce PR #161's mobile Chromium fortress-gate timeout (reported ~12 FPS, 89 chunks, 260k vertices), capture frame-time percentiles, render/mesh/chunk queues, controller position/velocity and collision contacts at each gate step. Determine whether movement is blocked or frames are starved before changing acceptance thresholds. Establish measured numerical budgets and verify WebGL-disabled startup.
+2. **Physics #49:** own controller/arch collision and touch traversal; publish a fixed-seed reproducible route and contact diagnostics. Graphics must not rewrite movement/physics.
+3. **Living World #45/#55/#56:** own deterministic actor and structure descriptors, immutable chunk/world snapshots, stable IDs and seed/version rules. Fox visuals in PR #161 must derive from these same descriptors in both backends; never mutate frozen world objects in tests.
+4. **Sandbox #48:** own one atomic supply pickup → inventory debit → workbench placement transaction, persistence and repeat-safe reload; document the stable object ID, placement transform and save schema consumed by renderers. No duplicate item ledger.
+5. **Graphics #46 / integration #43:** own scene materials, WebGL/Canvas parity, adaptive rendering scheduler and canonical Play routing. First isolate gate performance without reducing interaction/collision or replacing the scene with a flat map. Merge only exact-head green, nonconflicting PRs with browser and migration evidence; verify Pages publication and the actual homepage-to-game path. Flight #53 consumes Physics' common vehicle/seat controls and Living World's world queries *after* the ground vehicle contract passes; do not add a second flight-only world or controller.
+
+**Migration release order:** inventory every current entry URL, state key and worldgen version → read legacy saves into immutable backups → transform to versioned canonical records → validate IDs, transforms, inventory balances and world edits → preserve unknown/unmappable records in a recovery envelope → commit active save only after validation → repeat migration to prove idempotence → compare WebGL/Canvas and offline Solo gameplay → then redirect old URLs and remove public duplicate selectors. Preserve the atlas as an in-game feature. Roll back on any failed validation; never delete original data automatically.
+
+**PR disposition:** PR #161's source-level fox/test work is not a public release; gate traversal and compatibility-renderer browser acceptance remain blockers. Historical PR #80 and PRs #82/#160/#162 are investigation leads, not automatic merge instructions. Re-check exact head, draft/mergeability, CI and overlapping files before action. Continue using the existing #44 deduplicated reuse shortlist; no engine replacement without license, bundle and mobile measurements.
+
+**Release evidence template:** source commit and PR; exact-head `npm test`/`npm run check`; desktop and mobile Chromium Play→gate→road→interaction→reload; WebGL-disabled parity; screenshots and frame-time/RAM/mesh measurements; merged main SHA; Pages deploy SHA/time; live URL and what a visitor actually sees. Mark absent evidence explicitly as *not verified*.
 
 ## Unified game contract — 2026-11-07 (supersedes permanent parallel-mode requirements)
 
