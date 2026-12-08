@@ -31,6 +31,9 @@ jobs:
           mkdir _site
           cp city.html city-roadmap.html city-world2-preview.html city-world2-production.html city.css city.js city-worldgen.js city-terrain-world.js city-voxel-world.js city-voxel-renderer.js city-voxel-mesh-worker.js city-voxel-physics.js city-road-building.js city-terrain-mode.js city-map.js city-nav.js city-save.js city-center-save.js city-core.js city-biomes.js city-frontier.js city-mining.js city-mine-visuals.js city-graphics.js city-live-3d.js city-arcade.js city-rise.js city-interiors.js city-clans.js city-territory.js city-civilians.js city-monk.js city-room-visuals.js city-rise-visuals.js city-visuals.js city-districts.js city-network.js city-room-client.js index.html beta.html creators.html launchpad.css launchpad.js styles.css app.js tokens.js launchpad-config.js trade-core.js trade.js share-core.js social.js pwa.js wallet-mobile.js sw.js manifest.webmanifest offline.html .nojekyll _site/
           cp -r assets tokens _site/
+          # Change the installed worker on every release so returning offline
+          # players cannot remain pinned to an older gameplay snapshot.
+          node --input-type=module -e "import fs from 'node:fs'; const p='_site/sw.js'; const sha=process.env.GITHUB_SHA; if(!/^[a-f0-9]{40}$/.test(sha)) throw Error('Missing release SHA'); const src=fs.readFileSync(p,'utf8'); const old=src.match(/const CACHE='offensive-shell-solo-[^']+';/); if(!old) throw Error('Missing offline cache declaration'); fs.writeFileSync(p,src.replace(old[0],\"const CACHE='offensive-shell-solo-\"+sha+\"';\"));"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
