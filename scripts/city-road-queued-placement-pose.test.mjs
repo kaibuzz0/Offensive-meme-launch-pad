@@ -35,6 +35,7 @@ function action(x) {
 test('queued placement cannot become reachable by mutating a rejected pose', async () => {
   const fixture = delayedStore();
   const input = action(999);
+  input.position.x = 1; // Keep the initial target distant from the captured player.
   const pending = commitWorkbenchBuild(fixture.store, 'road', input);
   input.player.x = 1;
   input.position.x = 1;
