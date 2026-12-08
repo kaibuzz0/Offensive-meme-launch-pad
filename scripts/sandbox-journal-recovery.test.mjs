@@ -112,10 +112,15 @@ test('reload rejects incompatible voxel scale without altering the source journa
   const saved = journal.snapshot();
   for (const voxelMetres of [0.5, 1, 0, null, undefined]) {
     const incompatible = structuredClone(saved);
-    if (voxelMetres === undefined) delete incompatible.voxelMetres;
-    else incompatible.voxelMetres = voxelMetres;
+    incompatible.voxelMetres = voxelMetres;
     assert.throws(() => createVoxelEditJournal('fortress-route', incompatible), /incompatible/);
   }
+  // Released scale-less v1 saves use the established quarter-metre scale.
+  // Explicit undefined remains invalid, while genuine absence is migrated.
+  const legacy = structuredClone(saved);
+  delete legacy.voxelMetres;
+  assert.deepEqual(createVoxelEditJournal('fortress-route', legacy).snapshot(), saved);
+  assert.equal(Object.hasOwn(legacy, 'voxelMetres'), false);
   assert.deepEqual(journal.snapshot(), saved);
   assert.deepEqual(createVoxelEditJournal('fortress-route', saved).snapshot(), saved);
 });
