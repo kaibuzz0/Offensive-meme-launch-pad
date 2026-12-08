@@ -130,7 +130,17 @@
     // step-up occupies the raised floor. Use the same candidate pose for
     // structural and cave collision queries.
     const proposedY=state.grounded?Math.max(state.y,floor):state.y;
-    if(structureBlocks(nx,proposedY,nz)||editBlocks(nx,proposedY,nz))break;
+    // A grounded lift is a swept capsule movement, not a teleport to the
+    // endpoint. Thin roofs between the old and raised feet must also block it.
+    let liftBlocked=false;
+    if(state.grounded&&proposedY>state.y){
+     const liftSteps=Math.ceil((proposedY-state.y)/.05);
+     for(let j=1;j<liftSteps;j++){
+      const liftY=state.y+(proposedY-state.y)*j/liftSteps;
+      if(structureBlocks(nx,liftY,nz)||editBlocks(nx,liftY,nz)){liftBlocked=true;break;}
+     }
+    }
+    if(liftBlocked||structureBlocks(nx,proposedY,nz)||editBlocks(nx,proposedY,nz))break;
     // Sample the proposed elevated feet position across the capsule radius.
     // A gallery with a
     // solid roof must fit the entire player before entering it laterally.
@@ -139,8 +149,8 @@
     for(const [ox,oz] of samples){
      if(work&&typeof world.caveRoomAt==='function')work.caveQueries++;
      const gallery=world.caveRoomAt?.(Math.floor(nx+ox),Math.floor(nz+oz));
-     if(gallery&&!gallery.exposed&&Math.max(state.y,floor)<gallery.ceiling
-      &&Math.max(state.y,floor)+world.PLAYER_HEIGHT>gallery.ceiling){
+     if(gallery&&!gallery.exposed&&proposedY<gallery.ceiling
+      &&proposedY+world.PLAYER_HEIGHT>gallery.ceiling){
       blocked=true;break;
      }
     }
@@ -246,7 +256,7 @@
     let safeY=previousY,blocked=false;
     for(let i=1;i<=intervals;i++){
      const candidateY=previousY+(destinationY-previousY)*i/intervals;
-     if(!structureClear(state.x,candidateY,state.z)){blocked=true;break;}
+     if(!structureClear(state.x,candidateY,state.z)||editBlocks(state.x,candidateY,state.z)){blocked=true;break;}
      safeY=candidateY;
     }
     if(blocked){
@@ -299,7 +309,12 @@
    const terrainFloor=floorAt(state.x,state.z,state.y);
    const floor=terrainFloor===null?null:Math.max(terrainFloor,roofSupportAt(state.x,state.y,state.z));
    if(floor!==null&&state.y<=floor){state.y=floor;state.vy=0;state.grounded=true;}
-   else if(floor!==null&&state.y>floor+.01&&!structuralLanding)state.grounded=false;
+   else if(floor!==null&&state.y>floor+.01&&!structuralLanding){
+    // A swept landing on a logical edit may be slightly above its face.
+    // Recheck its support while stationary; removal must resume gravity.
+    const supported=state.grounded&&(!structureClear(state.x,state.y-.05,state.z)||editBlocks(state.x,state.y-.05,state.z));
+    if(!supported)state.grounded=false;
+   }
    const result=snapshot();
    failed=false;
    return result;
