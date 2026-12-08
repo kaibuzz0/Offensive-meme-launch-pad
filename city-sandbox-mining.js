@@ -54,8 +54,16 @@ export function createVoxelEditJournal(worldSeed, snapshot) {
   let revision = 0;
   const changes = new Map();
   if (snapshot !== undefined) {
-    if (!snapshot || snapshot.version !== JOURNAL_VERSION || snapshot.worldSeed !== worldSeed ||
-        (snapshot.voxelMetres !== undefined && snapshot.voxelMetres !== VOXEL_METRES) ||
+    // Inspect descriptors before reading untrusted save metadata: inherited fields
+    // and accessors are not persisted data. Only genuinely absent scale is legacy v1.
+    const ownData = (key) => {
+      const descriptor = Object.getOwnPropertyDescriptor(snapshot, key);
+      return !!descriptor && Object.hasOwn(descriptor, 'value');
+    };
+    if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot) ||
+        !['version', 'worldSeed', 'revision', 'edits'].every(ownData) ||
+        ('voxelMetres' in snapshot && (!ownData('voxelMetres') || snapshot.voxelMetres !== VOXEL_METRES)) ||
+        snapshot.version !== JOURNAL_VERSION || snapshot.worldSeed !== worldSeed ||
         !Array.isArray(snapshot.edits) || snapshot.edits.length > MAX_EDITS) {
       throw new Error('incompatible voxel edit snapshot');
     }
