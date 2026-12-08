@@ -9,7 +9,7 @@ const scope='https://example.test/Offensive-meme-launch-pad/';
 function harness(){
  const handlers=new Map(),store=new Map(),requests=[];
  const caches={
-  async open(name){if(!store.has(name))store.set(name,new Set());return {async addAll(urls){urls.forEach(url=>store.get(name).add(url));}};},
+  async open(name){if(!store.has(name))store.set(name,new Set());return {async addAll(urls){urls.forEach(url=>store.get(name).add(url));},async match(url){return store.get(name).has(url)?new Response(url):undefined;}};},
   async keys(){return [...store.keys()];},
   async delete(name){return store.delete(name);},
   async match(req){const url=typeof req==='string'?req:req.url;return [...store.values()].some(set=>set.has(url))?new Response(url):undefined;}
@@ -24,7 +24,7 @@ function harness(){
 test('worker shell cache remains bounded and includes Solo and excludes wallet and token assets',async()=>{
  const h=harness();await h.dispatch('install');
  const all=[...h.store.values()].flatMap(set=>[...set]);
- assert.equal(all.length,16);
+ assert.equal(all.length,17);
  assert.ok(all.every(url=>url.startsWith(scope)));
  assert.ok(all.every(url=>!/(city[.]js|wallet|token|api|reward)/i.test(url)));
 });
