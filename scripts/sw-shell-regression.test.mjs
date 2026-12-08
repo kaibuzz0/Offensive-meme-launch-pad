@@ -15,7 +15,7 @@ function boot({ network = async () => new Response('network'), cached = null } =
     match: async request => { matched.push(request); return cached; }
   };
   const caches = {
-    open: async () => store,
+    open: async () => ({...store,match:async()=>new Response('static asset')}),
     keys: async () => [],
     delete: async () => true,
     match: store.match
@@ -49,10 +49,11 @@ test('install caches only offline shell resources, not wallet or game state', as
   let installation;
   runtime.listeners.get('install')({ waitUntil(promise) { installation = promise; } });
   await installation;
-  assert.equal(runtime.writes.length, 4);
+  assert.equal(runtime.writes.length, 17);
+  assert.ok(runtime.writes.includes(scope+'city.html'));
   assert.ok(runtime.writes.every(url => url.startsWith(scope)));
   assert.ok(runtime.writes.some(url => url.endsWith('/offline.html')));
-  assert.ok(runtime.writes.every(url => !/wallet|token|api|city\.html/.test(url)));
+  assert.ok(runtime.writes.every(url => !/wallet|token|api|city\.js/.test(url)));
 });
 
 test('wallet, API and cross-origin requests are never intercepted', async () => {
@@ -65,7 +66,7 @@ test('wallet, API and cross-origin requests are never intercepted', async () => 
 });
 
 test('shell assets use cache while ordinary game assets use network', async () => {
-  const runtime = boot({ cached: new Response('cached') });
+  const runtime = boot({ network: async()=>{throw Error('offline');}, cached: new Response('cached') });
   assert.equal(await (await dispatchFetch(runtime, 'assets/icons/app-192.png')).text(), 'cached');
   assert.equal(await dispatchFetch(runtime, 'city.js'), undefined);
   assert.equal(runtime.matched.length, 1);
