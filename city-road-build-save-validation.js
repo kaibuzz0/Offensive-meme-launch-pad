@@ -15,6 +15,9 @@ export function validateBuildRecord(record) {
   // Reject it without altering the original save; migration must be explicit.
   if (!record.journal || record.journal.voxelMetres !== VOXEL_METRES)
     throw new Error('durable voxel scale mismatch');
+  // Check the independently stored revision before interpreting journal contents.
+  if (record.journal.revision !== record.revision)
+    throw new Error('durable inventory/journal revision mismatch');
   const journal = createVoxelEditJournal(record.seed, record.journal);
   if (journal.revision !== record.revision)
     throw new Error('durable inventory/journal revision mismatch');
