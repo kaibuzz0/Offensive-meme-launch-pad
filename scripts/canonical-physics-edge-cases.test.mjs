@@ -77,12 +77,17 @@ test('step-up cannot enter a cave cell with insufficient headroom at the raised 
     'the capsule must stop before its radius overlaps the low-roof cell');
 });
 
-test('partial structural metadata permits walking and teleport without an obstruction callback', () => {
+test('partial structural metadata fails closed unless explicit geometry is available', () => {
   const c = create({ gateRoad: { gates: [] } });
   c.tick({ forward: 1 }, 0.05);
-  assert.ok(c.snapshot().z > 0, 'movement should not throw on partial metadata');
-  assert.equal(c.teleport(3, 0), true);
-  assert.equal(c.snapshot().x, 3);
+  assert.equal(c.snapshot().z,0,'unknown geometry must not permit travel');
+  assert.equal(c.teleport(3,0),false);
+  const clear=create({gateRoad:{parts:[]}});
+  clear.tick({forward:1},.05);
+  assert.ok(clear.snapshot().z>0);
+  assert.equal(clear.teleport(3,0),true);
+  const solid=create({gateRoad:{parts:[{solid:true,x:2,y:-1,z:-1,w:1,h:4,d:2}]}});
+  assert.equal(solid.teleport(2.5,0),false);
 });
 
 test('callable structural obstruction remains enforced for movement and teleport', () => {
