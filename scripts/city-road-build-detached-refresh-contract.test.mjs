@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRoadBuildInteraction } from '../city-road-build-interaction.js';
+import { buildFixture } from './road-build-fixture.mjs';
 
 test('detached cold-start refresh restores durable construction without spending resources', async () => {
-  const saved = { revision: 4, inventory: { supplies: 0 }, edits: [{ id: 'workbench', x: 2, z: 3 }] };
+  const saved = buildFixture(4, { supplies: 0 }, [{ id: 'workbench', x: 2, z: 3 }]);
   let reads = 0;
   const rendered = [];
   const interaction = createRoadBuildInteraction({
