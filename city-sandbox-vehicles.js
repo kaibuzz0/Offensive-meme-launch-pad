@@ -49,7 +49,7 @@ export function stepVehicle(vehicle,controls={},dt=1/60,environment={}){
   const candidate={x:v.position.x+Math.sin(heading)*speed*dt,y:v.position.y,z:v.position.z+Math.cos(heading)*speed*dt};
   // Sweep the same quarter-meter spatial resolution as player movement.
   // Endpoint-only checks could tunnel a fast vehicle through a thin wall.
-  // Keep the last safe position and stop at the first blocked sample.
+  // Treat a blocked swept tick as atomic: retain the original safe pose.
   if(environment.requireCollision !== undefined && typeof environment.requireCollision !== 'boolean') {
     throw new TypeError('requireCollision must be a boolean');
   }
@@ -80,7 +80,7 @@ export function stepVehicle(vehicle,controls={},dt=1/60,environment={}){
     v.heading=heading;
     // Test the proposed footprint at the current location before translating.
     // Otherwise a steering change can rotate a vehicle into an adjacent wall.
-    const originPermitted=environment.canOccupy(origin,v);
+    const originPermitted=heading===previousHeading ? startingPermitted : environment.canOccupy(origin,v);
     if(typeof originPermitted!=='boolean') throw new TypeError('canOccupy must return a boolean');
     if(!originPermitted){
       v.heading=previousHeading;
@@ -117,14 +117,16 @@ export function stepVehicle(vehicle,controls={},dt=1/60,environment={}){
       }
       // A malformed world adapter must never silently permit travel.
       v.heading=angle(previousHeading+rotation*t);
-      const permitted=environment.canOccupy(sample,v);
+      // Give the adapter the actual prospective pose, not the preceding sample.
+      const permitted=environment.canOccupy(sample,{...v,position:sample});
       if(typeof permitted!=='boolean') throw new TypeError('canOccupy must return a boolean');
       if(!permitted){blocked=true;break;}
       v.position=sample;
     }
     if(blocked){
       speed=0;
-      if(v.position===origin) v.heading=previousHeading;
+      v.position=origin;
+      v.heading=previousHeading;
     }
   }else {v.position=candidate;v.heading=heading;}
   v.speed=speed;
