@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRoadBuildInteraction } from '../city-road-build-interaction.js';
+import { buildFixture } from './road-build-fixture.mjs';
 
 // A failed scene presentation is not a failed durable transaction.
 test('renderer rejection recovers committed geometry without spending twice', async () => {
-  let durable = { revision: 0, inventory: { timber: 8 }, edits: [] };
+  let durable = buildFixture(0, { timber: 8 }, []);
   let spendCalls = 0;
   let renderReady = false;
   const presented = [];
@@ -13,7 +14,7 @@ test('renderer rejection recovers committed geometry without spending twice', as
     collectRoadSupplies: async () => { throw new Error('unexpected pickup'); },
     placeWorkbench: async () => {
       spendCalls++;
-      durable = { revision: 1, inventory: { timber: 0 }, edits: [{ id: 'bench', x: 4, z: 8 }] };
+      durable = buildFixture(1, { timber: 0 }, [{ id: 'bench', x: 4, z: 8 }]);
       return structuredClone(durable);
     }
   };
@@ -32,20 +33,20 @@ test('renderer rejection recovers committed geometry without spending twice', as
   assert.equal(await interaction.refreshScene(), true);
   assert.deepEqual(presented, [0, 1, 1]);
   assert.equal(spendCalls, 1);
-  assert.deepEqual(interaction.snapshot.edits, [{ id: 'bench', x: 4, z: 8 }]);
+  assert.deepEqual(interaction.snapshot.journal.edits, [{ x: 4, y: 0, z: 8, block: 'workbench' }]);
 });
 
 test('renderer reset replays newer cross-tab state without replaying commands', async () => {
-  let durable = { revision: 2, inventory: { timber: 3 }, edits: [] };
+  let durable = buildFixture(2, { timber: 3 }, []);
   let writes = 0;
   const presented = [];
   const interaction = createRoadBuildInteraction({
     read: async () => structuredClone(durable),
     collectRoadSupplies: async () => { writes++; throw new Error('unexpected pickup'); },
     placeWorkbench: async () => { writes++; throw new Error('unexpected placement'); }
-  }, { onCommitted: record => { presented.push(record.revision); } });
+  }, { onCommitted: record => { presented.push(record.revision); return true; } });
   await interaction.restore();
-  durable = { revision: 3, inventory: { timber: 1 }, edits: [{ id: 'bench', x: 8, z: 8 }] };
+  durable = buildFixture(3, { timber: 1 }, [{ id: 'bench', x: 8, z: 8 }]);
   assert.equal(await interaction.refreshScene({ force: true }), true);
   assert.deepEqual(presented, [2, 3]);
   assert.equal(interaction.snapshot.revision, 3);
@@ -53,7 +54,7 @@ test('renderer reset replays newer cross-tab state without replaying commands', 
 });
 
 test('cold renderer refresh restores durable construction without any gameplay command', async () => {
-  const durable = { revision: 4, inventory: { timber: 0 }, edits: [{ id: 'bench', x: 6, z: 9 }] };
+  const durable = buildFixture(4, { timber: 0 }, [{ id: 'bench', x: 6, z: 9 }]);
   let reads = 0;
   let commands = 0;
   const shown = [];
@@ -61,18 +62,18 @@ test('cold renderer refresh restores durable construction without any gameplay c
     read: async () => { reads++; return structuredClone(durable); },
     collectRoadSupplies: async () => { commands++; throw new Error('must not collect'); },
     placeWorkbench: async () => { commands++; throw new Error('must not place'); }
-  }, { onCommitted: record => { shown.push(record); } });
+  }, { onCommitted: record => { shown.push(record); return true; } });
   assert.equal(interaction.snapshot, null);
   assert.equal(await interaction.refreshScene(), true);
   assert.equal(reads, 1);
   assert.equal(commands, 0);
-  assert.deepEqual(shown[0].edits, durable.edits);
+  assert.deepEqual(shown[0].journal.edits, durable.journal.edits);
   assert.equal(interaction.snapshot.revision, 4);
 });
 
 test('cold renderer refresh reports failure when presentation is unavailable', async () => {
   const interaction = createRoadBuildInteraction({
-    read: async () => ({ revision: 1, inventory: {}, edits: [] }),
+    read: async () => (buildFixture(1, {}, [])),
     collectRoadSupplies: async () => { throw new Error('unexpected'); },
     placeWorkbench: async () => { throw new Error('unexpected'); }
   }, { onCommitted: () => false });
