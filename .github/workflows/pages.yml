@@ -26,6 +26,8 @@ jobs:
           node scripts/build-share-pages.mjs
           node scripts/check.mjs
           node --test scripts/*.test.mjs
+      - name: Verify offline Solo and renderer parity in Chromium
+        run: node scripts/city-offline-browser-acceptance.mjs
       - name: Assemble public files
         run: |
           mkdir _site
