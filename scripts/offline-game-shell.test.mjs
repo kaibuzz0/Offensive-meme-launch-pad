@@ -19,7 +19,7 @@ test('offline game shell only accepts bounded local game resources',()=>{
   assert.equal(vm.runInNewContext('GAME_MAX_ENTRIES',context),80);
 });
 
-test('game worker refreshes online and is available after an offline revisit',async()=>{
+test('online fetch cannot overwrite the atomic installed Solo release snapshot',async()=>{
   const handlers={};
   const scope='https://example.test/Offensive-meme-launch-pad/';
   const asset=scope+'city-voxel-mesh-worker.js';
@@ -62,8 +62,8 @@ test('game worker refreshes online and is available after an offline revisit',as
     return delivered;
   }
   assert.equal(await requestAsset(),'new');
-  assert.equal(await (await cache.match(asset)).text(),'new','online refresh must reach cache');
+  assert.equal(await (await cache.match(asset)).text(),'old','runtime must not mix release snapshots');
   online=false;
-  assert.equal(await requestAsset(),'new','offline worker must use the refreshed copy');
+  assert.equal(await requestAsset(),'old','offline worker uses the installed release');
   assert.equal(networkCalls,2);
 });
