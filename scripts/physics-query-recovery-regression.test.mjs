@@ -22,7 +22,8 @@ test('late collision failure restores all axes and profiling resets on recovery'
   };
   const controller = sandbox.CityVoxelPhysics.createController(world, { x: 0, z: 0 });
   const before = { ...controller.snapshot() };
-  assert.throws(() => controller.tick({ right: 1, forward: 1, yaw: 0 }, 0.05), /unavailable structural chunk/);
+  assert.doesNotThrow(() => controller.tick({ right: 1, forward: 1, yaw: 0 }, 0.05));
+  assert.match(controller.profileLastTick().error,/unavailable structural chunk/);
   assert.deepEqual({ ...controller.snapshot() }, before, 'late Z failure must roll back earlier X sweep');
   const failed = { ...controller.profileLastTick() };
   assert.equal(failed.failed, true);
