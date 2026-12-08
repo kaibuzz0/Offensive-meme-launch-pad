@@ -58,6 +58,10 @@
   // for walking and teleporting. Absence retains compatibility with worlds
   // whose structural adapter has not yet been connected; unknown answers
   // from a configured adapter are blocked, never assumed empty.
+  function unavailable(error){
+   const failure=new Error(String(error?.message||error));
+   failure.collisionUnavailable=true;return failure;
+  }
   function structureClear(x,y,z){
    const query=world.structuralObstructs;
    if(query===undefined)return true; // Legacy worlds without structural data.
@@ -65,17 +69,26 @@
    // Chunk eviction, unloaded edits or a failing adapter must not crash the
    // fixed-step loop or permit passage through unknown solid geometry.
    if(work)work.structuralQueries++;
-   try{return query(x,y,z,world.PLAYER_HEIGHT,RADIUS)===false;}
-   catch(_error){return false;}
+   try{
+    const blocked=query(x,y,z,world.PLAYER_HEIGHT,RADIUS);
+    if(typeof blocked!=='boolean')throw TypeError('structuralObstructs must return a boolean');
+    return !blocked;
+   }catch(error){throw unavailable(error);}
   }
   // Gate collision shares fail-closed semantics with generated structures.
   // A temporarily unloaded gate index must not abort a teleport or frame.
   function gateClear(x,y,z){
    if(!world.gateRoad)return true;
-   if(typeof world.gateRoad.obstructs!=='function')return Array.isArray(world.gateRoad.parts);
+   if(typeof world.gateRoad.obstructs!=='function'){
+    if(!Array.isArray(world.gateRoad.parts))return false;
+    return !world.gateRoad.parts.some(p=>p?.solid&&x+RADIUS>p.x&&x-RADIUS<p.x+p.w&&z+RADIUS>p.z&&z-RADIUS<p.z+p.d&&y+world.PLAYER_HEIGHT>p.y&&y<p.y+p.h);
+   }
    if(work){work.structuralQueries++;work.obstructionQueries++;}
-   try{return world.gateRoad.obstructs(x,y,z,world.PLAYER_HEIGHT,RADIUS)===false;}
-   catch(_error){return false;}
+   try{
+    const blocked=world.gateRoad.obstructs(x,y,z,world.PLAYER_HEIGHT,RADIUS);
+    if(typeof blocked!=='boolean')throw TypeError('gateRoad.obstructs must return a boolean');
+    return !blocked;
+   }catch(error){throw unavailable(error);}
   }
   function snapshot(){return Object.freeze({...state});}
   // Committed edits share the vehicle world's logical collision callback.
@@ -98,7 +111,7 @@
    try { base=floorAt(x,z,referenceY); } catch { return false; }
    const floor=base===null?null:Math.max(base,Number.isFinite(referenceY)?roofSupportAt(x,referenceY,z):-Infinity);
    if(floor===null||!Number.isFinite(floor))return false;
-   if(structureBlocks(x,floor,z))return false;
+   try{if(structureBlocks(x,floor,z))return false;}catch(error){if(error.collisionUnavailable)return false;throw error;}
    if(editBlocks(x,floor,z))return false;
    for(const [ox,oz] of [[0,0],[RADIUS,RADIUS],[-RADIUS,RADIUS],[RADIUS,-RADIUS],[-RADIUS,-RADIUS]]){
     const gallery=world.caveRoomAt?.(Math.floor(x+ox),Math.floor(z+oz));
@@ -320,6 +333,7 @@
    return result;
    } catch(error) {
     Object.assign(state,before);
+    if(error.collisionUnavailable){work.error=error.message;return snapshot();}
     throw error;
    } finally {
     lastWork=Object.freeze({...work,failed});
@@ -351,6 +365,7 @@
      const stepInput=input?.jumpOnce===true?{...input,jump:input.jump===true||steps===0}:input;
      tick(stepInput,FIXED_DT);
      const work=profileLastTick();
+     if(work.failed)throw Error(work.error||'Physics query unavailable');
      for(const key of Object.keys(totals))totals[key]+=work[key];
      accumulator=Math.max(0,accumulator-FIXED_DT);
      steps++;
