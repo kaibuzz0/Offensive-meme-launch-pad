@@ -35,7 +35,7 @@ test('inspection accepts only a matching staged preview and protected recovery c
   const preview = JSON.stringify({
     kind: 'world2-preview-only',
     sourceRaw: original,
-    save: { version: 6, saveVersion: 6, worldVersion: 2, x: 30, y: 40 },
+    save: { version: 6, saveVersion: 6, worldVersion: 2, x: 30, y: 40, area: 'hub' },
     notices: ['location projected']
   });
   const values = new Map([['save', original], ['backup', original], ['preview', preview]]);
