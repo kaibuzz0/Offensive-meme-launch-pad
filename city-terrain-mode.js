@@ -513,8 +513,7 @@
   const mag=Math.hypot(x,y);return mag>1?{x:x/mag,y:y/mag}:{x,y};
  }
  // Single bounded physics clock; rendering quality never changes collision timing.
- const PHYSICS_STEP=1/60,MAX_PHYSICS_STEPS=4;
- let physicsAccumulator=0,physicsDroppedSeconds=0,physicsPeakWorkMs=0;
+ let physicsDroppedSeconds=0,physicsPeakWorkMs=0;
  function frame(t){
   // RAF timestamps can predate a start/resume event that reset `last`.
   // Keep the shared physics step finite and nonnegative on either renderer.
@@ -529,33 +528,33 @@
     player.yaw+=lookStick.x*dt*2.55;
     player.pitch=Math.max(-1.32,Math.min(1.32,player.pitch-lookStick.y*dt*1.95));
     if(physics){
-     const available=physicsAccumulator+(Number.isFinite(elapsed)?Math.max(0,elapsed):0);
-     const budget=PHYSICS_STEP*MAX_PHYSICS_STEPS;
-     physicsDroppedSeconds+=Math.max(0,available-budget);
-     physicsAccumulator=Math.min(budget,available);
      const input={right:move.x,forward:-move.y,yaw:player.yaw,
-      jump:keys.has(' ')||jumpHeld||jumpQueued};
-     let steps=0;
+      jump:keys.has(' ')||jumpHeld,jumpOnce:jumpQueued};
      const workStart=performance.now();
-     while(physicsAccumulator+1e-9>=PHYSICS_STEP&&steps<MAX_PHYSICS_STEPS){
-      physics.tick(input,PHYSICS_STEP);
-      physicsAccumulator=Math.max(0,physicsAccumulator-PHYSICS_STEP);
-      if(jumpQueued){jumpQueued=false;input.jump=keys.has(' ')||jumpHeld;}
-      steps++;
+     try {
+      const framePhysics=physics.tickFrame(input,Number.isFinite(elapsed)?Math.max(0,elapsed):0);
+      if(framePhysics.steps>0)jumpQueued=false;
+      physicsDroppedSeconds+=framePhysics.discardedSeconds;
+      const workMs=performance.now()-workStart;
+      physicsPeakWorkMs=Math.max(physicsPeakWorkMs,workMs);
+      const position=framePhysics.state;
+      player.x=position.x;player.y=position.z;
+      status.dataset.physicsSteps=String(framePhysics.steps);
+      status.dataset.physicsWorkMs=workMs.toFixed(3);
+      status.dataset.physicsPeakWorkMs=physicsPeakWorkMs.toFixed(3);
+      status.dataset.physicsDroppedMs=(physicsDroppedSeconds*1000).toFixed(1);
+      status.dataset.physicsActiveBodies='1';
+      status.dataset.physicsUnavailable='false';
+     }catch(error){
+      physics.resetClock();
+      status.dataset.physicsSteps='0';
+      status.dataset.physicsActiveBodies='0';
+      status.dataset.physicsUnavailable='true';
+      status.dataset.physicsError=String(error?.message||error).slice(0,120);
      }
-     const workMs=performance.now()-workStart;
-     physicsPeakWorkMs=Math.max(physicsPeakWorkMs,workMs);
-     const position=physics.snapshot();
-     player.x=position.x;player.y=position.z;
-     status.dataset.physicsSteps=String(steps);
-     status.dataset.physicsWorkMs=workMs.toFixed(3);
-     status.dataset.physicsPeakWorkMs=physicsPeakWorkMs.toFixed(3);
-     status.dataset.physicsDroppedMs=(physicsDroppedSeconds*1000).toFixed(1);
-     status.dataset.physicsActiveBodies='1';
-     status.dataset.physicsUnavailable='false';
     }else{
      // Never fall back to uncollided movement when the world controller fails.
-     physicsAccumulator=0;
+     physics?.resetClock();
      status.dataset.physicsSteps='0';
      status.dataset.physicsActiveBodies='0';
      status.dataset.physicsUnavailable='true';
@@ -564,7 +563,7 @@
     }
    }else{
     // Atlas is a read-only view, not a second collision-free controller.
-    physicsAccumulator=0;status.dataset.physicsSteps='0';
+    physics?.resetClock();status.dataset.physicsSteps='0';
    }
    status.dataset.worldX=String(player.x);status.dataset.worldZ=String(player.y);
    status.dataset.lookYaw=String(player.yaw);status.dataset.lookPitch=String(player.pitch);
@@ -620,7 +619,7 @@
     }
    }else drawWorld(size.w,size.h);
    if(t-lastSave>1100){lastSave=t;savePosition();updateHud();}
-  }else{physicsAccumulator=0;status.dataset.physicsSteps='0';}
+  }else{physics?.resetClock();status.dataset.physicsSteps='0';}
   requestAnimationFrame(frame);
  }
  $('#pause-toggle').addEventListener('click',()=>{paused=!paused;$('#pause-toggle').textContent=paused?'▶ Resume':'Ⅱ Pause';});
@@ -647,9 +646,9 @@
   keys.add(e.key.length===1?e.key.toLowerCase():e.key);
  });
  window.addEventListener('keyup',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;if(keys.delete(key))savePosition();});
- window.addEventListener('blur',()=>{physicsAccumulator=0;keys.clear();held.clear();stick.x=0;stick.y=0;lookStick.x=lookStick.y=0;lookPointerId=null;lookKnob.style.transform='';jumpHeld=false;jumpQueued=false;savePosition();});
+ window.addEventListener('blur',()=>{physics?.resetClock();keys.clear();held.clear();stick.x=0;stick.y=0;lookStick.x=lookStick.y=0;lookPointerId=null;lookKnob.style.transform='';jumpHeld=false;jumpQueued=false;savePosition();});
  window.addEventListener('pagehide',savePosition);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){physicsAccumulator=0;savePosition();}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){physics?.resetClock();savePosition();}});
  for(const b of document.querySelectorAll('[data-move]')){
   const dir=b.dataset.move;
   b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(dir);b.setPointerCapture?.(e.pointerId);});
@@ -671,7 +670,7 @@
  joystick.addEventListener('pointercancel',releaseStick);
  joystick.addEventListener('lostpointercapture',releaseStick);
  start.addEventListener('click',()=>{
-  intro.hidden=true;intro.style.display='none';running=true;physicsAccumulator=0;last=performance.now();resize();updateHud();syncView();canvas.focus();
+  intro.hidden=true;intro.style.display='none';running=true;physics?.resetClock();last=performance.now();resize();updateHud();syncView();canvas.focus();
  });
  updateHud();requestAnimationFrame(frame);
 })();
