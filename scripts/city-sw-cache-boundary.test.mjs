@@ -7,17 +7,17 @@ const source=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
 const origin='https://example.test/Offensive-meme-launch-pad/';
 function harness({offline=false}={}){
  const handlers=new Map(), cacheWrites=[], fetches=[], matches=[];
- const cache={addAll:async urls=>{cacheWrites.push(...urls);}};
+ const cache={addAll:async urls=>{cacheWrites.push(...urls);},match:async()=>new Response('static asset')};
  const caches={
   open:async()=>cache,
   keys:async()=>[],
   delete:async()=>true,
-  match:async request=>{matches.push(typeof request==='string'?request:request.url);return {cached:true};}
+  match:async request=>{matches.push(typeof request==='string'?request:request.url);return new Response('cached');}
  };
  const self={registration:{scope:origin},location:{origin:new URL(origin).origin},
   clients:{claim:async()=>{}},addEventListener:(type,fn)=>handlers.set(type,fn)};
  const fetch=async request=>{fetches.push(request.url);if(offline)throw Error('offline');return {network:true};};
- runInNewContext(source,{self,caches,fetch,URL});
+ runInNewContext(source,{self,caches,fetch,URL,Response,Headers});
  return {handlers,cacheWrites,fetches,matches};
 }
 function request(url,{method='GET',mode='cors'}={}){
@@ -31,18 +31,20 @@ async function dispatch(h,type,req){
  return response?await response:undefined;
 }
 
-test('install pre-caches only the bounded offline shell, never game or wallet data',async()=>{
+test('install pre-caches bounded Solo assets, never wallet or API data',async()=>{
  const h=harness();await dispatch(h,'install');
- assert.equal(h.cacheWrites.length,4);
+ assert.equal(h.cacheWrites.length,17);
+ assert.ok(h.cacheWrites.includes(origin+'city.html'));
+ assert.ok(h.cacheWrites.includes(origin+'city-terrain-mode.js'));
  for(const url of h.cacheWrites)assert.ok(url.startsWith(origin));
- assert.ok(h.cacheWrites.every(url=>!/city\\.html|wallet|api|token|reward/i.test(url)));
+ assert.ok(h.cacheWrites.every(url=>!/wallet|api|token|reward/i.test(url)));
 });
 
-test('API, wallet, game scripts, POST and cross-origin requests bypass service-worker caching',async()=>{
+test('API, wallet, unlisted game scripts, POST and cross-origin requests bypass service-worker caching',async()=>{
  const h=harness();
  for(const req of [
   request('api/rooms'),request('wallet-mobile.js'),request('city.html?terrain=1'),
-  request('city-voxel-renderer.js'),request('assets/icons/app-192.png',{method:'POST'}),
+  request('city.js'),request('assets/icons/app-192.png',{method:'POST'}),
   request('https://other.example/asset.js')
  ]){
   assert.equal(await dispatch(h,'fetch',req),undefined,req.url);
@@ -51,18 +53,19 @@ test('API, wallet, game scripts, POST and cross-origin requests bypass service-w
  assert.equal(h.fetches.length,0);
 });
 
-test('offline navigation serves fallback without caching the requested game URL',async()=>{
+test('offline Solo navigation serves restricted cached city without adding the requested URL',async()=>{
  const h=harness({offline:true});
  const result=await dispatch(h,'fetch',request('city.html?terrain=1',{mode:'navigate'}));
- assert.equal(result.cached,true);
- assert.deepEqual(h.matches,[origin+'offline.html']);
+ assert.equal(await result.text(),'cached');
+ assert.match(result.headers.get('content-security-policy'),/connect-src 'none'/);
+ assert.deepEqual(h.matches,[origin+'city.html']);
  assert.equal(h.fetches.length,1);
 });
 
 test('cached shell assets use only the installed allowlist',async()=>{
- const h=harness();
+ const h=harness({offline:true});
  const cached=await dispatch(h,'fetch',request('assets/icons/app-192.png'));
- assert.equal(cached.cached,true);
+ assert.equal(await cached.text(),'cached');
  assert.equal(h.matches.length,1);
  assert.equal(await dispatch(h,'fetch',request('assets/icons/not-in-shell.png')),undefined);
  assert.equal(h.matches.length,1);
