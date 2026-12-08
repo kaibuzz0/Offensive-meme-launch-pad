@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createVehicle,stepVehicle,saveVehicle,loadVehicle,VEHICLE_PRESETS,advanceVehicleFrame} from '../city-sandbox-vehicles.js';
+import {createVehicle,stepVehicle,saveVehicle,loadVehicle,VEHICLE_PRESETS,advanceVehicleFrame,createTerrainVehicleClearance} from '../city-sandbox-vehicles.js';
 const clearWorld = { canOccupy: () => true };
 test('car and truck presets initialize independently',()=>{
  for(const type of Object.keys(VEHICLE_PRESETS)){const v=createVehicle(type);assert.equal(v.type,type);assert.equal(v.fuel,VEHICLE_PRESETS[type].fuelCapacity);assert.deepEqual(v.position,{x:0,y:0,z:0});}
