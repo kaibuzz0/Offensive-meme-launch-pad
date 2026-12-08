@@ -8,8 +8,10 @@ const source = fs.readFileSync(new URL('./city-browser-runtime-probe.js', import
 test('stop drains pending long tasks once before disconnect', () => {
   let disconnected = false;
   let drains = 0;
+  let clockCalls = 0;
   const ctx = {
-    performance: { now: () => 1200, getEntriesByType: () => [] },
+    // Start at 1100ms; stop at 1200ms. The 1190ms task is inside the probe window.
+    performance: { now: () => clockCalls++ === 0 ? 1100 : 1200, getEntriesByType: () => [] },
     PerformanceObserver: class {
       observe() {}
       takeRecords() { drains++; return [{ startTime: 1190, duration: 75 }, { startTime: 100, duration: 900 }]; }
