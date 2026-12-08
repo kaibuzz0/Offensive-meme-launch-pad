@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRoadBuildInteraction } from '../city-road-build-interaction.js';
+import { buildFixture } from './road-build-fixture.mjs';
 
 test('failed same-revision renderer replay is retried without repeating durable commands', async () => {
-  const saved = { revision: 2, inventory: { wood: 3 }, edits: [] };
+  const saved = buildFixture(2, { wood: 3 }, []);
   let reads = 0;
   let collects = 0;
   let places = 0;
