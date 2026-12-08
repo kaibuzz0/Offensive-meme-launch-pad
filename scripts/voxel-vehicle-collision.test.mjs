@@ -34,7 +34,10 @@ test('malformed structure occupancy cannot silently permit vehicle movement',()=
   for (const invalid of [undefined,null,0,1,'false',{},NaN]) {
     const adapter=createVoxelVehicleCollision(world({obstacle:()=>invalid}));
     assert.throws(()=>adapter.canOccupy(vehicle.position,vehicle),/gateRoad\.obstructs must return a boolean/);
-    assert.throws(()=>stepVehicle(vehicle,{throttle:1},1/60,adapter),/gateRoad\.obstructs must return a boolean/);
+    const stopped=stepVehicle(vehicle,{throttle:1},1/60,adapter);
+    assert.deepEqual(stopped.position,vehicle.position);
+    assert.equal(stopped.heading,vehicle.heading);
+    assert.equal(stopped.speed,0);
   }
   assert.equal(createVoxelVehicleCollision(world({obstacle:()=>false})).canOccupy(vehicle.position,vehicle),true);
   assert.equal(createVoxelVehicleCollision(world({obstacle:()=>true})).canOccupy(vehicle.position,vehicle),false);
