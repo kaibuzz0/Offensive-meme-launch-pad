@@ -10,8 +10,8 @@ const frame = source.slice(source.indexOf(' function frame(t){'), source.indexOf
 assert.ok(frame.startsWith(' function frame(t){'), 'first-person frame loop must exist');
 
 test('movement remains owned by the shared physics controller', () => {
-  assert.match(frame, /physics\.tick\(input,PHYSICS_STEP\)/);
-  assert.match(frame, /const position=physics\.snapshot\(\)/);
+  assert.match(frame, /physics\.tickFrame\(input,/);
+  assert.match(frame, /const position=framePhysics\.state/);
   assert.match(frame, /player\.x=position\.x;player\.y=position\.z;/);
   assert.doesNotMatch(frame, /player\.[xy]\s*\+=\s*move\./,
     'no uncollided movement may be added in atlas or fallback branches');
@@ -19,16 +19,17 @@ test('movement remains owned by the shared physics controller', () => {
 });
 
 test('fixed-step catch-up is bounded and physics failure fails closed', () => {
-  assert.match(source, /PHYSICS_STEP=1\/60,MAX_PHYSICS_STEPS=4/);
-  assert.match(frame, /Math\.min\(allowedPhysicsSeconds,pendingPhysicsSeconds\)/);
-  assert.match(frame, /steps<MAX_PHYSICS_STEPS/);
-  assert.match(frame, /physicsAccumulator=0;\s*status\.dataset\.physicsSteps='0';\s*status\.dataset\.physicsActiveBodies='0'/);
+  const controller=readFileSync(new URL('../city-voxel-physics.js',import.meta.url),'utf8');
+  assert.match(controller, /FIXED_DT=1\/60, MAX_FRAME_DT=\.25, MAX_SUBSTEPS=4/);
+  assert.match(controller, /steps<MAX_SUBSTEPS/);
+  assert.match(frame, /physics\.tickFrame\(input,/);
+  assert.match(frame, /physics(?:\?\.)?\.?resetClock\(\);\s*status\.dataset\.physicsSteps='0';\s*status\.dataset\.physicsActiveBodies='0'/);
   assert.match(frame, /status\.dataset\.physicsUnavailable='true'/);
 });
 
 test('atlas is read-only and pause clears simulation debt', () => {
-  assert.match(frame, /Atlas is a view of the same world, not a collision-free movement mode/);
-  assert.match(frame, /physicsAccumulator=0;status\.dataset\.physicsSteps='0'/);
-  assert.match(source, /visibilitychange[^\n]*physicsAccumulator=0/);
-  assert.match(source, /start\.addEventListener\('click',\(\)=>\{\s*intro\.hidden=true;[^\n]*physicsAccumulator=0/);
+  assert.match(frame, /Atlas is a read-only view, not a second collision-free controller/);
+  assert.match(frame, /physics\?\.resetClock\(\);status\.dataset\.physicsSteps='0'/);
+  assert.match(source, /visibilitychange[^\n]*physics\?\.resetClock\(\)/);
+  assert.match(source, /start\.addEventListener\('click',\(\)=>\{\s*intro\.hidden=true;[^\n]*physics\?\.resetClock\(\)/);
 });
