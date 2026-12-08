@@ -96,8 +96,8 @@ test('missing durable receipt never reports a saved construction action', async 
   }
   response = { revision: 1 };
   assert.equal(await bridge.place(), true);
-  assert.equal(statuses.at(-1).kind, 'saved');
-  assert.match(statuses.at(-1).message, /scene may need refresh/);
+  assert.equal(statuses.at(-1).kind, 'render-pending');
+  assert.match(statuses.at(-1).message, /scene refresh required/);
   bridge.dispose();
 });
 
@@ -240,7 +240,7 @@ test('invalid live player or placement queries never reach durable commands', as
   placement = { position: { x: 1, z: 2 }, groundHeight: 0, isOccupied: () => false };
   assert.equal(await bridge.place(), true);
   assert.equal(writes, 1);
-  assert.equal(statuses.at(-1).kind, 'saved');
+  assert.equal(statuses.at(-1).kind, 'render-pending');
   bridge.dispose();
 });
 
