@@ -53,80 +53,48 @@ export function stepVehicle(vehicle,controls={},dt=1/60,environment={}){
   if(environment.requireCollision !== undefined && typeof environment.requireCollision !== 'boolean') {
     throw new TypeError('requireCollision must be a boolean');
   }
-  if(environment.requireCollision === true && typeof environment.canOccupy !== 'function') {
-    throw new TypeError('A canonical world collision adapter is required');
-  }
   if(environment.groundHeightAt !== undefined && typeof environment.groundHeightAt !== 'function') throw new TypeError('groundHeightAt must be a function');
   if(environment.groundHeightAt && typeof environment.canOccupy !== 'function') throw new TypeError('groundHeightAt requires a canonical world collision adapter');
   const maxGroundStep=environment.maxGroundStep??1;
   if(!Number.isFinite(maxGroundStep)||maxGroundStep<0) throw new RangeError('maxGroundStep must be finite and nonnegative');
-  if(environment.canOccupy !== undefined){
-    if(typeof environment.canOccupy!=='function') throw new TypeError('canOccupy must be a function');
-    const distance=Math.hypot(candidate.x-v.position.x,candidate.z-v.position.z);
-    const segments=Math.max(1,Math.ceil(distance/0.25));
-    const origin=v.position;
-    let blocked=false;
-    // The collision adapter must see the proposed orientation, not the old one.
-    // A blocked initial sweep must not rotate the vehicle into an obstacle.
-    const previousHeading=v.heading;
-    // Never allow an embedded starting footprint to escape through a turn.
-    // Check the original pose before any proposed steering or translation.
-    const startingPermitted=environment.canOccupy(origin,v);
-    if(typeof startingPermitted!=='boolean') throw new TypeError('canOccupy must return a boolean');
-    if(!startingPermitted){
-      v.speed=0;
-      return v;
-    }
-    v.heading=heading;
-    // Test the proposed footprint at the current location before translating.
-    // Otherwise a steering change can rotate a vehicle into an adjacent wall.
-    const originPermitted=heading===previousHeading ? startingPermitted : environment.canOccupy(origin,v);
-    if(typeof originPermitted!=='boolean') throw new TypeError('canOccupy must return a boolean');
-    if(!originPermitted){
-      v.heading=previousHeading;
-      v.speed=0;
-      return v;
-    }
-    // Sweep intermediate orientations too: a long chassis can intersect a wall
-    // during steering even when both endpoint footprints are clear.
+  if(environment.canOccupy !== undefined && typeof environment.canOccupy !== 'function')
+    throw new TypeError('canOccupy must be a function');
+  if(environment.requireCollision !== false && typeof environment.canOccupy !== 'function')
+    throw new TypeError('A canonical world collision adapter is required');
+  if(typeof environment.canOccupy==='function'){
+    const origin={...v.position},previousHeading=v.heading;
+    const stop=()=>{v.position=origin;v.heading=previousHeading;v.speed=0;return v;};
+    // Invalid configuration throws before simulation. Unavailable or ambiguous
+    // runtime geometry instead stops this tick at the original safe pose.
+    const clear=(position,orientation)=>{
+      try {
+        const p={...position};
+        return environment.canOccupy(p,{...v,heading:orientation,position:p})===true;
+      } catch { return false; }
+    };
+    if(!clear(origin,previousHeading))return stop();
     const rotation=angle(heading-previousHeading);
-    const angularSamples=Math.max(1,Math.ceil(Math.abs(rotation)/0.05));
-    for(let i=1;i<angularSamples;i++){
-      v.heading=angle(previousHeading+rotation*i/angularSamples);
-      const permitted=environment.canOccupy(origin,v);
-      if(typeof permitted!=='boolean') throw new TypeError('canOccupy must return a boolean');
-      if(!permitted){
-        v.heading=previousHeading;
-        v.speed=0;
-        return v;
-      }
+    // A long chassis can strike an obstacle during a small change of heading.
+    // Sweep rotation at the origin before sweeping translation and orientation.
+    const angularSamples=Math.ceil(Math.abs(rotation)/0.02);
+    for(let i=1;i<=angularSamples;i++){
+      if(!clear(origin,angle(previousHeading+rotation*i/angularSamples)))return stop();
     }
-    v.heading=heading;
+    const distance=Math.hypot(candidate.x-origin.x,candidate.z-origin.z);
+    const segments=Math.max(1,Math.ceil(distance/0.25));
     for(let i=1;i<=segments;i++){
-      const t=i/segments;
+      const t=i/segments,orientation=angle(previousHeading+rotation*t);
       const sample={x:origin.x+(candidate.x-origin.x)*t,y:v.position.y,z:origin.z+(candidate.z-origin.z)*t};
-      // The canonical world may resolve chassis support at each swept position.
-      // Never derive vehicle height from rendered meshes or LOD.
       if(environment.groundHeightAt){
-        const supported=environment.groundHeightAt(sample,v);
-        if(!Number.isFinite(supported)) throw new TypeError('groundHeightAt must return a finite height');
-        // Reject cliffs instead of snapping the chassis vertically to an
-        // unrelated surface or cave floor between swept positions.
-        if(Math.abs(supported-v.position.y)>maxGroundStep){blocked=true;break;}
+        let supported;
+        try { supported=environment.groundHeightAt({...sample},{...v,heading:orientation,position:{...sample}}); }
+        catch { return stop(); }
+        if(!Number.isFinite(supported)||Math.abs(supported-v.position.y)>maxGroundStep)return stop();
         sample.y=supported;
       }
-      // A malformed world adapter must never silently permit travel.
-      v.heading=angle(previousHeading+rotation*t);
-      // Give the adapter the actual prospective pose, not the preceding sample.
-      const permitted=environment.canOccupy(sample,{...v,position:sample});
-      if(typeof permitted!=='boolean') throw new TypeError('canOccupy must return a boolean');
-      if(!permitted){blocked=true;break;}
+      if(!clear(sample,orientation))return stop();
       v.position=sample;
-    }
-    if(blocked){
-      speed=0;
-      v.position=origin;
-      v.heading=previousHeading;
+      v.heading=orientation;
     }
   }else {v.position=candidate;v.heading=heading;}
   v.speed=speed;
