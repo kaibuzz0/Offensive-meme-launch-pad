@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRoadBuildInteraction } from '../city-road-build-interaction.js';
+import { buildFixture } from './road-build-fixture.mjs';
 
 test('equal revision with reordered inventory and journal keys is idempotent', async () => {
-  const initial = { revision: 4, inventory: { wood: 3, stone: 2 }, journal: { seed: 7, edits: [] } };
-  const reordered = { journal: { edits: [], seed: 7 }, inventory: { stone: 2, wood: 3 }, revision: 4 };
+  const initial = buildFixture(4, { wood: 3, stone: 2 });
+  const reordered = Object.fromEntries(Object.entries(initial).reverse());
+  reordered.inventory = Object.fromEntries(Object.entries(initial.inventory).reverse());
+  reordered.journal = Object.fromEntries(Object.entries(initial.journal).reverse());
   let renders = 0;
   const feedback = [];
   const commands = {
@@ -13,7 +16,7 @@ test('equal revision with reordered inventory and journal keys is idempotent', a
     placeWorkbench: async () => reordered
   };
   const ui = createRoadBuildInteraction(commands, {
-    onCommitted: () => { renders++; },
+    onCommitted: () => { renders++; return true; },
     onFeedback: event => feedback.push(event)
   });
   assert.equal((await ui.restore()).revision, 4);
