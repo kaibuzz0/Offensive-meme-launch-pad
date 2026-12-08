@@ -36,9 +36,12 @@ test('unavailable or malformed cave support never becomes a drivable floor',()=>
   vehicle.speed=10;
   const original=structuredClone(vehicle);
   for(const height of [undefined,NaN,Infinity,-Infinity]){
-    assert.throws(()=>stepVehicle(vehicle,{},1/60,{
+    const stopped=stepVehicle(vehicle,{},1/60,{
       requireCollision:true,canOccupy:()=>true,groundHeightAt:()=>height
-    }),/finite height/);
+    });
+    assert.deepEqual(stopped.position,original.position);
+    assert.equal(stopped.heading,original.heading);
+    assert.equal(stopped.speed,0);
     assert.deepEqual(vehicle,original);
   }
 });
