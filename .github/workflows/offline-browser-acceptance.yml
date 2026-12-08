@@ -1,0 +1,31 @@
+name: Offline Solo browser acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/city-offline-browser-acceptance.mjs'
+      - '.github/workflows/offline-browser-acceptance.yml'
+      - 'sw.js'
+      - 'city.html'
+      - 'city-terrain-mode.js'
+      - 'city-voxel-physics.js'
+      - 'city-voxel-world.js'
+      - 'city-voxel-renderer.js'
+      - 'city-road-building.js'
+permissions:
+  contents: read
+concurrency:
+  group: offline-browser-acceptance
+  cancel-in-progress: true
+jobs:
+  offline-solo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real Chromium offline Solo acceptance
+        run: node scripts/city-offline-browser-acceptance.mjs
