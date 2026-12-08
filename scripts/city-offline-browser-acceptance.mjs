@@ -1,0 +1,112 @@
+// Real Chromium acceptance in a disposable profile. No production saves,
+// wallet credentials, or remote API are used. Mobile viewport is emulation,
+// not physical Android evidence.
+import assert from 'node:assert/strict';
+import {spawn,spawnSync} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+import {createCityServer} from '../server/city-server.mjs';
+const bin=process.env.CHROME_BIN||['google-chrome','google-chrome-stable','chromium','chromium-browser']
+ .map(name=>spawnSync('which',[name],{encoding:'utf8'})).find(r=>r.status===0)?.stdout.trim();
+if(!bin)throw Error('Chrome/Chromium required');
+const profile=await mkdtemp(path.join(tmpdir(),'meme-city-offline-'));
+const {server}=createCityServer();
+let chrome,ws;
+const pending=new Map();let serial=0;
+function send(method,params={}){
+ return new Promise((resolve,reject)=>{
+  const id=++serial;
+  const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},20000);
+  pending.set(id,{resolve:v=>{clearTimeout(timer);resolve(v);},reject:e=>{clearTimeout(timer);reject(e);}});
+  ws.send(JSON.stringify({id,method,params}));
+ });
+}
+async function evaluate(expression){
+ const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+ if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);
+ return result.result.value;
+}
+async function until(fn,label,ms=30000){
+ let last;const deadline=Date.now()+ms;
+ while(Date.now()<deadline){
+  try{const v=await fn();if(v)return v;}catch(e){last=e;}
+  await delay(150);
+ }
+ throw Error('Timed out: '+label+(last?' ('+last.message+')':''));
+}
+async function navigate(url){
+ const result=await send('Page.navigate',{url});
+ if(result.errorText)throw Error(result.errorText);
+ await until(()=>evaluate('location.href==='+JSON.stringify(url)+'&&document.readyState==="complete"'),'navigation '+url);
+}
+try{
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+ const base='http://127.0.0.1:'+server.address().port+'/';
+ chrome=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'--no-first-run','about:blank'],{stdio:'ignore'});
+ const port=await until(async()=>Number((await readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]),'CDP port');
+ const tab=await (await fetch('http://127.0.0.1:'+port+'/json/new?about:blank',{method:'PUT'})).json();
+ ws=new WebSocket(tab.webSocketDebuggerUrl);
+ await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);const p=pending.get(m.id);if(!p)return;pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);});
+ await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
+ await send('Emulation.setDeviceMetricsOverride',{width:891,height:411,deviceScaleFactor:1,mobile:true});
+ await send('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
+ await navigate(base+'index.html');
+ await until(()=>evaluate('!!navigator.serviceWorker.controller'),'installed controlling service worker',60000);
+ const cache=await evaluate("(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith('offensive-shell-solo-'));return name?{name,urls:(await (await caches.open(name)).keys()).map(r=>r.url)}:null})()");
+ assert.ok(cache?.urls.some(url=>url.endsWith('/city.html')));
+ assert.ok(cache.urls.every(url=>!/wallet|tokens\.js|api\//.test(url)));
+ const play=await evaluate("document.querySelector('a[href=\"city.html?terrain=1\"]')?.href");
+ assert.equal(play,base+'city.html?terrain=1');
+ // Online setup uses a deterministic, isolated save fixture near the real crate.
+ await navigate(play);
+ await until(()=>evaluate('!!window.CityVoxelWorld&&!!document.querySelector("#city-voxel-status")'),'online game bootstrap');
+ const fixture=await evaluate(`(()=>{
+  const seed='offline-browser-acceptance';
+  const atlas=CityTerrainWorld.createTerrain(seed,CityFrontier.regions);
+  const voxel=CityVoxelWorld.createVoxelWorld(atlas);
+  const crate=voxel.gateRoad.supplies;
+  const physics=CityVoxelPhysics.createController(voxel,{x:crate.x,z:crate.z});
+  const pose=physics.snapshot();
+  localStorage.setItem('meme-city-terrain-seed-v1',seed);
+  localStorage.setItem('meme-city-terrain-position-v1:'+seed,JSON.stringify({version:atlas.version,seed,x:pose.x,y:pose.z,vertical:pose.y,yaw:0,pitch:0}));
+  return {seed,x:pose.x,z:pose.z};
+ })()`);
+ await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+ await navigate(base+'index.html');
+ const offlinePlay=await evaluate("document.querySelector('a[href=\"city.html?terrain=1\"]')?.href");
+ assert.equal(offlinePlay,play,'offline notice must provide the actual Solo entry');
+ await evaluate("document.querySelector('a[href=\"city.html?terrain=1\"]').click();true");
+ await until(()=>evaluate('location.href==='+JSON.stringify(play)+'&&!!document.querySelector("#city-voxel-status")'),'offline Solo bootstrap',60000);
+ assert.equal(await evaluate('typeof window.OffensiveWallet'),'undefined','wallet runtime must not execute offline');
+ await evaluate("document.querySelector('#start-button').click();true");
+ await until(()=>evaluate("document.querySelector('#city-voxel-status')?.dataset.playerMode==='first-person'"),'offline first person');
+ await until(()=>evaluate("document.querySelector('#city-voxel-status')?.dataset.physicsUnavailable==='false'"),'working shared physics');
+ const state=()=>evaluate("(()=>{const d=document.querySelector('#city-voxel-status').dataset;return {x:Number(d.worldX),z:Number(d.worldZ),renderer:d.renderer}})()");
+ const before=await state();
+ assert.ok(Math.hypot(before.x-fixture.x,before.z-fixture.z)<.1,'restored fixture pose');
+ // Use the actual game interaction, not an inventory write by the harness.
+ await evaluate("document.querySelector('#city-road-supplies').click();true");
+ const key='meme-city-road-supplies-v1:'+fixture.seed;
+ await until(()=>evaluate('localStorage.getItem('+JSON.stringify(key)+')==="1"'),'durable offline pickup');
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
+ await delay(400);
+ await send('Input.dispatchKeyEvent',{type:'keyUp',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
+ const moved=await state();
+ assert.ok(Math.hypot(moved.x-before.x,moved.z-before.z)>.1,'offline movement must actually advance');
+ await navigate(play);
+ await until(()=>evaluate('!!document.querySelector("#city-voxel-status")'),'offline reload');
+ await evaluate("document.querySelector('#start-button').click();true");
+ await until(()=>evaluate("document.querySelector('#city-voxel-status')?.dataset.physicsUnavailable==='false'"),'restored physics');
+ const restored=await state();
+ assert.ok(Math.hypot(restored.x-moved.x,restored.z-moved.z)<.1,'position must survive offline reload');
+ assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),'1','pickup must survive offline reload');
+ assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\/8/);
+ console.log(JSON.stringify({passed:true,scope:'mobile-emulated Chromium, offline Canvas Solo',cacheEntries:cache.urls.length,before,moved,restored,pickupPersisted:true,walletRuntime:false,physicalAndroid:false,acceleratedParity:false},null,2));
+}finally{
+ ws?.close();chrome?.kill();
+ await new Promise(resolve=>server.close(resolve));
+ await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});
+}
