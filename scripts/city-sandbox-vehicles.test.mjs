@@ -32,8 +32,8 @@ test('invalid timestep and controls rejected',()=>{
 
 test('vehicle movement fails closed without a canonical collision query',()=>{
  const v=createVehicle();
- assert.throws(()=>stepVehicle(v,{throttle:1},1/60),/collision predicate required/);
- assert.throws(()=>stepVehicle(v,{throttle:1},1/60,{canOccupy:true}),/collision predicate required/);
+ assert.throws(()=>stepVehicle(v,{throttle:1},1/60),/canonical world collision adapter/);
+ assert.throws(()=>stepVehicle(v,{throttle:1},1/60,{canOccupy:true}),/canOccupy must be a function/);
  assert.deepEqual(v,createVehicle());
 });
 test('blocked steering cannot rotate vehicle through an obstacle',()=>{
@@ -71,8 +71,8 @@ test('steering sweep exposes interpolated chassis heading and position to collis
    return true;
  }});
  assert.ok(seen.length>1);
- assert.ok(seen[0].heading>v.heading);
- assert.ok(seen[0].heading<next.heading);
+ assert.equal(seen[0].heading,v.heading,'starting footprint must be checked first');
+ assert.ok(seen.slice(1).some(s=>s.heading>v.heading&&s.heading<next.heading));
  assert.equal(seen.at(-1).heading,next.heading);
  assert.deepEqual(seen.at(-1).position,next.position);
  assert.ok(seen.every(s=>s.point===s.position));
@@ -213,7 +213,10 @@ test('vehicle occupancy adapter must return an explicit boolean',()=>{
  const vehicle=createVehicle('car');
  vehicle.speed=12;
  for(const invalid of [undefined,null,0,1,'yes']){
-  assert.throws(()=>stepVehicle(vehicle,{},1/60,{canOccupy:()=>invalid}),/canOccupy must return a boolean/);
+  const stopped=stepVehicle(vehicle,{},1/60,{canOccupy:()=>invalid});
+  assert.deepEqual(stopped.position,vehicle.position);
+  assert.equal(stopped.heading,vehicle.heading);
+  assert.equal(stopped.speed,0);
   assert.deepEqual(vehicle.position,{x:0,y:0,z:0},'invalid query must not mutate caller state');
  }
  assert.equal(stepVehicle(vehicle,{},1/60,{canOccupy:()=>false}).speed,0);
