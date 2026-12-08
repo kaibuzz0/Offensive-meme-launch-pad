@@ -212,17 +212,21 @@
  function recoverPerspective(factory){
   let replacement=null;
   try{replacement=factory();}catch(err){status.dataset.rendererError=String(err?.message||err).slice(0,120);}
+  if(!replacement){
+   // Keep the current world and renderer identity until a replacement exists.
+   // In particular, context loss may recover on a later restore event.
+   syncView();
+   status.textContent='3D unavailable · retry rendering';
+   renderHint.textContent='3D unavailable · retry rendering or use the 2D map';
+   renderHint.hidden=false;
+   return false;
+  }
   const previous=perspective;
   perspective=replacement;
-  firstPerson=!!replacement;
-  try{previous?.dispose();}catch{}
+  if(!previous)firstPerson=true;
+  if(previous!==replacement){try{previous?.dispose();}catch{}}
   syncView();
-  if(!replacement){
-   status.textContent='3D unavailable · switch to 2D map';
-   renderHint.textContent='3D unavailable · use the 2D map control';
-   renderHint.hidden=false;
-  }
-  return !!replacement;
+  return true;
  }
  voxelCanvas.addEventListener('webglcontextlost',event=>{
   event.preventDefault();
@@ -231,8 +235,7 @@
  });
  voxelCanvas.addEventListener('webglcontextrestored',()=>{
   if(!contextInterrupted)return;
-  contextInterrupted=false;
-  recoverPerspective(openPerspective);
+  if(recoverPerspective(openPerspective))contextInterrupted=false;
  });
  function syncView(){
   const threeD=!!perspective&&firstPerson&&!atlas;
@@ -520,7 +523,7 @@
   last=t;
   if(running&&!paused){
    const move=movement();
-   if(firstPerson&&perspective&&!atlas){
+   if(firstPerson&&perspective&&!atlas&&(!contextInterrupted||perspective.software)){
     // Frame-time normalization, clamped at 50ms, keeps look speed stable
     // between software/accelerated renderers and independent of movement.
     player.yaw+=lookStick.x*dt*2.55;
@@ -578,6 +581,9 @@
    if(sealClaimed)gateButton.textContent='Gate seal collected';
    const size=resize();
    if(atlas)drawAtlas(size.w,size.h);
+   else if(contextInterrupted&&!perspective?.software){
+    renderHint.hidden=false;renderHint.textContent='3D unavailable · retry rendering';
+   }
    else if(firstPerson&&perspective){
     const ground=voxel.surfaceAt(Math.floor(player.x),Math.floor(player.y));
     if(ground){
