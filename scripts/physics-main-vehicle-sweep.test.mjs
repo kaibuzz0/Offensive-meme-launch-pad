@@ -50,7 +50,8 @@ test('steering sweep checks intermediate rotated chassis orientation',()=>{
     }
   });
   assert.ok(headings.length>=3,'sweep must reach a later collision sample');
-  assert.ok(headings.every(h=>h>0),'occupancy must receive swept orientation');
+  assert.equal(headings[0],car.heading,'check original footprint before rotating');
+  assert.ok(headings.slice(1).every(h=>h>0),'occupancy must receive swept orientation');
   assert.ok(headings[1]>headings[0],'orientation must advance between sweep samples');
   assert.equal(result.position.z,0);
   assert.equal(result.speed,0);
@@ -60,16 +61,20 @@ test('swept steering follows the shortest heading arc across the pi boundary',()
   const car=createVehicle('car',{x:0,y:0,z:0});
   car.heading=Math.PI-0.01;
   car.speed=30;
-  const headings=[];
+  const headings=[],translated=[];
   stepVehicle(car,{steering:1},0.1,{
-    canOccupy(_position,vehicle){headings.push(vehicle.heading);return true;}
+    canOccupy(position,vehicle){(position.x===0&&position.z===0?headings:translated).push(vehicle.heading);return true;}
   });
   assert.ok(headings.length>2);
   // Compare signed shortest-arc displacement, not absolute wrapped angles:
   // the final valid sample may be below -3 radians at this speed.
   const delta=h=>Math.atan2(Math.sin(h-car.heading),Math.cos(h-car.heading));
   const turns=headings.map(delta);
-  assert.ok(turns.every(turn=>turn>0&&turn<1),'sweep must follow the short positive arc');
+  assert.equal(turns[0],0);
+  assert.ok(turns.slice(1).every(turn=>turn>0&&turn<1),'sweep must follow the short positive arc');
+  const travelTurns=translated.map(delta);
+  assert.ok(travelTurns.length>0&&travelTurns.every(turn=>turn>0&&turn<1));
+  assert.ok(travelTurns.every((turn,i)=>i===0||turn>=travelTurns[i-1]));
   assert.ok(turns.every((turn,i)=>i===0||turn>=turns[i-1]),'heading must advance monotonically through the seam');
 });
 
