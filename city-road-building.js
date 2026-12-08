@@ -16,6 +16,9 @@
       Math.abs(raw.x)<1000000&&Math.abs(raw.z)<1000000)saved=Object.freeze({...raw});
   }catch{}
   let crafted=false;
+  // A loaded controller must not silently retarget a replaced workbench.
+  let observedBench=saved?`${saved.x},${saved.z}`:null;
+  let benchInvalidated=false;
   function refresh(){
    // Read through shared localStorage so another open tab's completed build
    // becomes visible without reloading. Reject malformed/future saves.
@@ -26,8 +29,10 @@
      record.kind==='workbench'&&Number.isSafeInteger(record.x)&&
      Number.isSafeInteger(record.z)&&Math.abs(record.x)<1000000&&
      Math.abs(record.z)<1000000?Object.freeze({...record}):null;
-    crafted=!!saved&&storage.getItem(CRAFT_KEY+seed)==='torch-1';
-   }catch{saved=null;crafted=false;}
+    if(observedBench!==null&&(!saved||`${saved.x},${saved.z}`!==observedBench))benchInvalidated=true;
+    if(saved&&observedBench===null)observedBench=`${saved.x},${saved.z}`;
+    crafted=!!saved&&!benchInvalidated&&saved.craftBlocked!==true&&storage.getItem(CRAFT_KEY+seed)==='torch-1';
+   }catch{if(observedBench!==null)benchInvalidated=true;saved=null;crafted=false;}
   }
   refresh();
   return Object.freeze({
@@ -36,7 +41,7 @@
     // Crafting happens at the actual saved workbench, not the supply cache.
     // This matters when the cache and workbench are several voxels apart.
     refresh();
-    if(!saved||crafted||!position||!Number.isFinite(position.x)||!Number.isFinite(position.z)||
+    if(!saved||benchInvalidated||saved.craftBlocked===true||crafted||!position||!Number.isFinite(position.x)||!Number.isFinite(position.z)||
        Math.hypot(position.x-saved.x,position.z-saved.z)>=10)return false;
     try{
      // A second open tab may have crafted since this controller was created.
@@ -65,16 +70,20 @@
     // coordinates before writing: JSON.stringify(NaN) silently stores null.
     if(!site||!Number.isSafeInteger(site.x)||!Number.isSafeInteger(site.z)||
        Math.abs(site.x)>999990||Math.abs(site.z)>999990)return false;
-    const next=Object.freeze({version:VERSION,seed,kind:'workbench',
-     x:site.x+5,z:site.z+4});
+    let next;
     try{
+     // A pre-existing craft marker without a bench is not a valid reward.
+     // Preserve it for inspection but bind the new bench to a blocked craft state.
+     const orphan=storage.getItem(CRAFT_KEY+seed)!==null;
+     next=Object.freeze({version:VERSION,seed,kind:'workbench',
+      x:site.x+5,z:site.z+4,...(orphan?{craftBlocked:true}:{})});
      // A second tab may have placed a bench since this controller loaded.
      // Preserve existing, corrupt, or future-version records rather than overwriting.
      if(storage.getItem(key)!==null)return false;
      storage.setItem(key,JSON.stringify(next));
      if(storage.getItem(key)!==JSON.stringify(next))return false;
     }catch{return false;}
-    saved=next;return true;
+    saved=next;observedBench=`${next.x},${next.z}`;benchInvalidated=false;return true;
    }
   });
  }
