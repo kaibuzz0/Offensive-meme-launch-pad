@@ -478,6 +478,11 @@
   }
   const naturalSpawn=spawnAt();
   gateRoad=buildGateRoad(naturalSpawn,rawColumn,seed);
+  // Materialize the two immutable starter descriptors at world creation.
+  // Proximity activation must not populate terrain or cave caches, including
+  // the first large-radius query made before any owning chunk is streamed.
+  roadsideActors=Object.freeze([roadsideWildlife()]);
+  keeperActors=Object.freeze([keeper()]);
   // Index the finite starter structures once by owning chunk. Streaming a
   // remote chunk must not scan every fortress/lodge part on each visit.
   // Preserve original source boxes for collision and stable fragment IDs.
