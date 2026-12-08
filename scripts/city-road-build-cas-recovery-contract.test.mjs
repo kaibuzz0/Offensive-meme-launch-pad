@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRoadBuildInteraction } from '../city-road-build-interaction.js';
+import { buildFixture } from './road-build-fixture.mjs';
 
 test('cross-tab placement conflict restores winner without replaying resource spending', async () => {
-  const original = { revision: 2, inventory: { supplies: 8 }, edits: [] };
-  const winner = { revision: 3, inventory: { supplies: 0 }, edits: [{ id: 'bench', x: 4, z: 8 }] };
+  const original = buildFixture(2, { supplies: 8 }, []);
+  const winner = buildFixture(3, { supplies: 0 }, [{ id: 'bench', x: 4, z: 8 }]);
   let durable = structuredClone(original);
   let placeCalls = 0;
   const shown = [];
@@ -18,7 +19,7 @@ test('cross-tab placement conflict restores winner without replaying resource sp
       throw new Error('building changed in another session; retry');
     }
   }, {
-    onCommitted: snapshot => { shown.push(structuredClone(snapshot)); },
+    onCommitted: snapshot => { shown.push(structuredClone(snapshot)); return true; },
     onFeedback: notice => notices.push(notice)
   });
   assert.deepEqual(await interaction.restore(), original);
