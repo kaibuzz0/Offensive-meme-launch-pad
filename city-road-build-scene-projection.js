@@ -42,8 +42,13 @@ export function diffCommittedConstruction(previous, next, expectedSeed) {
       return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
     return value;
   }
+  // A journal is a coordinate-keyed set: serialized entry ordering is not state.
+  function normalizeJournalOrder(record) {
+    return { ...record, journal: { ...record.journal,
+      edits: [...record.journal.edits].sort((a, b) => a.x-b.x || a.y-b.y || a.z-b.z) } };
+  }
   if (prior && current.revision === prior.revision &&
-      JSON.stringify(canonical(previous)) !== JSON.stringify(canonical(next)))
+      JSON.stringify(canonical(normalizeJournalOrder(previous))) !== JSON.stringify(canonical(normalizeJournalOrder(next))))
     throw new Error('conflicting construction snapshot at equal revision');
   const oldEdits = new Map((prior?.edits ?? []).map(edit => [edit.id, edit]));
   if (prior && current.revision === prior.revision &&
