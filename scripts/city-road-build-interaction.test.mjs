@@ -1,9 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRoadBuildInteraction } from '../city-road-build-interaction.js';
+import { createVoxelEditJournal } from '../city-sandbox-mining.js';
+import { BUILD_STATE_VERSION } from '../city-road-build-transaction.js';
+
+// Positive fixtures must satisfy the real durable record schema. A revision may
+// advance without adding a surviving voxel (e.g. an edit followed by removal).
+function committedRecord(revision, supplies, withWorkbench = false) {
+  const seed = 'interaction-fixture';
+  const journal = createVoxelEditJournal(seed);
+  for (let i = 0; i < revision; i++) {
+    journal.apply({ x: 0, y: 0, z: 0, block: i === revision - 1 && withWorkbench ? 'workbench' : i % 2 ? 'stone' : null });
+  }
+  return { version: BUILD_STATE_VERSION, seed, revision: journal.revision,
+    inventory: { supplies }, journal: journal.snapshot() };
+}
+
 
 test('missing renderer never reports a displayed scene or saved visual success', async () => {
-  const record = { revision: 1, inventory: { supplies: 8 } };
+  const record = committedRecord(1, 8);
   const feedback = [];
   let calls = 0;
   const ui = createRoadBuildInteraction({
@@ -20,7 +35,7 @@ test('missing renderer never reports a displayed scene or saved visual success',
 });
 
 test('only committed records are displayed, and reload restores a detached snapshot', async () => {
-  const saved = { revision: 1, inventory: { supplies: 8 }, journal: { edits: [] } };
+  const saved = committedRecord(1, 8);
   const shown = [];
   const commands = {
     read: async () => saved,
@@ -56,14 +71,14 @@ test('double tap cannot issue two concurrent resource commands', async () => {
   const second = ui.collect({ x: 0, y: 0, z: 0 });
   assert.equal(await second, null);
   assert.equal(count, 1);
-  release({ revision: 1, inventory: { supplies: 8 } });
+  release(committedRecord(1, 8));
   await first;
   assert.equal(ui.busy, false);
 });
 
 test('render callback failure does not misreport a committed transaction as failed', async () => {
   const events = [];
-  const record = { revision: 1, inventory: { supplies: 8 } };
+  const record = committedRecord(1, 8);
   const ui = createRoadBuildInteraction({
     read: async () => record,
     collectRoadSupplies: async () => record,
@@ -78,7 +93,7 @@ test('render callback failure does not misreport a committed transaction as fail
 
 test('cross-tab revision conflict refreshes committed scene without replaying spending', async () => {
   const events = [];
-  const current = { revision: 2, inventory: { supplies: 0 }, journal: { edits: [{ block: 'workbench' }] } };
+  const current = committedRecord(2, 0, true);
   let attempts = 0;
   const ui = createRoadBuildInteraction({
     read: async () => current,
@@ -97,7 +112,7 @@ test('cross-tab revision conflict refreshes committed scene without replaying sp
 });
 
 test('restore returns the saved record even when the renderer fails', async () => {
-  const record = { revision: 7, inventory: { supplies: 0 } };
+  const record = committedRecord(7, 0);
   const events = [];
   const ui = createRoadBuildInteraction({
     read: async () => record,
@@ -115,7 +130,7 @@ test('restore returns the saved record even when the renderer fails', async () =
 
 test('empty command result cannot produce a false saved notification or overwrite the scene', async () => {
   const events = [];
-  const committed = { revision: 3, inventory: { supplies: 8 } };
+  const committed = committedRecord(3, 8);
   const ui = createRoadBuildInteraction({
     read: async () => committed,
     collectRoadSupplies: async () => null,
@@ -137,7 +152,7 @@ test('stale command response cannot replace a newer restored revision', async ()
   const events = [];
   let resolveCollect;
   const ui = createRoadBuildInteraction({
-    read: async () => ({ revision: 4, inventory: { supplies: 0 } }),
+    read: async () => (committedRecord(4, 0)),
     collectRoadSupplies: () => new Promise(resolve => { resolveCollect = resolve; }),
     placeWorkbench: async () => null
   }, {
@@ -147,7 +162,7 @@ test('stale command response cannot replace a newer restored revision', async ()
   await ui.restore();
   // A delayed response from a stale command must not roll back revision 4.
   const pending = ui.collect({ x: 1, y: 2, z: 3 });
-  resolveCollect({ revision: 3, inventory: { supplies: 8 } });
+  resolveCollect(committedRecord(3, 8));
   assert.equal(await pending, null);
   assert.equal(ui.snapshot.revision, 4);
   assert.deepEqual(events.filter(event => event[0] === 'scene'), [['scene', 4]]);
@@ -155,17 +170,17 @@ test('stale command response cannot replace a newer restored revision', async ()
 });
 
 test('stale restore read cannot roll back a newer committed scene', async () => {
-  let saved = { revision: 5, inventory: { supplies: 0 } };
+  let saved = committedRecord(5, 0);
   const scenes = [];
   const ui = createRoadBuildInteraction({
     read: async () => saved,
-    collectRoadSupplies: async () => ({ revision: 6, inventory: { supplies: 8 } }),
+    collectRoadSupplies: async () => (committedRecord(6, 8)),
     placeWorkbench: async () => null
   }, { onCommitted: record => { scenes.push(record.revision); return true; } });
   await ui.restore();
   await ui.collect({ x: 1, y: 2, z: 3 });
   assert.equal(ui.snapshot.revision, 6);
-  saved = { revision: 5, inventory: { supplies: 0 } };
+  saved = committedRecord(5, 0);
   assert.equal((await ui.restore()).revision, 6);
   assert.deepEqual(scenes, [5, 6]);
   assert.equal(ui.snapshot.inventory.supplies, 8);
@@ -173,14 +188,14 @@ test('stale restore read cannot roll back a newer committed scene', async () => 
 
 test('conflict recovery cannot repaint a stale read over newer committed state', async () => {
   const scenes = [];
-  let saved = { revision: 6, inventory: { supplies: 0 } };
+  let saved = committedRecord(6, 0);
   const ui = createRoadBuildInteraction({
     read: async () => saved,
     collectRoadSupplies: async () => { throw new Error('building changed in another session; retry'); },
     placeWorkbench: async () => null
   }, { onCommitted: record => { scenes.push(record.revision); return true; } });
   await ui.restore();
-  saved = { revision: 5, inventory: { supplies: 8 } };
+  saved = committedRecord(5, 8);
   assert.equal(await ui.collect({ x: 0, y: 0, z: 0 }), null);
   assert.deepEqual(scenes, [6]);
   assert.equal(ui.snapshot.revision, 6);
@@ -189,7 +204,7 @@ test('conflict recovery cannot repaint a stale read over newer committed state',
 
 test('malformed committed records never replace inventory or render a scene', async () => {
   const scenes = [], events = [];
-  const valid = { revision: 2, inventory: { supplies: 8 }, journal: { edits: [] } };
+  const valid = committedRecord(2, 8);
   let saved = valid;
   const ui = createRoadBuildInteraction({
     read: async () => saved,
@@ -212,7 +227,7 @@ test('malformed committed records never replace inventory or render a scene', as
 
 
 test('equal-revision divergent save cannot silently replace a committed scene', async () => {
-  let saved = { revision: 4, inventory: { supplies: 8 } };
+  let saved = committedRecord(4, 8);
   const scenes = [], feedback = [];
   const ui = createRoadBuildInteraction({
     read: async () => saved,
@@ -223,7 +238,7 @@ test('equal-revision divergent save cannot silently replace a committed scene', 
     onFeedback: event => feedback.push(event.kind)
   });
   await ui.restore();
-  saved = { revision: 4, inventory: { supplies: 0 } };
+  saved = committedRecord(4, 0);
   assert.equal(await ui.restore(), null);
   assert.equal(await ui.collect({ x: 0, y: 0, z: 0 }), null);
   assert.equal(ui.snapshot.inventory.supplies, 8);
@@ -232,7 +247,7 @@ test('equal-revision divergent save cannot silently replace a committed scene', 
 });
 
 test('restoring the same revision retries rendering after a transient scene failure', async () => {
-  const record = { revision: 9, inventory: { supplies: 0 }, journal: { edits: [{ block: 'workbench' }] } };
+  const record = committedRecord(9, 0, true);
   let fail = true;
   const rendered = [];
   const ui = createRoadBuildInteraction({
@@ -256,7 +271,7 @@ test('restoring the same revision retries rendering after a transient scene fail
 });
 
 test('refreshScene recovers renderer without repeating a committed pickup', async () => {
-  const record = { revision: 11, inventory: { supplies: 8 }, journal: { edits: [] } };
+  const record = committedRecord(11, 8);
   let pickups = 0;
   let renderAttempts = 0;
   let ready = false;
@@ -283,7 +298,7 @@ test('refreshScene recovers renderer without repeating a committed pickup', asyn
 });
 
 test('idempotent command response retries failed scene without repeating resource spending', async () => {
-  const record = { revision: 12, inventory: { supplies: 8 } };
+  const record = committedRecord(12, 8);
   let attempts = 0, pickups = 0, ready = false;
   const feedback = [];
   const ui = createRoadBuildInteraction({
@@ -306,7 +321,7 @@ test('idempotent command response retries failed scene without repeating resourc
 });
 
 test('renderer recovery uses latest cross-tab ledger revision without repeating resource spending', async () => {
-  let saved = { revision: 1, inventory: { supplies: 8 }, journal: { edits: [] } };
+  let saved = committedRecord(1, 8);
   const scenes = [];
   let spending = 0;
   const ui = createRoadBuildInteraction({
@@ -315,7 +330,7 @@ test('renderer recovery uses latest cross-tab ledger revision without repeating 
     placeWorkbench: async () => { spending++; return saved; }
   }, { onCommitted: record => { scenes.push(record.revision); return true; } });
   await ui.restore();
-  saved = { revision: 2, inventory: { supplies: 0 }, journal: { edits: [{ block: 'workbench' }] } };
+  saved = committedRecord(2, 0, true);
   assert.equal(await ui.refreshScene({ force: true }), true);
   assert.deepEqual(scenes, [1, 2]);
   assert.equal(ui.snapshot.inventory.supplies, 0);
@@ -323,7 +338,7 @@ test('renderer recovery uses latest cross-tab ledger revision without repeating 
 });
 
 test('renderer recovery rejects divergent equal-revision ledger records', async () => {
-  let saved = { revision: 3, inventory: { supplies: 8 } };
+  let saved = committedRecord(3, 8);
   const scenes = [], events = [];
   const ui = createRoadBuildInteraction({
     read: async () => structuredClone(saved),
@@ -334,7 +349,7 @@ test('renderer recovery rejects divergent equal-revision ledger records', async 
     onFeedback: event => events.push(event.kind)
   });
   await ui.restore();
-  saved = { revision: 3, inventory: { supplies: 0 } };
+  saved = committedRecord(3, 0);
   assert.equal(await ui.refreshScene({ force: true }), false);
   assert.deepEqual(scenes, [8]);
   assert.equal(ui.snapshot.inventory.supplies, 8);
