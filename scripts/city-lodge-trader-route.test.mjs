@@ -13,28 +13,26 @@ const catalog=Array.from({length:132},(_,i)=>({
 }));
 const world=seed=>ctx.CityVoxelWorld.createVoxelWorld(ctx.CityTerrainWorld.createTerrain(seed,catalog));
 
-test('lodge trader uses stable ID, shared chunk descriptor, and clear terrain near entrance',()=>{
- let validSpawns=0;
+test('lodge supply keeper uses stable ID, shared chunk descriptor, and clear lodge floor',()=>{
  for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
-  const w=world(seed),lodge=w.gateRoad.lodge;
-  const trader=w.actorById('starter-trader:'+seed);
-  if(!trader)continue; // Unsafe seeds intentionally omit actors rather than clipping.
-  validSpawns++;
-  assert.equal(trader.kind,'trader');
-  assert.ok(Math.hypot(trader.x-(lodge.doorX-3),trader.z-lodge.doorZ)<=Math.SQRT2*8,
-   'trader must remain within bounded lodge-entrance search radius');
-  assert.strictEqual(w.chunkAt(Math.floor(trader.x/w.CHUNK_SIZE),Math.floor(trader.z/w.CHUNK_SIZE))
-   .npc.find(actor=>actor.id===trader.id),trader,'chunk streaming must reuse actor identity');
-  assert.equal(w.gateRoad.obstructs(trader.x+.5,trader.y,trader.z+.5,w.PLAYER_HEIGHT,.35),false);
-  assert.strictEqual(world(seed).actorById(trader.id)?.id,trader.id);
+  const w=world(seed),floor=w.gateRoad.lodgeFloor;
+  const keeper=w.actorById('npc:'+w.seed+':roadside-lodge:keeper');
+  assert.ok(keeper,'every representative seed has the persistent supply keeper');
+  assert.equal(keeper.kind,'npc');
+  assert.equal(keeper.role,'supply-keeper');
+  assert.ok(keeper.x>=floor.x&&keeper.x<floor.x+floor.w&&keeper.z>=floor.z&&keeper.z<floor.z+floor.d);
+  assert.equal(keeper.y,Math.max(w.surfaceAt(keeper.x,keeper.z).height+1,floor.y+floor.h));
+  assert.strictEqual(w.chunkAt(Math.floor(keeper.x/w.CHUNK_SIZE),Math.floor(keeper.z/w.CHUNK_SIZE))
+   .npc.find(actor=>actor.id===keeper.id),keeper,'chunk streaming must reuse actor identity');
+  assert.equal(w.gateRoad.obstructs(keeper.x+.5,keeper.y,keeper.z+.5,w.PLAYER_HEIGHT,.35),false);
+  assert.strictEqual(world(seed).actorById(keeper.id)?.id,keeper.id);
  }
- assert.ok(validSpawns>0,'at least one representative seed must expose the playable lodge trader');
 });
 
 test('starter actors remain bounded and uniquely owned across repeated chunk streams',()=>{
  for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
   const w=world(seed);
-  const actors=['starter-trader:'+seed,'starter-wildlife:'+seed]
+  const actors=['npc:'+w.seed+':roadside-lodge:keeper','wildlife:'+w.seed+':fortress-road:0']
    .map(id=>w.actorById(id)).filter(Boolean);
   assert.ok(actors.length<=2);
   assert.equal(new Set(actors.map(actor=>actor.id)).size,actors.length);
@@ -55,7 +53,7 @@ test('starter actors remain bounded and uniquely owned across repeated chunk str
 test('spatial activation uses the same immutable actors without loading chunks',()=>{
  for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
   const w=world(seed);
-  const actors=['starter-trader:'+seed,'starter-wildlife:'+seed]
+  const actors=['npc:'+w.seed+':roadside-lodge:keeper','wildlife:'+w.seed+':fortress-road:0']
    .map(id=>w.actorById(id)).filter(Boolean);
   const initialCache=w.cacheSize(),initialCaves=w.caveCacheSize();
   assert.equal(w.actorsNear(NaN,0,10).length,0);
@@ -82,7 +80,7 @@ test('spatial activation uses the same immutable actors without loading chunks',
 test('repeated actor proximity queries preserve canonical identities and cache budgets',()=>{
  for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
   const w=world(seed);
-  const actors=['starter-trader:'+seed,'starter-wildlife:'+seed]
+  const actors=['npc:'+w.seed+':roadside-lodge:keeper','wildlife:'+w.seed+':fortress-road:0']
    .map(id=>w.actorById(id)).filter(Boolean);
   const terrainBefore=w.cacheSize(),cavesBefore=w.caveCacheSize();
   for(const actor of actors){
@@ -103,21 +101,21 @@ test('repeated actor proximity queries preserve canonical identities and cache b
 test('wildlife ecology and actor descriptors stay deterministic across regeneration',()=>{
  for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
   const a=world(seed),b=world(seed);
-  for(const kind of ['starter-trader','starter-wildlife']){
-   const id=kind+':'+seed,first=a.actorById(id),second=b.actorById(id);
+  for(const kind of ['keeper','wildlife']){
+   const id=kind==='keeper'?'npc:'+a.seed+':roadside-lodge:keeper':'wildlife:'+a.seed+':fortress-road:0',first=a.actorById(id),second=b.actorById(id);
    assert.equal(Boolean(first),Boolean(second),'seeded actor presence must be repeatable');
-   if(!first)continue;
+   assert.ok(first,'canonical actor must exist in every representative world');
    assert.deepEqual(JSON.parse(JSON.stringify(first)),JSON.parse(JSON.stringify(second)),
     'regeneration must preserve actor position, identity and appearance metadata');
    assert.ok(Object.isFrozen(first),'shared actor descriptors must not be mutable simulation state');
    assert.ok(Number.isFinite(first.x)&&Number.isFinite(first.y)&&Number.isFinite(first.z));
-   if(kind==='starter-wildlife'){
+   if(kind==='wildlife'){
     assert.equal(first.kind,'wildlife');
-    assert.ok(['lizard','hare','deer'].includes(first.species),
-     'wildlife must use a recognized biome-derived species');
-    assert.equal(first.behavior,'graze-flee');
+    assert.ok(['fox'].includes(first.species),
+     'roadside wildlife must use the canonical species');
+    assert.equal(first.behavior,'idle');
    }else{
-    assert.equal(first.faction,'starter-settlement');
+    assert.equal(first.faction,'roadside-neutral');
     assert.equal(first.rig,'shared-humanoid');
    }
   }
