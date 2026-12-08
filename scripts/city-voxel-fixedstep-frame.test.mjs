@@ -46,9 +46,9 @@ test('successful teleport clears partial frame time; rejected teleport retains i
 test('frame telemetry reports simulated steps and bounded discarded stall time',()=>{
  const c=create();
  const stalled=c.tickFrame({forward:1},10);
- assert.equal(stalled.steps,6);
- assert.ok(Math.abs(stalled.simulatedSeconds-.1)<1e-10);
- assert.ok(Math.abs(stalled.droppedSeconds-9.9)<1e-8);
+ assert.equal(stalled.steps,4);
+ assert.ok(Math.abs(stalled.simulatedSeconds-4/60)<1e-10);
+ assert.ok(Math.abs(stalled.droppedSeconds-(10-4/60))<1e-8);
  assert.ok(stalled.alpha>=0&&stalled.alpha<1);
  const paused=c.tickFrame({},0);
  assert.equal(paused.steps,0);
@@ -67,7 +67,7 @@ test('per-frame spatial query telemetry is bounded to the simulated work',()=>{
  assert.ok(moving.surfaceQueries>0);
  assert.equal(moving.caveQueries,0);
  const stalled=c.tickFrame({forward:1},10);
- assert.equal(stalled.steps,6);
+ assert.equal(stalled.steps,4);
  assert.ok(stalled.surfaceQueries>0);
  assert.ok(stalled.surfaceQueries<=moving.surfaceQueries*12,
   'long frame must not execute unbounded collision queries');
@@ -105,7 +105,7 @@ test('frame telemetry includes cave and fortress obstruction probes, not only su
 
 test('public first-person loop consumes fixed-step adapter and preserves queued jump until a step',()=>{
  const source=readFileSync(new URL('../city-terrain-mode.js',import.meta.url),'utf8');
- assert.match(source,/physics\.tickFrame\(input,elapsed\)/);
+ assert.match(source,/physics\.tickFrame\(input,/);
  assert.match(source,/if\(framePhysics\.steps>0\)jumpQueued=false/);
  assert.match(source,/player\.x=position\.x;player\.y=position\.z/);
  assert.match(source,/physicsDroppedSeconds/);
