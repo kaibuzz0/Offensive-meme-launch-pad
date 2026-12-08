@@ -44,7 +44,7 @@ async function navigate(url){
 try{
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const base='http://127.0.0.1:'+server.address().port+'/';
- chrome=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'--no-first-run','about:blank'],{stdio:'ignore'});
+ chrome=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--remote-debugging-port=0','--user-data-dir='+profile,'--no-first-run','about:blank'],{stdio:'ignore'});
  const port=await until(async()=>Number((await readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]),'CDP port');
  const tab=await (await fetch('http://127.0.0.1:'+port+'/json/new?about:blank',{method:'PUT'})).json();
  ws=new WebSocket(tab.webSocketDebuggerUrl);
@@ -104,7 +104,60 @@ try{
  assert.ok(Math.hypot(restored.x-moved.x,restored.z-moved.z)<.1,'position must survive offline reload');
  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),'1','pickup must survive offline reload');
  assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\/8/);
- console.log(JSON.stringify({passed:true,scope:'mobile-emulated Chromium, offline Canvas Solo',cacheEntries:cache.urls.length,before,moved,restored,pickupPersisted:true,walletRuntime:false,physicalAndroid:false,acceleratedParity:false},null,2));
+ // Both browser backends must preserve the actual loaded world and inventory.
+ // SwiftShader enables WebGL in headless CI; this is not hardware GPU proof.
+ const rendererReady=renderer=>until(()=>evaluate(`(()=>{const s=document.querySelector('#city-voxel-status');return s?.dataset.renderer===${JSON.stringify(renderer)}&&s.dataset.physicsUnavailable==='false'&&/chunks/.test(s.textContent)&&Number(s.textContent.match(/(\\d+)\\/\\d+ chunks/)?.[1])>0})()`),'visible '+renderer+' terrain',60000);
+ await rendererReady('canvas');
+ await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+ await rendererReady('webgl');
+ const accelerated=await state();
+ assert.ok(Math.hypot(accelerated.x-restored.x,accelerated.z-restored.z)<.1,'switching to WebGL preserves pose');
+ assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),'1','switching renderer preserves inventory');
+ // Find a reproducible approach to a real solid gate part using the exact
+ // world/controller used by the page. Reject fixtures stopped by steep terrain.
+ const wall=await evaluate(`(()=>{
+  const atlas=CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions);
+  const world=CityVoxelWorld.createVoxelWorld(atlas);
+  for(const p of world.gateRoad.parts){
+   if(!p.solid||p.h<world.PLAYER_HEIGHT||p.d<2)continue;
+   const x=p.x-1.5,z=p.z+p.d/2;
+   let ctrl;try{ctrl=CityVoxelPhysics.createController(world,{x,z});}catch{continue;}
+   const initial=ctrl.snapshot();
+   if(world.gateRoad.obstructs(x,initial.y,z,world.PLAYER_HEIGHT,.27))continue;
+   for(let i=0;i<60;i++)ctrl.tick({right:1,yaw:0},1/60);
+   const end=ctrl.snapshot();
+   if(end.x-x>.25&&end.x-x<1.5&&world.gateRoad.obstructs(end.x+.25,end.y,z,world.PLAYER_HEIGHT,.27)){
+    return {x,z,y:initial.y,stopX:end.x,seed:${JSON.stringify(fixture.seed)},version:atlas.version};
+   }
+  }
+  return null;
+ })()`);
+ assert.ok(wall,'a real solid gate collision approach must exist');
+ const posKey='meme-city-terrain-position-v1:'+wall.seed;
+ async function collide(renderer){
+  // Write only in the offline notice, after the previous game saves on pagehide.
+  await navigate(base+'index.html');
+  await evaluate('localStorage.setItem('+JSON.stringify(posKey)+','+JSON.stringify(JSON.stringify({version:wall.version,seed:wall.seed,x:wall.x,y:wall.z,vertical:wall.y,yaw:0,pitch:0}))+');true');
+  await navigate(play);
+  await until(()=>evaluate('!!document.querySelector("#city-voxel-status")'),'collision route');
+  if(renderer==='webgl')await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+  await evaluate("document.querySelector('#start-button').click();true");
+  await rendererReady(renderer);
+  const start=await state();
+  assert.ok(Math.hypot(start.x-wall.x,start.z-wall.z)<.1,'same starting collision pose');
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
+  try{
+   await until(async()=>{const current=await state();return Math.abs(current.x-wall.stopX)<.03;},renderer+' reaches collision boundary',20000);
+   await delay(600);
+   const blocked=await state();
+   assert.ok(Math.abs(blocked.x-wall.stopX)<.03&&Math.abs(blocked.z-wall.z)<.03,renderer+' must not cross wall');
+   return blocked;
+  }finally{await send('Input.dispatchKeyEvent',{type:'keyUp',key:'d',code:'KeyD',windowsVirtualKeyCode:68});}
+ }
+ const canvasCollision=await collide('canvas'),webglCollision=await collide('webgl');
+ assert.ok(Math.hypot(canvasCollision.x-webglCollision.x,canvasCollision.z-webglCollision.z)<.03,'identical gate collision across renderers');
+ assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),'1');
+ console.log(JSON.stringify({passed:true,scope:'mobile-emulated Chromium, Canvas and SwiftShader WebGL Solo',cacheEntries:cache.urls.length,before,moved,restored,pickupPersisted:true,walletRuntime:false,physicalAndroid:false,acceleratedParity:true,accelerated,wall,canvasCollision,webglCollision},null,2));
 }finally{
  ws?.close();chrome?.kill();
  await new Promise(resolve=>server.close(resolve));
