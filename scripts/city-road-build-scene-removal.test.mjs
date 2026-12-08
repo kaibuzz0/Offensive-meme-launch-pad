@@ -7,7 +7,7 @@ function snapshot(revision, edits, supplies = 2) {
   const journal = createVoxelEditJournal('starter');
   for (const edit of edits) journal.apply(edit);
   return { version: 1, seed: 'starter', revision,
-    inventory: { supplies }, journal: journal.snapshot() };
+    inventory: { supplies }, journal: { ...journal.snapshot(), revision } };
 }
 
 test('removing a committed block produces one renderer removal without changing inventory', () => {
