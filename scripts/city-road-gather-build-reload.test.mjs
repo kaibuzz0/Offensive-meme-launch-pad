@@ -77,7 +77,7 @@ test('first-person adapter publishes durable journal and restores it on reload',
   const rendered = [];
   const feedback = [];
   const ui = createRoadBuildInteraction(makeCommands(), {
-    onCommitted: record => rendered.push(structuredClone(record)),
+    onCommitted: record => { rendered.push(structuredClone(record)); return true; },
     onFeedback: event => feedback.push(event)
   });
   await ui.restore();
@@ -93,7 +93,7 @@ test('first-person adapter publishes durable journal and restores it on reload',
   assert.equal(feedback.filter(event => event.kind === 'success').length, 2);
   const restoredScenes = [];
   const reopened = createRoadBuildInteraction(makeCommands(), {
-    onCommitted: record => restoredScenes.push(structuredClone(record))
+    onCommitted: record => { restoredScenes.push(structuredClone(record)); return true; }
   });
   const recovered = await reopened.restore();
   assert.deepEqual(recovered, built);
