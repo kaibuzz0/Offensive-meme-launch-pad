@@ -269,7 +269,15 @@
     let safeY=previousY,blocked=false;
     for(let i=1;i<=intervals;i++){
      const candidateY=previousY+(destinationY-previousY)*i/intervals;
-     if(!structureClear(state.x,candidateY,state.z)||editBlocks(state.x,candidateY,state.z)){blocked=true;break;}
+     try{
+      if(!structureClear(state.x,candidateY,state.z)||editBlocks(state.x,candidateY,state.z)){blocked=true;break;}
+     }catch(error){
+      if(!error.collisionUnavailable)throw error;
+      // Keep the last explicitly clear vertical sample. Unknown geometry
+      // is a temporary barrier, not permission to fall through the chunk.
+      work.collisionUnavailable=true;work.error=error.message;
+      blocked=true;break;
+     }
      safeY=candidateY;
     }
     if(blocked){
@@ -325,7 +333,15 @@
    else if(floor!==null&&state.y>floor+.01&&!structuralLanding){
     // A swept landing on a logical edit may be slightly above its face.
     // Recheck its support while stationary; removal must resume gravity.
-    const supported=state.grounded&&(!structureClear(state.x,state.y-.05,state.z)||editBlocks(state.x,state.y-.05,state.z));
+    let supported=false;
+    if(state.grounded){
+     try{supported=!structureClear(state.x,state.y-.05,state.z)||editBlocks(state.x,state.y-.05,state.z);}
+     catch(error){
+      if(!error.collisionUnavailable)throw error;
+      // Retain temporary support until the authoritative query returns.
+      supported=true;work.collisionUnavailable=true;work.error=error.message;
+     }
+    }
     if(!supported)state.grounded=false;
    }
    const result=snapshot();
