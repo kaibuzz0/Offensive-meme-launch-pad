@@ -98,8 +98,10 @@ test('starter actors stand on terrain without overlapping fortress collision',()
   const ground=world.surfaceAt(actor.x,actor.z);
   assert.ok(ground&&!ground.water&&!ground.mouth,
    'actors require a dry standing surface');
-  assert.equal(actor.y,ground.height+1,
-   'actor feet must follow the canonical terrain grade');
+  const floor=world.gateRoad.lodgeFloor;
+  const onLodge=actor.role==='supply-keeper'&&actor.x>=floor.x&&actor.x<floor.x+floor.w&&actor.z>=floor.z&&actor.z<floor.z+floor.d;
+  const support=onLodge?Math.max(ground.height+1,floor.y+floor.h):ground.height+1;
+  assert.equal(actor.y,support,'actor feet must follow canonical terrain or solid lodge floor');
   for(const [dx,dz] of [[.25,.25],[.75,.25],[.25,.75],[.75,.75]]){
    assert.equal(world.gateRoad.obstructs(actor.x+dx,actor.y,actor.z+dz,
     world.PLAYER_HEIGHT,.35),false,
