@@ -346,7 +346,10 @@
    const totals={surfaceQueries:0,caveQueries:0,structuralQueries:0,obstructionQueries:0,structureCandidates:0,editQueries:0,waterQueries:0,sweepSegments:0};
    try {
     while(accumulator+1e-10>=FIXED_DT&&steps<MAX_SUBSTEPS){
-     tick(input,FIXED_DT);
+     // A queued tap applies to the first simulated step only; a held jump
+     // remains active across the frame. A zero-step frame consumes neither.
+     const stepInput=input?.jumpOnce===true?{...input,jump:input.jump===true||steps===0}:input;
+     tick(stepInput,FIXED_DT);
      const work=profileLastTick();
      for(const key of Object.keys(totals))totals[key]+=work[key];
      accumulator=Math.max(0,accumulator-FIXED_DT);
@@ -368,8 +371,9 @@
     droppedSeconds:discardedInput+droppedBacklog,
     activeBodies:1,...totals});
   }
+  function resetClock(){accumulator=0;}
   function profileLastTick(){return lastWork;}
-  return Object.freeze({tick,tickFrame,snapshot,teleport,floorAt,profileLastTick,
+  return Object.freeze({tick,tickFrame,resetClock,snapshot,teleport,floorAt,profileLastTick,
    FIXED_DT,MAX_SUBSTEPS,
    GRAVITY,JUMP_SPEED,MAX_STEP,PLAYER_HEIGHT:world.PLAYER_HEIGHT});
  }
