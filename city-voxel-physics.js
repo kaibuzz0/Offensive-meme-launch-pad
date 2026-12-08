@@ -16,7 +16,7 @@
   if(!Number.isFinite(world.PLAYER_HEIGHT)||world.PLAYER_HEIGHT<=0)
    throw Error('Finite positive player collision height required');
   // Per-tick physics query counts, independent of visual detail.
-  let lastWork=Object.freeze({surfaceQueries:0,caveQueries:0,structuralQueries:0,editQueries:0,waterQueries:0,sweepSegments:0,requestedSeconds:0,simulatedSeconds:0,discardedSeconds:0,failed:false});
+  let lastWork=Object.freeze({surfaceQueries:0,caveQueries:0,structuralQueries:0,obstructionQueries:0,structureCandidates:0,editQueries:0,waterQueries:0,sweepSegments:0,requestedSeconds:0,simulatedSeconds:0,discardedSeconds:0,failed:false});
   let work=null;
   function floorAt(x,z,referenceY=Infinity){
    if(!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>999900||Math.abs(z)>999900)return null;
@@ -45,7 +45,6 @@
    return top;
   }
   // Counters must exist before spawn sampling invokes floorAt().
-  let surfaceQueries=0, caveQueries=0, obstructionQueries=0, structureCandidates=0;
   const requestedY=Number.isFinite(start.y)?start.y:Infinity;
   const terrainSpawn=floorAt(start.x,start.z,requestedY);
   if(terrainSpawn===null)throw Error('Spawn outside supported world');
@@ -65,6 +64,7 @@
    if(typeof query!=='function')return false;
    // Chunk eviction, unloaded edits or a failing adapter must not crash the
    // fixed-step loop or permit passage through unknown solid geometry.
+   if(work)work.structuralQueries++;
    try{return query(x,y,z,world.PLAYER_HEIGHT,RADIUS)===false;}
    catch(_error){return false;}
   }
@@ -73,6 +73,7 @@
   function gateClear(x,y,z){
    if(!world.gateRoad)return true;
    if(typeof world.gateRoad.obstructs!=='function')return Array.isArray(world.gateRoad.parts);
+   if(work){work.structuralQueries++;work.obstructionQueries++;}
    try{return world.gateRoad.obstructs(x,y,z,world.PLAYER_HEIGHT,RADIUS)===false;}
    catch(_error){return false;}
   }
@@ -88,13 +89,13 @@
    return blocked;
   }
   function structureBlocks(x,y,z){
-   if(work && world.gateRoad)work.structuralQueries++;
    return !gateClear(x,y,z)||!structureClear(x,y,z);
   }
   function teleport(x,z,referenceY=Infinity){
    // A save restore or fast-travel destination must obey the same static
    // collision footprint as walking. Reject invalid destinations atomically.
-   const base=floorAt(x,z,referenceY);
+   let base;
+   try { base=floorAt(x,z,referenceY); } catch { return false; }
    const floor=base===null?null:Math.max(base,Number.isFinite(referenceY)?roofSupportAt(x,referenceY,z):-Infinity);
    if(floor===null||!Number.isFinite(floor))return false;
    if(structureBlocks(x,floor,z))return false;
@@ -173,7 +174,7 @@
   function roofSupportAt(x,y,z){
    let support=-Infinity;
    for(const p of nearbyStructures(x,z)){
-    structureCandidates++;
+    if(work)work.structureCandidates++;
     if(!p||typeof p!=='object'||!p.solid||![p.x,p.y,p.z,p.w,p.h,p.d].every(Number.isFinite)||p.w<=0||p.h<=0||p.d<=0)continue;
     const top=p.y+p.h;
     if(top>y+.01||x+RADIUS<=p.x||x-RADIUS>=p.x+p.w||z+RADIUS<=p.z||z-RADIUS>=p.z+p.d)continue;
@@ -183,7 +184,7 @@
   }
   function tick(input,dt){
    if(!Number.isFinite(dt)||dt<0)throw Error('Invalid time step');
-   work={surfaceQueries:0,caveQueries:0,structuralQueries:0,editQueries:0,waterQueries:0,sweepSegments:0};
+   work={surfaceQueries:0,caveQueries:0,structuralQueries:0,obstructionQueries:0,structureCandidates:0,editQueries:0,waterQueries:0,sweepSegments:0};
    let failed=true;
    // A late collision-query exception must not retain movement from an earlier axis.
    const before={...state};
@@ -208,9 +209,12 @@
    // treating dry terrain below sea level as water. Legacy worlds without
    // this query retain the previous sea-level behavior.
    if(work&&typeof world.isWaterAt==='function')work.waterQueries++;
-   const water=typeof world.isWaterAt==='function'
-    ? !!world.isWaterAt(state.x,state.y+world.PLAYER_HEIGHT*.5,state.z)
-    : !!feet&&state.y<world.SEA_LEVEL;
+   let water=false;
+   if(typeof world.isWaterAt==='function'){
+    // A missing water chunk is not evidence of immersion. Keep ordinary gravity.
+    try { water=world.isWaterAt(state.x,state.y+world.PLAYER_HEIGHT*.5,state.z)===true; }
+    catch { water=false; }
+   } else water=!!feet&&state.y<world.SEA_LEVEL;
    const speed=SPEED*(water?.62:1);
    const dx=(vx*rightX+vz*forwardX)*speed*step;
    const dz=(vx*rightZ+vz*forwardZ)*speed*step;
@@ -280,7 +284,7 @@
    if(Array.isArray(world.gateRoad?.parts)||typeof world.gateRoad?.queryParts==='function'){
     let landing=-Infinity;
     for(const p of nearbyStructures(state.x,state.z)){
-     structureCandidates++;
+     if(work)work.structureCandidates++;
      if(!p||typeof p!=='object'||!p.solid||![p.x,p.y,p.z,p.w,p.h,p.d].every(Number.isFinite)||p.w<=0||p.h<=0||p.d<=0||
         state.x+RADIUS<=p.x||state.x-RADIUS>=p.x+p.w||state.z+RADIUS<=p.z||state.z-RADIUS>=p.z+p.d)continue;
      if(state.vy>0&&previousY+world.PLAYER_HEIGHT<=p.y&&
@@ -324,7 +328,7 @@
    const beforeProfile=lastWork;
    accumulator+=accepted;
    let steps=0;
-   const totals={surfaceQueries:0,caveQueries:0,structuralQueries:0,editQueries:0,waterQueries:0,sweepSegments:0};
+   const totals={surfaceQueries:0,caveQueries:0,structuralQueries:0,obstructionQueries:0,structureCandidates:0,editQueries:0,waterQueries:0,sweepSegments:0};
    try {
     while(accumulator+1e-10>=FIXED_DT&&steps<MAX_SUBSTEPS){
      tick(input,FIXED_DT);
@@ -346,6 +350,7 @@
    if(wholeBacklogSteps>0)accumulator=Math.max(0,accumulator-droppedBacklog);
    return Object.freeze({state:snapshot(),steps,alpha:Math.min(1,accumulator/FIXED_DT),
     simulatedSeconds:steps*FIXED_DT,discardedSeconds:discardedInput+droppedBacklog,
+    droppedSeconds:discardedInput+droppedBacklog,
     activeBodies:1,...totals});
   }
   function profileLastTick(){return lastWork;}
