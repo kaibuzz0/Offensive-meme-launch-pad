@@ -50,7 +50,8 @@ test('failed structural collision reports attempted query and resets after recov
   };
   const player = context.CityVoxelPhysics.createController(world, { x: 0, z: 0 });
   const before = player.snapshot();
-  assert.throws(() => player.tick({ forward: 1 }, 1 / 60), /structure chunk unavailable/);
+  assert.doesNotThrow(() => player.tick({ forward: 1 }, 1 / 60));
+  assert.match(player.profileLastTick().error,/structure chunk unavailable/);
   const failed = player.profileLastTick();
   assert.equal(failed.failed, true);
   assert.equal(failed.structuralQueries, calls);
