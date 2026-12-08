@@ -11,7 +11,7 @@ function boot() {
   const deleted = [];
   const cached = [];
   const scope = 'https://example.test/Offensive-meme-launch-pad/';
-  const cache = { addAll: async urls => cached.push(...urls) };
+  const cache = { addAll: async urls => cached.push(...urls), match: async()=>new Response('static asset') };
   const caches = {
     open: async () => cache,
     keys: async () => [...cacheNames],
@@ -34,14 +34,14 @@ async function dispatch(handler, event) {
   await Promise.all(jobs);
 }
 
-test('offline shell is scoped and does not claim to cache the playable game', async () => {
+test('offline shell is scoped and includes only the approved Solo game', async () => {
   const env = boot();
   await dispatch(env.listeners.get('install'), {});
   assert.ok(env.cached.length > 0);
   for (const url of env.cached) assert.ok(url.startsWith(env.scope), url);
   assert.ok(env.cached.some(url => url.endsWith('/offline.html')));
-  assert.ok(!env.cached.some(url => /\/(?:city\.html|city-terrain-mode\.js|city-voxel-world\.js)$/.test(url)),
-    'A minimal offline shell must not be mistaken for complete offline Solo');
+  for(const asset of ['city.html','city-terrain-mode.js','city-voxel-world.js'])assert.ok(env.cached.includes(env.scope+asset));
+  assert.ok(!env.cached.some(url=>/wallet|token|city\.js|api\//.test(url)));
 });
 
 test('activation deletes only caches owned by this service worker', async () => {
