@@ -11,8 +11,8 @@ function harness() {
   const requests = [];
   const cacheEntries = new Map();
   const cache = {
-    addAll: async urls => { for (const url of urls) cacheEntries.set(url, { url }); },
-    match: async request => cacheEntries.get(typeof request === 'string' ? request : request.url),
+    addAll: async urls => { for (const url of urls) cacheEntries.set(url, new Response('static asset')); },
+    match: async request => cacheEntries.get(typeof request === 'string' ? request : request.url)?.clone(),
   };
   const self = {
     location: { origin: 'https://example.test' },
@@ -40,7 +40,7 @@ test('precache remains bounded and install is repeat-safe', async () => {
   const h = harness();
   await h.dispatch('install');
   const first = [...h.cacheEntries.keys()];
-  assert.equal(first.length, 16);
+  assert.equal(first.length, 17);
   assert(first.every(url => url.startsWith(h.scope)));
   await h.dispatch('install');
   assert.deepEqual([...h.cacheEntries.keys()], first);
@@ -52,7 +52,7 @@ test('ordinary asset requests do not grow the shell cache', async () => {
   for (let i = 0; i < 200; i++) {
     await h.dispatch('fetch', { method: 'GET', mode: 'cors', url: h.scope + 'chunks/' + i + '.bin' });
   }
-  assert.equal(h.cacheEntries.size, 16);
+  assert.equal(h.cacheEntries.size, 17);
   assert.equal(h.requests.length, 0);
 });
 
@@ -62,6 +62,6 @@ test('wallet and multiplayer mutations bypass the shell cache', async () => {
   for (const path of ['api/reward', 'wallet/claim', 'multiplayer/state']) {
     await h.dispatch('fetch', { method: 'POST', mode: 'cors', url: h.scope + path });
   }
-  assert.equal(h.cacheEntries.size, 16);
+  assert.equal(h.cacheEntries.size, 17);
   assert.equal(h.requests.length, 0);
 });
