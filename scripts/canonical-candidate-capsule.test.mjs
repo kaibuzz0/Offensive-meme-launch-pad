@@ -32,6 +32,7 @@ test('airborne structural clearance uses actual feet rather than raised terrain'
     return false;
   }), { x: .4, z: 0 });
   p.tick({ jump: true }, .05);
+  p.tick({}, .05); // rise above the step before testing lateral airborne clearance
   const before = p.snapshot();
   assert.equal(before.grounded, false);
   p.tick({ right: 1 }, .05);
