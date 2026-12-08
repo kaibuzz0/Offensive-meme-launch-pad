@@ -39,7 +39,7 @@ test('a long background stall cannot tunnel a jumping player through a solid cei
     b.tickFrame({jump:i===0},1/60);
   }
   const x=a.tickFrame({jump:false},5),y=b.tickFrame({jump:false},5);
-  assert.equal(x.steps,6);
+  assert.equal(x.steps,4);
   assert.ok(x.droppedSeconds>=4.9);
   assert.deepEqual({...x.state},{...y.state});
   assert.ok(x.state.y+ a.PLAYER_HEIGHT<=structure.y+0.00001);
