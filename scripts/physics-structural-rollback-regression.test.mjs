@@ -35,7 +35,8 @@ test('failed movement query rolls back both axes and reports failed work', () =>
  const c = controller(world);
  const before = {...c.snapshot()};
  fail = true;
- assert.throws(() => c.tick({right: 1, forward: 1}, 0.05), /world query unavailable/);
+ assert.doesNotThrow(() => c.tick({right: 1, forward: 1}, 0.05));
+ assert.match(c.profileLastTick().error,/world query unavailable/);
  assert.deepEqual({...c.snapshot()}, before);
  assert.equal(c.profileLastTick().failed, true);
  fail = false;
