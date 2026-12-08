@@ -14,14 +14,15 @@ function world(obstructs) {
 test('player teleport rejects malformed structure occupancy without mutating pose', () => {
  const controller = createController(world(() => 'false'), {x: 0, z: 0});
  const before = controller.snapshot();
- assert.throws(() => controller.teleport(3, 0), /must return a boolean/);
+ assert.equal(controller.teleport(3, 0),false);
  assert.deepEqual({...controller.snapshot()}, {...before});
 });
 test('player movement rejects malformed structure occupancy and rolls back both axes', () => {
  let calls = 0;
  const controller = createController(world(() => ++calls > 1 ? null : false), {x: 0, z: 0});
  const before = controller.snapshot();
- assert.throws(() => controller.tick({right: 1, forward: 1}, 0.05), /must return a boolean/);
+ assert.doesNotThrow(() => controller.tick({right: 1, forward: 1}, 0.05));
+ assert.match(controller.profileLastTick().error,/must return a boolean/);
  assert.deepEqual({...controller.snapshot()}, {...before});
  assert.equal(controller.profileLastTick().failed, true);
 });
