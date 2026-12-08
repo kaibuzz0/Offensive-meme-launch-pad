@@ -14,6 +14,7 @@ test('offline entry audit reports dependency counts and explicitly labels static
 test('strict static-offline gate rejects incomplete game precache', () => {
   const run = spawnSync(process.execPath, [script, '--require-static-offline'], { encoding: 'utf8' });
   const report = JSON.parse(run.stdout);
-  assert.ok(report.missingFromStaticPrecache.includes('city.html'));
+  assert.ok(report.missingFromStaticPrecache.includes('index.html'));
+  assert.ok(!report.missingFromStaticPrecache.includes('city.html'));
   assert.equal(run.status, 1);
 });
