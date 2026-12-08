@@ -26,8 +26,11 @@ test('vehicle climbs and descends logical slopes with the same world support at 
 
 test('unsupported and non-finite ground support cannot advance the chassis', () => {
   const vehicle = createVehicle();
-  assert.throws(() => stepVehicle(vehicle, {throttle:1}, 1/60,
-    {canOccupy:()=>true, groundHeightAt:()=>NaN}), /finite height/);
+  const stopped=stepVehicle(vehicle, {throttle:1}, 1/60,
+    {canOccupy:()=>true, groundHeightAt:()=>NaN});
+  assert.deepEqual(stopped.position,vehicle.position);
+  assert.equal(stopped.heading,vehicle.heading);
+  assert.equal(stopped.speed,0);
   assert.throws(() => advanceVehicleFrame(vehicle, {}, 0,
     {canOccupy:()=>true, groundHeightAt:null}), /groundHeightAt must be a function/);
   assert.deepEqual(vehicle.position, {x:0,y:0,z:0});
