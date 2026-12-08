@@ -113,6 +113,28 @@ try{
  const accelerated=await state();
  assert.ok(Math.hypot(accelerated.x-restored.x,accelerated.z-restored.z)<.1,'switching to WebGL preserves pose');
  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),'1','switching renderer preserves inventory');
+ // Repeat the same actual pickup interaction independently in WebGL.
+ // Only reset the disposable test seed from the offline notice, never a live save.
+ await navigate(base+'index.html');
+ const pickupPos='meme-city-terrain-position-v1:'+fixture.seed;
+ await evaluate(`(()=>{
+  const saved=JSON.parse(localStorage.getItem(${JSON.stringify(pickupPos)}));
+  saved.x=${fixture.x};saved.y=${fixture.z};saved.yaw=0;saved.pitch=0;
+  delete saved.vertical;
+  localStorage.setItem(${JSON.stringify(pickupPos)},JSON.stringify(saved));
+  localStorage.removeItem(${JSON.stringify(key)});
+  return true;
+ })()`);
+ await navigate(play);
+ await until(()=>evaluate('!!document.querySelector("#city-voxel-status")'),'WebGL pickup intro');
+ await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+ await evaluate("document.querySelector('#start-button').click();true");
+ await rendererReady('webgl');
+ assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'identical pickup pose');
+ await evaluate("document.querySelector('#city-road-supplies').click();true");
+ await until(()=>evaluate('localStorage.getItem('+JSON.stringify(key)+')==="1"'),'WebGL durable pickup');
+ assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\\/8/);
+ const webglPickupPersisted=true;
  // Find a reproducible approach to a real solid gate part using the exact
  // world/controller used by the page. Reject fixtures stopped by steep terrain.
  const wall=await evaluate(`(()=>{
@@ -157,7 +179,7 @@ try{
  const canvasCollision=await collide('canvas'),webglCollision=await collide('webgl');
  assert.ok(Math.hypot(canvasCollision.x-webglCollision.x,canvasCollision.z-webglCollision.z)<.03,'identical gate collision across renderers');
  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),'1');
- console.log(JSON.stringify({passed:true,scope:'mobile-emulated Chromium, Canvas and SwiftShader WebGL Solo',cacheEntries:cache.urls.length,before,moved,restored,pickupPersisted:true,walletRuntime:false,physicalAndroid:false,acceleratedParity:true,accelerated,wall,canvasCollision,webglCollision},null,2));
+ console.log(JSON.stringify({passed:true,scope:'mobile-emulated Chromium, Canvas and SwiftShader WebGL Solo',cacheEntries:cache.urls.length,before,moved,restored,pickupPersisted:true,walletRuntime:false,physicalAndroid:false,acceleratedParity:true,webglPickupPersisted,accelerated,wall,canvasCollision,webglCollision},null,2));
 }finally{
  ws?.close();chrome?.kill();
  await new Promise(resolve=>server.close(resolve));
