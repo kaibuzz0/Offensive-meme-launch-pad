@@ -1,37 +1,36 @@
 {
   "schema": 1,
-  "revision": 17,
+  "revision": 18,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
   "stage": "IMPLEMENT",
-  "last_task": "User-authorized relay configuration update",
+  "last_task": "Sandbox Combat",
   "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
   "work_branch": "automation/relay-002-offline-movement",
   "pr": null,
-  "head": null,
+  "head": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
   "paths": [
     "scripts/city-offline-browser-acceptance.mjs"
   ],
   "evidence": [
     "Prior standalone failure: workflow 48395622334; Pages 48395622205 passed.",
     "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected.",
-    "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA."
+    "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA.",
+    "Sandbox Combat created work branch and verified head d9f8ed5a9a971327a7eb575a91b83cca9633f6da; open PR #264 changes AGENTS.md only."
   ],
   "checks": {
     "source": "PASS",
     "regression": "NOT_RUN",
     "ci": "NOT_RUN",
-    "release": "NOT_RUN"
+    "release": "NOT_RUN",
+    "branch": "PASS"
   },
-  "next": "CREATE_BRANCH only: verify current main and check whether automation/relay-002-offline-movement exists; if absent create from current main. Record branch/base receipt and step PATCH. Do not repeat source investigation.",
+  "next": "PATCH only: read scripts/city-offline-browser-acceptance.mjs on work branch; apply bounded polling candidate or diagnostics per PATCH microstep; preserve displacement assertion.",
   "queue": [
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Sandbox Combat",
-    "expires_at": "2026-12-09T22:57:31Z"
-  },
+  "lease": null,
   "merge_sha": null,
   "completed": [
     {
@@ -54,7 +53,7 @@
       "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
     }
   ],
-  "step": "CREATE_BRANCH",
+  "step": "PATCH",
   "microsteps": [
     {
       "id": "CREATE_BRANCH",
