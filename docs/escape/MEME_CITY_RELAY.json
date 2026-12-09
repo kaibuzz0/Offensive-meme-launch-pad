@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 8,
+  "revision": 9,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
-  "stage": "CI_REVIEW",
-  "last_task": "Sandbox Combat (manual inline test)",
+  "stage": "MERGE",
+  "last_task": "Graphics Integration",
   "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
   "work_branch": "automation/relay-001-craft-blocked",
   "pr": 265,
@@ -20,15 +20,16 @@
     "Regression committed 0f9048504b854bdab5b2920afbecdd69ecb32bad; deterministic second-read storage mutation and no torch reward assertion. Local Node execution NOT_RUN.",
     "PR #265 created; two expected changed files verified against main.",
     "Living World checked PR #265 exact-head workflow: Meme City validation 48366135886 in_progress pending",
-    "Sandbox Combat independently checked PR #265 exact-head state: 48366135886 in_progress pending"
+    "Sandbox Combat independently checked PR #265 exact-head state: 48366135886 in_progress pending",
+    "Exact-head PR validation 48366135886 job 148525492614 completed success: all game/server regressions, static validation, benchmark, original V1 mobile Chromium and terrain-only 132-biome persistence Chromium passed."
   ],
   "checks": {
     "source": "PASS",
-    "regression": "NOT_RUN",
-    "ci": "NOT_RUN",
+    "regression": "PASS",
+    "ci": "PASS",
     "release": "NOT_RUN"
   },
-  "next": "Resume exact-head CI_REVIEW on PR #265; inspect workflow 48366135886. Do not merge until required validation passes.",
+  "next": "Graphics: verify current PR #265 head/base, mergeability and overlap; guarded merge only if required checks satisfied. Offline Solo release acceptance remains separate.",
   "queue": [
     "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
