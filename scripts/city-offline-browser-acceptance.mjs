@@ -133,7 +133,7 @@ try{
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'identical pickup pose');
  await evaluate("document.querySelector('#city-road-supplies').click();true");
  await until(()=>evaluate('localStorage.getItem('+JSON.stringify(key)+')==="1"'),'WebGL durable pickup');
- assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\\/8/);
+ assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\/8/);
  const webglPickupPersisted=true;
  // Find a reproducible approach to a real solid gate part using the exact
  // world/controller used by the page. Reject fixtures stopped by steep terrain.
