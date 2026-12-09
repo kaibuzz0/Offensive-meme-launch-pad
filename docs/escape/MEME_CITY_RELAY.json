@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 9,
+  "revision": 10,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
   "stage": "MERGE",
-  "last_task": "Graphics Integration",
+  "last_task": "Living World",
   "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
   "work_branch": "automation/relay-001-craft-blocked",
   "pr": 265,
@@ -21,7 +21,8 @@
     "PR #265 created; two expected changed files verified against main.",
     "Living World checked PR #265 exact-head workflow: Meme City validation 48366135886 in_progress pending",
     "Sandbox Combat independently checked PR #265 exact-head state: 48366135886 in_progress pending",
-    "Exact-head PR validation 48366135886 job 148525492614 completed success: all game/server regressions, static validation, benchmark, original V1 mobile Chromium and terrain-only 132-biome persistence Chromium passed."
+    "Exact-head PR validation 48366135886 job 148525492614 completed success: all game/server regressions, static validation, benchmark, original V1 mobile Chromium and terrain-only 132-biome persistence Chromium passed.",
+    "Living World independently rechecked #265: open, non-draft, mergeable, base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 0f9048504b854bdab5b2920afbecdd69ecb32bad; exact-head workflow 48366135886 completed success. Graphics retains merge authority."
   ],
   "checks": {
     "source": "PASS",
