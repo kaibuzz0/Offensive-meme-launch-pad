@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 15,
+  "revision": 16,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
   "stage": "IMPLEMENT",
-  "last_task": "Sandbox Combat",
+  "last_task": "User-authorized relay configuration update",
   "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
   "work_branch": "automation/relay-002-offline-movement",
   "pr": null,
@@ -14,7 +14,8 @@
   ],
   "evidence": [
     "Prior standalone failure: workflow 48395622334; Pages 48395622205 passed.",
-    "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected."
+    "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected.",
+    "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA."
   ],
   "checks": {
     "source": "PASS",
@@ -22,7 +23,7 @@
     "ci": "NOT_RUN",
     "release": "NOT_RUN"
   },
-  "next": "Inspect movement assertion and workflow environment differences; reproduce failure, then claim scoped branch and repair without weakening assertion.",
+  "next": "CREATE_BRANCH only: verify current main and check whether automation/relay-002-offline-movement exists; if absent create from current main. Record branch/base receipt and step PATCH. Do not repeat source investigation.",
   "queue": [
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
@@ -48,6 +49,37 @@
         "Merge SHA push runs: Pages 48395622205 job 148631093511 PASS including Chromium parity and Deploy; standalone offline 48395622334 job 148631094403 FAIL: AssertionError offline movement must actually advance. Physical Android and live-site manual acceptance NOT_RUN."
       ],
       "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
+    }
+  ],
+  "step": "CREATE_BRANCH",
+  "microsteps": [
+    {
+      "id": "CREATE_BRANCH",
+      "action": "Verify fresh main and no overlapping PR, create/reuse work branch, persist receipt."
+    },
+    {
+      "id": "PATCH",
+      "action": "Read acceptance script on work branch, replace fixed initial movement sleep with bounded polling for real displacement >0.1 and guaranteed key release; preserve reload/pickup/renderer assertions. Use explicit finite timeout (e.g. 2000ms) as a candidate harness reliability change, document changed timing allowance; never claim runtime fixed. If source differs or test semantics prohibit longer allowance, instead add bounded diagnostics for simulation/input/collision readiness without changing pass condition. Commit candidate or diagnostics."
+    },
+    {
+      "id": "REGRESSION",
+      "action": "Run available syntax checks and targeted real browser acceptance; if no runner, record NOT_RUN and add exact-head PR CI coverage for offline script as needed without weakening existing checks."
+    },
+    {
+      "id": "OPEN_PR",
+      "action": "Verify diff limited to intended paths; create one PR; record exact head."
+    },
+    {
+      "id": "CI_REVIEW",
+      "action": "Check required CI plus targeted offline acceptance on exact head. If failing, capture logs and create one precise next diagnostic or correction microstep. Do not merge a failed candidate."
+    },
+    {
+      "id": "MERGE",
+      "action": "Any worker may perform guarded exact-head merge after all required checks pass."
+    },
+    {
+      "id": "RELEASE_VERIFY",
+      "action": "Check Pages and standalone offline acceptance for merge SHA; preserve any failures."
     }
   ]
 }
