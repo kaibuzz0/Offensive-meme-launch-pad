@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 0,
+  "revision": 1,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
   "stage": "IMPLEMENT",
@@ -29,5 +29,8 @@
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": null
+  "lease": {
+    "owner": "Graphics Integration",
+    "expires_at": "2026-12-09T17:55:04.524Z"
+  }
 }
