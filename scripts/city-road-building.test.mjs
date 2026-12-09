@@ -147,3 +147,25 @@ test('malformed or out-of-range road sites never persist invalid workbench coord
  assert.equal(b.place(true,player,site),true);
  assert.equal(a.create('bad-road-site',store).placed.kind,'workbench');
 });
+
+test('crafting rejects a workbench blocked between refresh and persisted validation',()=>{
+ const a=api(),store=storage(),seed='blocked-during-craft',key=a.KEY+seed;
+ let armed=false,benchReads=0;
+ const racingStorage={
+  getItem(k){
+   if(armed&&k===key&&++benchReads===2){
+    store.setItem(key,JSON.stringify({...JSON.parse(store.getItem(key)),craftBlocked:true}));
+   }
+   return store.getItem(k);
+  },
+  setItem(k,v){store.setItem(k,v);}
+ };
+ const b=a.create(seed,racingStorage);
+ assert.equal(b.place(true,player,site),true);
+ armed=true;
+ assert.equal(b.craftTorch(player,site),false);
+ assert.equal(benchReads,2);
+ assert.equal(JSON.parse(store.getItem(key)).craftBlocked,true);
+ assert.equal(store.getItem(a.CRAFT_KEY+seed),null);
+ assert.equal(b.crafted,false);
+});

@@ -49,7 +49,7 @@
      const persisted=JSON.parse(storage.getItem(key));
      // Never craft against a deleted, replaced or future-version workbench.
      if(!persisted||persisted.version!==VERSION||persisted.seed!==seed||
-        persisted.kind!=='workbench'||persisted.x!==saved.x||persisted.z!==saved.z)return false;
+        persisted.kind!=='workbench'||persisted.craftBlocked===true||persisted.x!==saved.x||persisted.z!==saved.z)return false;
      const current=storage.getItem(CRAFT_KEY+seed);
      if(current!==null)return false;
      storage.setItem(CRAFT_KEY+seed,'torch-1');
