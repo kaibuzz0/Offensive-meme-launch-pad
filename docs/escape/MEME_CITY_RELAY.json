@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 16,
+  "revision": 17,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
   "stage": "IMPLEMENT",
@@ -28,7 +28,10 @@
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": null,
+  "lease": {
+    "owner": "Sandbox Combat",
+    "expires_at": "2026-12-09T22:57:31Z"
+  },
   "merge_sha": null,
   "completed": [
     {
