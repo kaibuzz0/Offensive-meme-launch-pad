@@ -1,0 +1,44 @@
+name: Preserve and verify ESCAPE master
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/escape/**'
+      - '.github/workflows/escape-archive.yml'
+permissions:
+  contents: read
+concurrency:
+  group: escape-master-archive
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all archive segments and recover exact file
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/escape/restore.py
+          target=docs/escape/ESCAPE_V11_GENESIS_GATEWAY_FULLY_UNIFIED.txt
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          python3 docs/escape/restore.py --out "$tmp/master.txt"
+          test "$(git hash-object "$tmp/master.txt")" = 584afc4c2dbf1c0c992c2a7a377e62ddd264b34a
+          if test -e "$target"; then
+            cmp "$target" "$tmp/master.txt"
+            echo "Existing master matches exactly; no changes needed."
+          elif test "$GITHUB_REF" = refs/heads/main; then
+            cp "$tmp/master.txt" "$target"
+            git add -- "$target"
+            test "$(git rev-parse ":$target")" = 584afc4c2dbf1c0c992c2a7a377e62ddd264b34a
+            test "$(git diff --cached --name-only)" = "$target"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs(escape): recover verified full master text'
+            git push origin HEAD:refs/heads/main
+          else
+            echo "Non-main ref: verified archive without committing."
+          fi
