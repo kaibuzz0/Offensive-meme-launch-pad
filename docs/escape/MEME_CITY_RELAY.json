@@ -1,21 +1,22 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
-  "stage": "IMPLEMENT",
-  "last_task": "Sandbox Combat (prior audit finding)",
+  "stage": "REGRESSION",
+  "last_task": "Graphics Integration (manual inline test)",
   "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
   "work_branch": "automation/relay-001-craft-blocked",
   "pr": null,
-  "head": null,
+  "head": "dab0cd0e1c0f77ac0afd7589d77e4ffaca7ac6ce",
   "paths": [
     "city-road-building.js",
-    "relevant existing crafting regression test"
+    "scripts/city-road-building.test.mjs"
   ],
   "evidence": [
     "Main city-road-building.js lines 44–53: initial saved.craftBlocked===true check exists; second persisted validation lacks persisted.craftBlocked===true.",
-    "Open PR #264 is unrelated AGENTS.md fast path."
+    "Open PR #264 is unrelated AGENTS.md fast path.",
+    "Correction committed dab0cd0e1c0f77ac0afd7589d77e4ffaca7ac6ce; persisted.craftBlocked===true rejects reward at final validation."
   ],
   "checks": {
     "source": "PASS",
@@ -23,14 +24,11 @@
     "ci": "NOT_RUN",
     "release": "NOT_RUN"
   },
-  "next": "Read current source and relevant tests, confirm defect still exists, create/reuse work branch from fresh main, add persisted.craftBlocked===true to second validation condition. Commit scoped correction; record commit SHA and next regression action. If code already corrected, advance to regression verification instead.",
+  "next": "Add deterministic regression in scripts/city-road-building.test.mjs: storage wrapper flips persisted bench craftBlocked on second bench read during craftTorch, assert false and absent torch reward; compare original vs patched with node --test if available; commit test and save next stage OPEN_PR.",
   "queue": [
     "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Graphics Integration",
-    "expires_at": "2026-12-09T17:55:04.524Z"
-  }
+  "lease": null
 }
