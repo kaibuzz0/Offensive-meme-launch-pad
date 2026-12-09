@@ -1,47 +1,53 @@
 {
   "schema": 1,
-  "revision": 14,
-  "ticket": "MC-RELAY-001",
-  "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
-  "stage": "NEXT_TICKET",
-  "last_task": "Living World",
-  "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
-  "work_branch": "automation/relay-001-craft-blocked",
-  "pr": 265,
-  "head": "0f9048504b854bdab5b2920afbecdd69ecb32bad",
+  "revision": 15,
+  "ticket": "MC-RELAY-002",
+  "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
+  "stage": "IMPLEMENT",
+  "last_task": "Sandbox Combat",
+  "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+  "work_branch": "automation/relay-002-offline-movement",
+  "pr": null,
+  "head": null,
   "paths": [
-    "city-road-building.js",
-    "scripts/city-road-building.test.mjs"
+    "scripts/city-offline-browser-acceptance.mjs"
   ],
   "evidence": [
-    "Main city-road-building.js lines 44–53: initial saved.craftBlocked===true check exists; second persisted validation lacks persisted.craftBlocked===true.",
-    "Open PR #264 is unrelated AGENTS.md fast path.",
-    "Correction committed dab0cd0e1c0f77ac0afd7589d77e4ffaca7ac6ce; persisted.craftBlocked===true rejects reward at final validation.",
-    "Regression committed 0f9048504b854bdab5b2920afbecdd69ecb32bad; deterministic second-read storage mutation and no torch reward assertion. Local Node execution NOT_RUN.",
-    "PR #265 created; two expected changed files verified against main.",
-    "Living World checked PR #265 exact-head workflow: Meme City validation 48366135886 in_progress pending",
-    "Sandbox Combat independently checked PR #265 exact-head state: 48366135886 in_progress pending",
-    "Exact-head PR validation 48366135886 job 148525492614 completed success: all game/server regressions, static validation, benchmark, original V1 mobile Chromium and terrain-only 132-biome persistence Chromium passed.",
-    "Living World independently rechecked #265: open, non-draft, mergeable, base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 0f9048504b854bdab5b2920afbecdd69ecb32bad; exact-head workflow 48366135886 completed success. Graphics retains merge authority.",
-    "User authorized shared guarded merge authority for all five relay workers on Dec 9; previous Graphics-only restriction superseded. Exact-head CI and release safeguards remain mandatory.",
-    "Physics Combat verified main/base, exact head CI success, disjoint #264 paths; guarded squash merged d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
-    "Merge SHA push runs: Pages 48395622205 job 148631093511 PASS including Chromium parity and Deploy; standalone offline 48395622334 job 148631094403 FAIL: AssertionError offline movement must actually advance. Physical Android and live-site manual acceptance NOT_RUN."
+    "Prior standalone failure: workflow 48395622334; Pages 48395622205 passed.",
+    "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected."
   ],
   "checks": {
     "source": "PASS",
-    "regression": "PASS",
-    "ci": "PASS",
-    "release": "FAIL",
-    "merge": "PASS",
-    "pages": "PASS",
-    "offline_standalone": "FAIL"
+    "regression": "NOT_RUN",
+    "ci": "NOT_RUN",
+    "release": "NOT_RUN"
   },
-  "next": "Defer unresolved standalone acceptance to MC-RELAY-002 (first queued ticket); inspect scripts/city-offline-browser-acceptance.mjs and workflow environment differences at current main, reproduce movement failure without weakening assertion. MC-RELAY-001 deployed but release acceptance incomplete.",
+  "next": "Inspect movement assertion and workflow environment differences; reproduce failure, then claim scoped branch and repair without weakening assertion.",
   "queue": [
-    "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
   "lease": null,
-  "merge_sha": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da"
+  "merge_sha": null,
+  "completed": [
+    {
+      "ticket": "MC-RELAY-001",
+      "pr": 265,
+      "merge_sha": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+      "checks": {
+        "source": "PASS",
+        "regression": "PASS",
+        "ci": "PASS",
+        "release": "FAIL",
+        "merge": "PASS",
+        "pages": "PASS",
+        "offline_standalone": "FAIL"
+      },
+      "evidence": [
+        "Physics Combat verified main/base, exact head CI success, disjoint #264 paths; guarded squash merged d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+        "Merge SHA push runs: Pages 48395622205 job 148631093511 PASS including Chromium parity and Deploy; standalone offline 48395622334 job 148631094403 FAIL: AssertionError offline movement must actually advance. Physical Android and live-site manual acceptance NOT_RUN."
+      ],
+      "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
+    }
+  ]
 }
