@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 12,
+  "revision": 13,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
-  "stage": "MERGE",
-  "last_task": "Living World",
+  "stage": "RELEASE_VERIFY",
+  "last_task": "Physics Combat",
   "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
   "work_branch": "automation/relay-001-craft-blocked",
   "pr": 265,
@@ -23,22 +23,22 @@
     "Sandbox Combat independently checked PR #265 exact-head state: 48366135886 in_progress pending",
     "Exact-head PR validation 48366135886 job 148525492614 completed success: all game/server regressions, static validation, benchmark, original V1 mobile Chromium and terrain-only 132-biome persistence Chromium passed.",
     "Living World independently rechecked #265: open, non-draft, mergeable, base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 0f9048504b854bdab5b2920afbecdd69ecb32bad; exact-head workflow 48366135886 completed success. Graphics retains merge authority.",
-    "User authorized shared guarded merge authority for all five relay workers on Dec 9; previous Graphics-only restriction superseded. Exact-head CI and release safeguards remain mandatory."
+    "User authorized shared guarded merge authority for all five relay workers on Dec 9; previous Graphics-only restriction superseded. Exact-head CI and release safeguards remain mandatory.",
+    "Physics Combat verified main/base, exact head CI success, disjoint #264 paths; guarded squash merged d9f8ed5a9a971327a7eb575a91b83cca9633f6da"
   ],
   "checks": {
     "source": "PASS",
     "regression": "PASS",
     "ci": "PASS",
-    "release": "NOT_RUN"
+    "release": "NOT_RUN",
+    "merge": "PASS"
   },
-  "next": "Any relay worker: claim checkpoint lease, verify current PR #265 actual head/base, mergeability, scope/overlap and all required exact-head CI. Call merge_pull_request with expected_head_sha; verify receipt, persist merge SHA and advance RELEASE_VERIFY. Offline Solo production acceptance remains a separate required release gate.",
+  "next": "Verify push/Pages workflows at merge_sha and offline Solo production acceptance; record actual release result.",
   "queue": [
     "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Physics Combat",
-    "expires_at": "2026-12-09T20:23:25Z"
-  }
+  "lease": null,
+  "merge_sha": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da"
 }
