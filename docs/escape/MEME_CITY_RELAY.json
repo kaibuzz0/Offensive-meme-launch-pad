@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 10,
+  "revision": 11,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
   "stage": "MERGE",
@@ -22,7 +22,8 @@
     "Living World checked PR #265 exact-head workflow: Meme City validation 48366135886 in_progress pending",
     "Sandbox Combat independently checked PR #265 exact-head state: 48366135886 in_progress pending",
     "Exact-head PR validation 48366135886 job 148525492614 completed success: all game/server regressions, static validation, benchmark, original V1 mobile Chromium and terrain-only 132-biome persistence Chromium passed.",
-    "Living World independently rechecked #265: open, non-draft, mergeable, base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 0f9048504b854bdab5b2920afbecdd69ecb32bad; exact-head workflow 48366135886 completed success. Graphics retains merge authority."
+    "Living World independently rechecked #265: open, non-draft, mergeable, base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 0f9048504b854bdab5b2920afbecdd69ecb32bad; exact-head workflow 48366135886 completed success. Graphics retains merge authority.",
+    "User authorized shared guarded merge authority for all five relay workers on Dec 9; previous Graphics-only restriction superseded. Exact-head CI and release safeguards remain mandatory."
   ],
   "checks": {
     "source": "PASS",
@@ -30,7 +31,7 @@
     "ci": "PASS",
     "release": "NOT_RUN"
   },
-  "next": "Graphics: verify current PR #265 head/base, mergeability and overlap; guarded merge only if required checks satisfied. Offline Solo release acceptance remains separate.",
+  "next": "Any relay worker: claim checkpoint lease, verify current PR #265 actual head/base, mergeability, scope/overlap and all required exact-head CI. Call merge_pull_request with expected_head_sha; verify receipt, persist merge SHA and advance RELEASE_VERIFY. Offline Solo production acceptance remains a separate required release gate.",
   "queue": [
     "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
