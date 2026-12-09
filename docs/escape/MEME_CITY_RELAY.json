@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
-  "stage": "OPEN_PR",
-  "last_task": "Physics Combat (manual inline test)",
+  "stage": "CI_REVIEW",
+  "last_task": "Engine QA (manual inline test)",
   "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
   "work_branch": "automation/relay-001-craft-blocked",
-  "pr": null,
+  "pr": 265,
   "head": "0f9048504b854bdab5b2920afbecdd69ecb32bad",
   "paths": [
     "city-road-building.js",
@@ -17,7 +17,8 @@
     "Main city-road-building.js lines 44–53: initial saved.craftBlocked===true check exists; second persisted validation lacks persisted.craftBlocked===true.",
     "Open PR #264 is unrelated AGENTS.md fast path.",
     "Correction committed dab0cd0e1c0f77ac0afd7589d77e4ffaca7ac6ce; persisted.craftBlocked===true rejects reward at final validation.",
-    "Regression committed 0f9048504b854bdab5b2920afbecdd69ecb32bad; deterministic second-read storage mutation and no torch reward assertion. Local Node execution NOT_RUN."
+    "Regression committed 0f9048504b854bdab5b2920afbecdd69ecb32bad; deterministic second-read storage mutation and no torch reward assertion. Local Node execution NOT_RUN.",
+    "PR #265 created; two expected changed files verified against main."
   ],
   "checks": {
     "source": "PASS",
@@ -25,14 +26,11 @@
     "ci": "NOT_RUN",
     "release": "NOT_RUN"
   },
-  "next": "Open one PR from automation/relay-001-craft-blocked into main; verify only city-road-building.js and scripts/city-road-building.test.mjs changed. Record PR and exact head; next CI_REVIEW. Do not merge until required checks pass.",
+  "next": "Inspect exact-head CI for PR #265 at 0f9048504b854bdab5b2920afbecdd69ecb32bad; if passing required checks, advance MERGE for Graphics; if failure, inspect actual logs and correct. Do not merge on pending CI.",
   "queue": [
     "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Engine QA",
-    "expires_at": "2026-12-09T17:56:21.730Z"
-  }
+  "lease": null
 }
