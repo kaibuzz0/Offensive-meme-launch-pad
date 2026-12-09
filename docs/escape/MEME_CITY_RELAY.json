@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "ticket": "MC-RELAY-001",
+  "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
+  "stage": "IMPLEMENT",
+  "last_task": "Sandbox Combat (prior audit finding)",
+  "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
+  "work_branch": "automation/relay-001-craft-blocked",
+  "pr": null,
+  "head": null,
+  "paths": [
+    "city-road-building.js",
+    "relevant existing crafting regression test"
+  ],
+  "evidence": [
+    "Main city-road-building.js lines 44–53: initial saved.craftBlocked===true check exists; second persisted validation lacks persisted.craftBlocked===true.",
+    "Open PR #264 is unrelated AGENTS.md fast path."
+  ],
+  "checks": {
+    "source": "PASS",
+    "regression": "NOT_RUN",
+    "ci": "NOT_RUN",
+    "release": "NOT_RUN"
+  },
+  "next": "Read current source and relevant tests, confirm defect still exists, create/reuse work branch from fresh main, add persisted.craftBlocked===true to second validation condition. Commit scoped correction; record commit SHA and next regression action. If code already corrected, advance to regression verification instead.",
+  "queue": [
+    "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
+    "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
+    "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
+  ],
+  "lease": null
+}
