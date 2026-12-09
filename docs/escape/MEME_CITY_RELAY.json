@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 13,
+  "revision": 14,
   "ticket": "MC-RELAY-001",
   "goal": "Reject crafting when the persisted workbench becomes craftBlocked between validation reads; preserve all existing crafting behavior.",
-  "stage": "RELEASE_VERIFY",
-  "last_task": "Physics Combat",
+  "stage": "NEXT_TICKET",
+  "last_task": "Living World",
   "base": "c3e2815f9ade0d7f484a5e16fae943c65559bbb3",
   "work_branch": "automation/relay-001-craft-blocked",
   "pr": 265,
@@ -24,16 +24,19 @@
     "Exact-head PR validation 48366135886 job 148525492614 completed success: all game/server regressions, static validation, benchmark, original V1 mobile Chromium and terrain-only 132-biome persistence Chromium passed.",
     "Living World independently rechecked #265: open, non-draft, mergeable, base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 0f9048504b854bdab5b2920afbecdd69ecb32bad; exact-head workflow 48366135886 completed success. Graphics retains merge authority.",
     "User authorized shared guarded merge authority for all five relay workers on Dec 9; previous Graphics-only restriction superseded. Exact-head CI and release safeguards remain mandatory.",
-    "Physics Combat verified main/base, exact head CI success, disjoint #264 paths; guarded squash merged d9f8ed5a9a971327a7eb575a91b83cca9633f6da"
+    "Physics Combat verified main/base, exact head CI success, disjoint #264 paths; guarded squash merged d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+    "Merge SHA push runs: Pages 48395622205 job 148631093511 PASS including Chromium parity and Deploy; standalone offline 48395622334 job 148631094403 FAIL: AssertionError offline movement must actually advance. Physical Android and live-site manual acceptance NOT_RUN."
   ],
   "checks": {
     "source": "PASS",
     "regression": "PASS",
     "ci": "PASS",
-    "release": "NOT_RUN",
-    "merge": "PASS"
+    "release": "FAIL",
+    "merge": "PASS",
+    "pages": "PASS",
+    "offline_standalone": "FAIL"
   },
-  "next": "Verify push/Pages workflows at merge_sha and offline Solo production acceptance; record actual release result.",
+  "next": "Defer unresolved standalone acceptance to MC-RELAY-002 (first queued ticket); inspect scripts/city-offline-browser-acceptance.mjs and workflow environment differences at current main, reproduce movement failure without weakening assertion. MC-RELAY-001 deployed but release acceptance incomplete.",
   "queue": [
     "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
