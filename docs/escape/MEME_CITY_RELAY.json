@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 31,
+  "revision": 32,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
-  "stage": "MERGE",
-  "last_task": "Graphics Integration",
+  "stage": "RELEASE_VERIFY",
+  "last_task": "Physics Combat",
   "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
   "work_branch": "automation/relay-002-offline-movement",
   "pr": 266,
@@ -24,7 +24,8 @@
     "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged.",
     "Draft PR #266 created; exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; #264 disjoint. Local tests NOT_RUN.",
     "Exact-head pull_request workflow query: regular validation run 48464355500 job 148872439602 success; Offline Solo browser acceptance run 48464355492 job 148872439765 success. Candidate passes targeted CI; runtime root cause not established.",
-    "PR #266 marked ready for review at exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; prior exact-head workflows successful; recheck resulting CI before merge."
+    "PR #266 marked ready for review at exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; prior exact-head workflows successful; recheck resulting CI before merge.",
+    "Physics Combat rechecked current main, non-draft exact head, disjoint #264, both exact-head CI runs and jobs successful; squash merged eaaa4dfb6cff556c7e2a29184ccdda01c51155f2"
   ],
   "checks": {
     "source": "PASS",
@@ -35,18 +36,16 @@
     "ci_config": "PASS",
     "draft_pr": "PASS",
     "local": "NOT_RUN",
-    "ready_pr": "PASS"
+    "ready_pr": "PASS",
+    "merge": "PASS"
   },
-  "next": "Recheck exact-head CI after ready transition, current base and scope; guarded squash merge PR #266 only if all required checks pass.",
+  "next": "Verify Pages and standalone offline acceptance push workflows on merge SHA eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; record actual job conclusions.",
   "queue": [
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Physics Combat",
-    "expires_at": "2026-12-10T04:11:08.612Z"
-  },
-  "merge_sha": null,
+  "lease": null,
+  "merge_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
   "completed": [
     {
       "ticket": "MC-RELAY-001",
@@ -68,7 +67,7 @@
       "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
     }
   ],
-  "step": "MERGE",
+  "step": "RELEASE_VERIFY",
   "microsteps": [
     {
       "id": "CREATE_BRANCH",
