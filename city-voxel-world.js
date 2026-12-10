@@ -80,7 +80,7 @@
   parts.push({x:supplies.x,z:supplies.z,y:supplies.y,w:3,h:2,d:3,color:[.43,.26,.13],solid:false});
   parts.push({x:supplies.x-.15,z:supplies.z-.15,y:supplies.y+2,w:3.3,h:.5,d:3.3,color:trim,solid:false});
   parts.push({x:supplies.x+1.3,z:supplies.z+1.1,y:supplies.y+2.5,w:.35,h:8,d:.35,color:stone,solid:false});
-  parts.push({x:supplies.x+1.6,z:supplies.z+1.1,y:supplies.y+7,w:4,h:2.8,d:.22,color:amber,solid:false});
+  parts.push({x:supplies.x+1.6,z:supplies.z+1.1,y:supplies.y+7,w:4,h:2.8,d:.22,color:[.20,.85,.95],solid:false});
   // Road-grade starter lodge; west doorway remains open for player access.
   // Existing gateParts, chunk collision and both renderers share these boxes.
   const lodgeX=center(46)+16,lodgeZ=z+45,lodgeY=heights[49]+1;
