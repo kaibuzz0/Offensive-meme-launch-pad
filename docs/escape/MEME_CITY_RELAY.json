@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 78,
+  "revision": 79,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -484,19 +484,16 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-001",
       "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
-      "stage": "PATCH_SOURCE",
+      "stage": "PATCH_TEST",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-sandbox-001",
-      "head": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "head": "b7c2b51832b9212a5ef1910908261ac939570b59",
       "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-10T19:46:58.827Z"
-      },
+      "lease": null,
       "evidence": {
         "scope": "canPlace currently only checks player coordinates and distance; place separately rejects invalid site coordinates. Example site/player x=10.5,z=20 yields canPlace true and place false.",
         "acceptance": "Invalid site never advertises placement; valid site still places and reloads; no save schema change.",
@@ -504,15 +501,17 @@
       },
       "checks": {
         "branch": "PASS",
-        "local": "NOT_RUN"
+        "local": "NOT_RUN",
+        "source": "PASS",
+        "ci": "NOT_RUN"
       },
-      "next": "PATCH_SOURCE: in city-road-building.js unify canPlace and place site validation via a shared validSite predicate (safe integer x/z, abs <=999990), and make canPlace return strict boolean. Existing canPlace advertises placement for fractional or out-of-range sites that place rejects; preserve existing save and craft semantics. Then PATCH_TEST: assert canPlace false for malformed/fractional/out-of-range sites and true for valid site; preserve existing tests.",
+      "next": "PATCH_TEST: assert strict boolean canPlace and place rejection for missing, malformed, fractional and out-of-range sites, and acceptance for valid site; preserve existing tests.",
       "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
       "history": [],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
-      "step": "PATCH_SOURCE",
+      "step": "PATCH_TEST",
       "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -530,7 +529,13 @@
       ],
       "receipt": {
         "branch": "automation/v4-sandbox-001"
-      }
+      },
+      "source_receipt": {
+        "commit": "b7c2b51832b9212a5ef1910908261ac939570b59",
+        "blob": "5027449ed930e6ff635571789cb4a54792d14d82",
+        "readback": "PASS"
+      },
+      "last_task": "Sandbox Combat"
     }
   },
   "integration": {
