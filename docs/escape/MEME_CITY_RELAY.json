@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 64,
+  "revision": 65,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -11,8 +11,8 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "CI_REVIEW",
-      "step": "CI_REVIEW",
+      "stage": "READY_PR",
+      "step": "READY_PR",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
       "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
@@ -21,10 +21,7 @@
         "city-voxel-world.js",
         "scripts/city-voxel-world.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA",
-        "expires_at": "2026-12-10T17:28:26.550Z"
-      },
+      "lease": null,
       "evidence": {
         "0": "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "1": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -51,9 +48,13 @@
         "local": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
-        "coordination": "PASS"
+        "coordination": "PASS",
+        "regular": "PASS",
+        "offline": "PASS",
+        "visual": "NOT_RUN",
+        "physicalAndroid": "NOT_RUN"
       },
-      "next": "CI_REVIEW: inspect exact-head regular validation and offline browser jobs; preserve visual acceptance as NOT_RUN until demonstrated.",
+      "next": "READY_PR: verify PR 267 exact head and mark ready, then recheck CI before enqueue.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -77,10 +78,113 @@
       "branch_receipt": {
         "branch": "automation/relay-004-supply-wayfinding"
       },
-      "last_task": "Graphics Integration",
+      "last_task": "Engine QA",
       "patch_receipt": {
         "commit_sha": "29c1129a6d1c3b0d2c9140eba7c1ec81cf34999d",
         "content_sha": "40447d9554c9642dd93b9d1561783661faa26275"
+      },
+      "ci_receipt": {
+        "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
+        "runs": [
+          48599378054,
+          48599378032
+        ],
+        "jobs": [
+          [
+            {
+              "id": 149341003561,
+              "name": "offline-solo",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Run actions/setup-node@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Real Chromium offline Solo acceptance",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Post Run actions/setup-node@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Complete job",
+                  "conclusion": "success"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "id": 149341002074,
+              "name": "Node 22 test and static validation",
+              "conclusion": "success",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Run actions/setup-node@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Verify patch whitespace",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Run all game and server regression tests",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Validate static files and deployment references",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Run deterministic room benchmark",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Verify original World V1 graphics and mobile entry in real Chromium",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Verify terrain-only 132-biome entry and persistence in real Chromium",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Post Run actions/setup-node@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "conclusion": "success"
+                },
+                {
+                  "name": "Complete job",
+                  "conclusion": "success"
+                }
+              ]
+            }
+          ]
+        ]
       }
     },
     "physics": {
