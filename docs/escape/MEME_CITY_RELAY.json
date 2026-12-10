@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "protocol": "ESCAPE V11.1 RELAY V4 PHASE 1",
-  "revision": 46,
+  "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
+  "revision": 47,
   "mode": "parallel_feature_lanes_serial_integration",
-  "last_task": "user-authorized V4 migration",
-  "next": "Schema 2: legacy single-ticket workers must stop without writes; V4 workers select lane or integration queue.",
+  "last_task": "user-authorized V4.1 execution-first update",
+  "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
   "lease": null,
   "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
   "lanes": {
@@ -25,7 +25,8 @@
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
-        "#43 comment receipt 7584127689"
+        "#43 comment receipt 7584127689",
+        "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
       ],
       "checks": {
         "source": "PASS",
@@ -36,17 +37,32 @@
         "release": "NOT_RUN",
         "coordination": "PASS"
       },
-      "next": "CREATE_BRANCH: verify current main and disjoint open PRs, create/reuse automation/relay-004-supply-wayfinding from current main; no patch yet.",
+      "next": "CREATE_BRANCH ONLY: verify fresh main and open PR filenames, verify no path overlap or existing competing branch, claim graphics lane lease via CAS, create/reuse automation/relay-004-supply-wayfinding from verified main, persist branch receipt and clear lease. Next: PATCH_SOURCE.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
         "After flag acceptance, choose a bounded shared-renderer starter-route material/lighting improvement with actual before/after captures. Reserve paths before editing."
+      ],
+      "after_branch": "PATCH_SOURCE: read city-voxel-world.js on lane branch; identify only roadside supply flag (4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1), change its color from amber to [.20,.85,.95]; preserve geometry, other amber objects, and behavior. Commit only scoped candidate; next PATCH_TEST.",
+      "microsteps": [
+        "CREATE_BRANCH",
+        "SCOPE_READ",
+        "PATCH_SOURCE",
+        "PATCH_TEST",
+        "CI_CONFIG",
+        "OPEN_DRAFT_PR",
+        "CI_REVIEW",
+        "READY_PR",
+        "ENQUEUE",
+        "MERGE",
+        "RELEASE_VERIFY",
+        "NEXT_TICKET"
       ]
     },
     "physics": {
       "ticket": "MC-V4-PHYS-001",
       "goal": "Deliver a concrete player traversal or input reliability improvement on the canonical fortress-road/lodge route, with deterministic regression and no change to saved coordinates or fixed-step semantics.",
-      "stage": "SCOPE",
+      "stage": "CREATE_BRANCH",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-physics-001",
       "head": null,
@@ -58,24 +74,41 @@
       ],
       "lease": null,
       "evidence": [
-        "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established."
+        "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
+        "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
       ],
       "checks": {
         "source": "NOT_RUN",
         "ci": "NOT_RUN",
         "release": "NOT_RUN"
       },
-      "next": "Read existing controller and input/fixed-step tests; choose a demonstrated gap affecting actual starter-route movement; write focused acceptance then implement a bounded fix, or a regression-only package if no safe runtime change is grounded.",
+      "next": "CREATE_BRANCH ONLY: verify fresh main and open PR filenames, verify no path overlap or existing competing branch, claim physics lane lease via CAS, create/reuse automation/v4-physics-001 from verified main, persist branch receipt and clear lease. Next: SCOPE_READ.",
       "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
       "history": [],
       "queue": [
         "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
+      ],
+      "step": "CREATE_BRANCH",
+      "after_branch": "SCOPE_READ: fetch city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs plus scripts/city-physics-fixed-step.test.mjs in a single batch; persist one exact gap or regression-only target, relevant line/function and acceptance test; do not invent a runtime defect. Next PATCH_TEST for regression-first or PATCH_SOURCE for verified change.",
+      "microsteps": [
+        "CREATE_BRANCH",
+        "SCOPE_READ",
+        "PATCH_SOURCE",
+        "PATCH_TEST",
+        "CI_CONFIG",
+        "OPEN_DRAFT_PR",
+        "CI_REVIEW",
+        "READY_PR",
+        "ENQUEUE",
+        "MERGE",
+        "RELEASE_VERIFY",
+        "NEXT_TICKET"
       ]
     },
     "world": {
       "ticket": "MC-V4-WORLD-001",
       "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
-      "stage": "SCOPE",
+      "stage": "CREATE_BRANCH",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-world-001",
       "head": null,
@@ -86,24 +119,41 @@
       ],
       "lease": null,
       "evidence": [
-        "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located."
+        "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
+        "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
       ],
       "checks": {
         "source": "NOT_RUN",
         "ci": "NOT_RUN",
         "release": "NOT_RUN"
       },
-      "next": "Inspect actual terrain-mode UI and existing lodge route tests; choose one read-only keeper/wayfinding cue based on existing actor identity/proximity contract; implement real visible UI and focused test if feasible without changing saves, controls or rewards.",
+      "next": "CREATE_BRANCH ONLY: verify fresh main and open PR filenames, verify no path overlap or existing competing branch, claim world lane lease via CAS, create/reuse automation/v4-world-001 from verified main, persist branch receipt and clear lease. Next: SCOPE_READ.",
       "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
       "history": [],
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
+      ],
+      "step": "CREATE_BRANCH",
+      "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
+      "microsteps": [
+        "CREATE_BRANCH",
+        "SCOPE_READ",
+        "PATCH_SOURCE",
+        "PATCH_TEST",
+        "CI_CONFIG",
+        "OPEN_DRAFT_PR",
+        "CI_REVIEW",
+        "READY_PR",
+        "ENQUEUE",
+        "MERGE",
+        "RELEASE_VERIFY",
+        "NEXT_TICKET"
       ]
     },
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-001",
       "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
-      "stage": "SCOPE",
+      "stage": "CREATE_BRANCH",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-sandbox-001",
       "head": null,
@@ -114,18 +164,35 @@
       ],
       "lease": null,
       "evidence": [
-        "Current controller exposes place, canPlace, craftTorch, placed and crafted with seed-scoped storage; existing tests and prior blocked-craft correction verified."
+        "Current controller exposes place, canPlace, craftTorch, placed and crafted with seed-scoped storage; existing tests and prior blocked-craft correction verified.",
+        "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
       ],
       "checks": {
         "source": "NOT_RUN",
         "ci": "NOT_RUN",
         "release": "NOT_RUN"
       },
-      "next": "Inspect full building controller and current tests; identify a concrete missing progression/state-feedback or durable interaction invariant. Implement one coherent tested change in existing controller; any UI integration must obtain world-lane handoff first.",
+      "next": "CREATE_BRANCH ONLY: verify fresh main and open PR filenames, verify no path overlap or existing competing branch, claim sandbox lane lease via CAS, create/reuse automation/v4-sandbox-001 from verified main, persist branch receipt and clear lease. Next: SCOPE_READ.",
       "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
       "history": [],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
+      ],
+      "step": "CREATE_BRANCH",
+      "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
+      "microsteps": [
+        "CREATE_BRANCH",
+        "SCOPE_READ",
+        "PATCH_SOURCE",
+        "PATCH_TEST",
+        "CI_CONFIG",
+        "OPEN_DRAFT_PR",
+        "CI_REVIEW",
+        "READY_PR",
+        "ENQUEUE",
+        "MERGE",
+        "RELEASE_VERIFY",
+        "NEXT_TICKET"
       ]
     }
   },
@@ -158,7 +225,8 @@
     "max_active_pr_per_lane": 1,
     "lease_minutes": 3,
     "shared_paths": "exact path reservation in lanes; no overlapping writes, expand only by CAS after checking all lane reservations and open PRs",
-    "integration": "single global merge/release lease; all five eligible; one merge then exact SHA release verification before next merge; red release freezes integration, not disjoint branch work"
+    "integration": "single global merge/release lease; all five eligible; one merge then exact SHA release verification before next merge; red release freezes integration, not disjoint branch work",
+    "microstep": "One bounded action per run minimum when feasible; actual tool receipt or exact blocker; no repeated discovery-only completion."
   },
   "legacy_v3": {
     "schema": 1,
