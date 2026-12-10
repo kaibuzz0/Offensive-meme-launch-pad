@@ -1,249 +1,412 @@
 {
-  "schema": 1,
-  "revision": 45,
-  "ticket": "MC-RELAY-004",
-  "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-  "stage": "CREATE_BRANCH",
-  "last_task": "Physics Combat",
-  "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-  "work_branch": null,
-  "pr": null,
-  "head": null,
-  "paths": [
-    "city-voxel-world.js",
-    "scripts/city-voxel-world.test.mjs"
-  ],
-  "evidence": [
-    "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
-    "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
-    "#43 comment receipt 7584127689"
-  ],
-  "checks": {
-    "source": "PASS",
-    "patch": "NOT_RUN",
-    "ci": "NOT_RUN",
-    "local": "NOT_RUN",
-    "merge": "NOT_RUN",
-    "release": "NOT_RUN",
-    "coordination": "PASS"
-  },
-  "next": "CREATE_BRANCH: verify current main and disjoint open PRs, create/reuse automation/relay-004-supply-wayfinding from current main; no patch yet.",
-  "queue": [
-    "Gather/build/craft progression after starter-route improvement."
-  ],
+  "schema": 2,
+  "protocol": "ESCAPE V11.1 RELAY V4 PHASE 1",
+  "revision": 46,
+  "mode": "parallel_feature_lanes_serial_integration",
+  "last_task": "user-authorized V4 migration",
+  "next": "Schema 2: legacy single-ticket workers must stop without writes; V4 workers select lane or integration queue.",
   "lease": null,
-  "merge_sha": null,
-  "completed": [
-    {
-      "ticket": "MC-RELAY-001",
-      "pr": 265,
-      "merge_sha": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
-      "checks": {
-        "source": "PASS",
-        "regression": "PASS",
-        "ci": "PASS",
-        "release": "FAIL",
-        "merge": "PASS",
-        "pages": "PASS",
-        "offline_standalone": "FAIL"
-      },
-      "evidence": [
-        "Physics Combat verified main/base, exact head CI success, disjoint #264 paths; guarded squash merged d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
-        "Merge SHA push runs: Pages 48395622205 job 148631093511 PASS including Chromium parity and Deploy; standalone offline 48395622334 job 148631094403 FAIL: AssertionError offline movement must actually advance. Physical Android and live-site manual acceptance NOT_RUN."
-      ],
-      "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
-    },
-    {
-      "schema": 1,
-      "revision": 33,
-      "ticket": "MC-RELAY-002",
-      "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
-      "stage": "NEXT_TICKET",
-      "last_task": "Engine QA",
-      "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
-      "work_branch": "automation/relay-002-offline-movement",
-      "pr": 266,
-      "head": "dad2c22699c915c6ecb4814c0e39a53cd5af244d",
-      "paths": [
-        "scripts/city-offline-browser-acceptance.mjs",
-        ".github/workflows/offline-browser-acceptance.yml"
-      ],
-      "evidence": [
-        "Prior standalone failure: workflow 48395622334; Pages 48395622205 passed.",
-        "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected.",
-        "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA.",
-        "Sandbox Combat created work branch and verified head d9f8ed5a9a971327a7eb575a91b83cca9633f6da; open PR #264 changes AGENTS.md only.",
-        "Expired Graphics lease 2026-12-09T23:03:09Z cleared after all five updated workers verified, latest completed run 2026-12-10T00:21:19.781Z, work branch identical to main, no active relay PR. No code changes.",
-        "PATCH commit f0431233261a4bd040d530fe7d8667b60a3febab: bounded 2000ms polling, finally key release, unchanged >0.1 assertion; candidate only.",
-        "Verified workflow .github/workflows/offline-browser-acceptance.yml blob de4dbfa776f2551927af00406f0523c87e0b1da2: workflow_dispatch + push/main only, no PR trigger; exact candidate push and PR runs absent. CI must be enabled before draft PR. All five v3.2 prompt updates acknowledged.",
-        "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged.",
-        "Draft PR #266 created; exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; #264 disjoint. Local tests NOT_RUN.",
-        "Exact-head pull_request workflow query: regular validation run 48464355500 job 148872439602 success; Offline Solo browser acceptance run 48464355492 job 148872439765 success. Candidate passes targeted CI; runtime root cause not established.",
-        "PR #266 marked ready for review at exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; prior exact-head workflows successful; recheck resulting CI before merge.",
-        "Physics Combat rechecked current main, non-draft exact head, disjoint #264, both exact-head CI runs and jobs successful; squash merged eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-        "Exact merge SHA push workflows verified: run 48469667205: jobs 148890392782 success; run 48469666958: jobs 148890391725 success. Physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
-      ],
-      "checks": {
-        "source": "PASS",
-        "regression": "PASS",
-        "ci": "PASS",
-        "release": "PASS",
-        "branch": "PASS",
-        "ci_config": "PASS",
-        "draft_pr": "PASS",
-        "local": "NOT_RUN",
-        "ready_pr": "PASS",
-        "merge": "PASS",
-        "pages": "PASS",
-        "offline_standalone": "PASS"
-      },
-      "merge_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-      "step": "NEXT_TICKET",
-      "microsteps": [
-        {
-          "id": "CREATE_BRANCH",
-          "action": "Verify fresh main and no overlapping PR, create/reuse work branch, persist receipt."
-        },
-        {
-          "id": "PATCH",
-          "action": "Read acceptance script on work branch, replace fixed initial movement sleep with bounded polling for real displacement >0.1 and guaranteed key release; preserve reload/pickup/renderer assertions. Use explicit finite timeout (e.g. 2000ms) as a candidate harness reliability change, document changed timing allowance; never claim runtime fixed. If source differs or test semantics prohibit longer allowance, instead add bounded diagnostics for simulation/input/collision readiness without changing pass condition. Commit candidate or diagnostics."
-        },
-        {
-          "id": "CI_CONFIG",
-          "action": "CI_CONFIG only: fetch .github/workflows/offline-browser-acceptance.yml on work_branch; claim lease; add pull_request targeting main with same relevant path filters as push, preserve push/main and workflow_dispatch, separate concurrency by ref, checkout exact PR head (fallback github.sha), keep contents read and existing test command. Commit on work_branch; save head and OPEN_DRAFT_PR step. Do not change tests or deploy from PR."
-        },
-        {
-          "id": "OPEN_DRAFT_PR",
-          "action": "Compare branch/main and overlapping PRs; create/reuse one draft PR with documented timing allowance, unvalidated candidate and exact-head CI requirement. Record head and PR number; local tests unavailable remain NOT_RUN."
-        },
-        {
-          "id": "CI_REVIEW",
-          "action": "Require regular PR validation and targeted offline browser acceptance on exact head; inspect actual jobs. If missing check triggers, pending record run IDs, failing record logs and precise repair. Never merge unvalidated candidate."
-        },
-        {
-          "id": "READY_PR",
-          "action": "Only after mandatory and targeted tests pass, mark draft ready for review; confirm exact head and recheck new checks."
-        },
-        {
-          "id": "MERGE",
-          "action": "Any worker may guarded squash merge only non-draft, exact-head checks PASS, current base compatible, lease held."
-        },
-        {
-          "id": "RELEASE_VERIFY",
-          "action": "Check Pages and standalone offline acceptance on merge SHA; preserve failures."
-        }
-      ],
-      "disposition": "Automated release acceptance passed; physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
-    },
-    {
-      "schema": 1,
-      "revision": 42,
-      "ticket": "MC-RELAY-003",
-      "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
-      "stage": "NEXT_TICKET",
-      "last_task": "Sandbox Combat",
+  "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+  "lanes": {
+    "graphics": {
+      "ticket": "MC-RELAY-004",
+      "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-      "work_branch": "automation/escape-fast-path-20261209",
-      "pr": 264,
-      "head": "e52abcbad9ce6fa10961025d453baa1aa7b1e241",
+      "branch": "automation/relay-004-supply-wayfinding",
+      "head": null,
+      "pr": null,
       "paths": [
-        "AGENTS.md"
+        "city-voxel-world.js",
+        "scripts/city-voxel-world.test.mjs"
       ],
+      "lease": null,
       "evidence": [
-        "MC-RELAY-002 automated Pages and standalone acceptance passed on eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; manual acceptance NOT_RUN.",
-        "Current main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: Pages push run 48469667205 deploy job 148890392782 success. PR #264 open non-draft, mergeable=false, reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 155e3be4db2392a58aac3fcfdac4b5d0ca85a837, AGENTS.md only; proposed instructions retain obsolete Graphics-only/lane model. Not eligible to merge as-is.",
-        "Compared actual main AGENTS.md blob 885615003c5c26af5b9dd9d1003c5623eb2db1eb with PR branch blob 23dabb5f8f79c1ed573518e44342fb350a291161. PR fast path adds useful bounded reference and action guidance but explicitly requires one PR per lane and Graphics-only merge, contrary to current shared relay. Ancestry: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"main\",\"head\":\"automation/escape-fast-path-20261209\",\"status\":\"diverged\",\"ahead_by\":1,\"behind_by\":2,\"total_commits\":1,\"too_large\":null,\"base_commit\":{\"sha\":\"eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\"AGENTS.md\",\"status\":\"modified\",\"additions\":15,\"deletions\":11,\"changes\":26,\"previous_filename\":null}]}",
-        "Engine QA repaired AGENTS.md on PR #264 branch at e52abcbad9ce6fa10961025d453baa1aa7b1e241; shared CAS lease, CI-first, any-worker guarded merge and release checks documented. Local tests NOT_RUN.",
-        "Living World: PR #264 open, non-draft, mergeable=true; exact head e52abcbad9ce6fa10961025d453baa1aa7b1e241 regular validation run 48495087672 job 148975269668 success (regressions, static validation, benchmark, Chromium checks). Only AGENTS.md changed; open PR search returned only #264. Main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2, PR reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, branch two behind/two ahead. Required-check policy and current-base compatibility still require confirmation before merge.",
-        "Sandbox Combat reverse comparison candidate head to main: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"head\":\"main\",\"status\":\"diverged\",\"ahead_by\":2,\"behind_by\":2,\"total_commits\":2,\"too_large\":null,\"base_commit\":{\"sha\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/e52abcbad9ce6fa10961025d453baa1aa7b1e241\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\".github/workflows/offline-browser-acceptance.yml\",\"status\":\"modified\",\"additions\":15,\"deletions\":1,\"changes\":16,\"previous_filename\":null},{\"filename\":\"city-road-building.js\",\"status\":\"modified\",\"additions\":1,\"deletions\":1,\"changes\":2,\"previous_filename\":null},{\"filename\":\"scripts/city-offline-browser-acceptance.mjs\",\"status\":\"modified\",\"additions\":6,\"deletions\":2,\"changes\":8,\"previous_filename\":null},{\"filename\":\"scripts/city-road-building.test.mjs\",\"status\":\"modified\",\"additions\":22,\"deletions\":0,\"changes\":22,\"previous_filename\":null}]}; branch protection/required-check policy is not exposed by available GitHub connector actions. No merge authorized on this evidence alone.",
-        "Engine QA authorized policy endpoint reads: {\"p\":\"branches/main/protection\",\"error\":\"FORBIDDEN: Error code: FORBIDDEN; Error: GitHub API error 403: {\\\"message\\\":\\\"Resource not accessible by integration\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\\\",\\\"status\\\":\\\"403\\\"}\"}; {\"p\":\"rules/branches/main\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)\"}; {\"p\":\"rulesets\",\"r\":{\"result\":{\"content\":\"[]\",\"title\":\"rulesets\",\"modified_date\":null,\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_title\":\"rulesets\",\"structuredContent\":{\"title\":\"rulesets\",\"content\":\"[]\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\"}}}}",
-        "Sandbox Combat reviewed recorded authorized endpoint results: branch protection HTTP 403, branch rules endpoint rejected, empty rulesets does not establish absence of classic protection. PR #264 explicitly deferred, left open and unmerged; no bypass. Pages already PASS. Advance queue with #264 excluded from active relay and coordinate overlap."
+        "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
+        "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
+        "#43 comment receipt 7584127689"
       ],
       "checks": {
-        "pages": "PASS",
-        "ci": "PASS",
+        "source": "PASS",
+        "patch": "NOT_RUN",
+        "ci": "NOT_RUN",
+        "local": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
-        "local": "NOT_RUN",
-        "mergeability": "PASS",
-        "source": "PASS",
-        "patch": "PASS",
-        "required_policy": "NOT_RUN",
-        "current_base": "PASS"
+        "coordination": "PASS"
       },
-      "next": "NEXT_TICKET: archive MC-RELAY-003 with PR #264 explicitly deferred (open, unmerged), activate MC-RELAY-004 and define one bounded starter-route improvement; check #264 overlap before branch work.",
-      "merge_sha": null,
-      "step": "NEXT_TICKET",
-      "microsteps": [
-        {
-          "id": "VERIFY_PAGES_AND_PR264",
-          "action": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging."
-        },
-        {
-          "id": "DIAGNOSE_PR264_CONFLICT",
-          "action": "Compare current main AGENTS.md with PR #264 patch and branch ancestry; identify minimal conflict resolution preserving shared relay rules, then choose safe branch repair or explicit deferral. Do not merge."
-        },
-        {
-          "id": "REPAIR_PR264_GUIDANCE",
-          "action": "Repair AGENTS.md on existing PR #264 branch: preserve current main safeguards and useful fast-path guidance, replace lane/Graphics-only rules with one shared ticket, CAS lease, CI-first and any-worker guarded merge. Verify branch compatibility with current main; if conflict cannot be resolved without unsupported branch update, explicitly defer PR #264. Do not merge."
-        },
-        {
-          "id": "CI_REVIEW",
-          "action": "Verify required exact-head checks and scope for eligible PR #264; if ineligible record precise repair."
-        },
-        {
-          "id": "MERGE",
-          "action": "Guarded squash merge only if eligible and all required checks pass."
-        },
-        {
-          "id": "RELEASE_VERIFY",
-          "action": "Verify Pages and standalone acceptance on merge SHA."
-        }
+      "next": "CREATE_BRANCH: verify current main and disjoint open PRs, create/reuse automation/relay-004-supply-wayfinding from current main; no patch yet.",
+      "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
+      "history": [],
+      "queue": [
+        "After flag acceptance, choose a bounded shared-renderer starter-route material/lighting improvement with actual before/after captures. Reserve paths before editing."
+      ]
+    },
+    "physics": {
+      "ticket": "MC-V4-PHYS-001",
+      "goal": "Deliver a concrete player traversal or input reliability improvement on the canonical fortress-road/lodge route, with deterministic regression and no change to saved coordinates or fixed-step semantics.",
+      "stage": "SCOPE",
+      "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "branch": "automation/v4-physics-001",
+      "head": null,
+      "pr": null,
+      "paths": [
+        "city-voxel-physics.js",
+        "scripts/city-voxel-physics-input.test.mjs",
+        "scripts/city-physics-fixed-step.test.mjs"
       ],
-      "disposition": "Pages verified; PR #264 deferred pending authorized required-check policy evidence."
+      "lease": null,
+      "evidence": [
+        "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established."
+      ],
+      "checks": {
+        "source": "NOT_RUN",
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN"
+      },
+      "next": "Read existing controller and input/fixed-step tests; choose a demonstrated gap affecting actual starter-route movement; write focused acceptance then implement a bounded fix, or a regression-only package if no safe runtime change is grounded.",
+      "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
+      "history": [],
+      "queue": [
+        "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
+      ]
+    },
+    "world": {
+      "ticket": "MC-V4-WORLD-001",
+      "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
+      "stage": "SCOPE",
+      "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "branch": "automation/v4-world-001",
+      "head": null,
+      "pr": null,
+      "paths": [
+        "city-terrain-mode.js",
+        "scripts/city-lodge-trader-route.test.mjs"
+      ],
+      "lease": null,
+      "evidence": [
+        "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located."
+      ],
+      "checks": {
+        "source": "NOT_RUN",
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN"
+      },
+      "next": "Inspect actual terrain-mode UI and existing lodge route tests; choose one read-only keeper/wayfinding cue based on existing actor identity/proximity contract; implement real visible UI and focused test if feasible without changing saves, controls or rewards.",
+      "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
+      "history": [],
+      "queue": [
+        "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
+      ]
+    },
+    "sandbox": {
+      "ticket": "MC-V4-SANDBOX-001",
+      "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
+      "stage": "SCOPE",
+      "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "branch": "automation/v4-sandbox-001",
+      "head": null,
+      "pr": null,
+      "paths": [
+        "city-road-building.js",
+        "scripts/city-road-building.test.mjs"
+      ],
+      "lease": null,
+      "evidence": [
+        "Current controller exposes place, canPlace, craftTorch, placed and crafted with seed-scoped storage; existing tests and prior blocked-craft correction verified."
+      ],
+      "checks": {
+        "source": "NOT_RUN",
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN"
+      },
+      "next": "Inspect full building controller and current tests; identify a concrete missing progression/state-feedback or durable interaction invariant. Implement one coherent tested change in existing controller; any UI integration must obtain world-lane handoff first.",
+      "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
+      "history": [],
+      "queue": [
+        "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
+      ]
     }
-  ],
-  "step": "CREATE_BRANCH",
-  "microsteps": [
-    {
-      "id": "DIAGNOSE_STARTER_ROUTE",
-      "action": "Read current main AGENTS.md, docs/UNIFIED_VISUAL_DELIVERY.md and canonical starter-route source/tests; inspect open PR paths including #264 and coordinate #43. Identify one existing route landmark or directional cue whose visibility can be improved consistently across renderers without changing route geometry, physics, saves or progression; record exact files and measurable acceptance before branch creation."
+  },
+  "integration": {
+    "lease": null,
+    "active": null,
+    "queue": [],
+    "deferred": [
+      {
+        "pr": 264,
+        "head": "e52abcbad9ce6fa10961025d453baa1aa7b1e241",
+        "reason": "Required policy endpoint 403; leave open, do not bypass; revisit only with authorized evidence."
+      }
+    ],
+    "release": {
+      "sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "pages": "PASS",
+      "offline": "PASS",
+      "physicalAndroid": "NOT_RUN"
     },
-    {
-      "id": "CREATE_BRANCH",
-      "action": "Execute guarded CREATE_BRANCH per relay v3.2."
+    "history": []
+  },
+  "metrics": {
+    "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+    "feature_prs_merged": 0,
+    "feature_packages_accepted": 0,
+    "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota."
+  },
+  "rules": {
+    "max_active_pr_per_lane": 1,
+    "lease_minutes": 3,
+    "shared_paths": "exact path reservation in lanes; no overlapping writes, expand only by CAS after checking all lane reservations and open PRs",
+    "integration": "single global merge/release lease; all five eligible; one merge then exact SHA release verification before next merge; red release freezes integration, not disjoint branch work"
+  },
+  "legacy_v3": {
+    "schema": 1,
+    "revision": 45,
+    "ticket": "MC-RELAY-004",
+    "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
+    "stage": "CREATE_BRANCH",
+    "last_task": "Physics Combat",
+    "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+    "work_branch": null,
+    "pr": null,
+    "head": null,
+    "paths": [
+      "city-voxel-world.js",
+      "scripts/city-voxel-world.test.mjs"
+    ],
+    "evidence": [
+      "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
+      "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
+      "#43 comment receipt 7584127689"
+    ],
+    "checks": {
+      "source": "PASS",
+      "patch": "NOT_RUN",
+      "ci": "NOT_RUN",
+      "local": "NOT_RUN",
+      "merge": "NOT_RUN",
+      "release": "NOT_RUN",
+      "coordination": "PASS"
     },
-    {
-      "id": "PATCH",
-      "action": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH."
-    },
-    {
-      "id": "CI_CONFIG",
-      "action": "Verify targeted PR coverage; change only if needed."
-    },
-    {
-      "id": "OPEN_DRAFT_PR",
-      "action": "Execute guarded OPEN_DRAFT_PR per relay v3.2."
-    },
-    {
-      "id": "CI_REVIEW",
-      "action": "Execute guarded CI_REVIEW per relay v3.2."
-    },
-    {
-      "id": "READY_PR",
-      "action": "Execute guarded READY_PR per relay v3.2."
-    },
-    {
-      "id": "MERGE",
-      "action": "Execute guarded MERGE per relay v3.2."
-    },
-    {
-      "id": "RELEASE_VERIFY",
-      "action": "Execute guarded RELEASE_VERIFY per relay v3.2."
-    },
-    {
-      "id": "NEXT_TICKET",
-      "action": "Execute guarded NEXT_TICKET per relay v3.2."
-    }
-  ]
+    "next": "CREATE_BRANCH: verify current main and disjoint open PRs, create/reuse automation/relay-004-supply-wayfinding from current main; no patch yet.",
+    "queue": [
+      "Gather/build/craft progression after starter-route improvement."
+    ],
+    "lease": null,
+    "merge_sha": null,
+    "completed": [
+      {
+        "ticket": "MC-RELAY-001",
+        "pr": 265,
+        "merge_sha": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+        "checks": {
+          "source": "PASS",
+          "regression": "PASS",
+          "ci": "PASS",
+          "release": "FAIL",
+          "merge": "PASS",
+          "pages": "PASS",
+          "offline_standalone": "FAIL"
+        },
+        "evidence": [
+          "Physics Combat verified main/base, exact head CI success, disjoint #264 paths; guarded squash merged d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+          "Merge SHA push runs: Pages 48395622205 job 148631093511 PASS including Chromium parity and Deploy; standalone offline 48395622334 job 148631094403 FAIL: AssertionError offline movement must actually advance. Physical Android and live-site manual acceptance NOT_RUN."
+        ],
+        "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
+      },
+      {
+        "schema": 1,
+        "revision": 33,
+        "ticket": "MC-RELAY-002",
+        "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
+        "stage": "NEXT_TICKET",
+        "last_task": "Engine QA",
+        "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+        "work_branch": "automation/relay-002-offline-movement",
+        "pr": 266,
+        "head": "dad2c22699c915c6ecb4814c0e39a53cd5af244d",
+        "paths": [
+          "scripts/city-offline-browser-acceptance.mjs",
+          ".github/workflows/offline-browser-acceptance.yml"
+        ],
+        "evidence": [
+          "Prior standalone failure: workflow 48395622334; Pages 48395622205 passed.",
+          "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected.",
+          "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA.",
+          "Sandbox Combat created work branch and verified head d9f8ed5a9a971327a7eb575a91b83cca9633f6da; open PR #264 changes AGENTS.md only.",
+          "Expired Graphics lease 2026-12-09T23:03:09Z cleared after all five updated workers verified, latest completed run 2026-12-10T00:21:19.781Z, work branch identical to main, no active relay PR. No code changes.",
+          "PATCH commit f0431233261a4bd040d530fe7d8667b60a3febab: bounded 2000ms polling, finally key release, unchanged >0.1 assertion; candidate only.",
+          "Verified workflow .github/workflows/offline-browser-acceptance.yml blob de4dbfa776f2551927af00406f0523c87e0b1da2: workflow_dispatch + push/main only, no PR trigger; exact candidate push and PR runs absent. CI must be enabled before draft PR. All five v3.2 prompt updates acknowledged.",
+          "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged.",
+          "Draft PR #266 created; exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; #264 disjoint. Local tests NOT_RUN.",
+          "Exact-head pull_request workflow query: regular validation run 48464355500 job 148872439602 success; Offline Solo browser acceptance run 48464355492 job 148872439765 success. Candidate passes targeted CI; runtime root cause not established.",
+          "PR #266 marked ready for review at exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; prior exact-head workflows successful; recheck resulting CI before merge.",
+          "Physics Combat rechecked current main, non-draft exact head, disjoint #264, both exact-head CI runs and jobs successful; squash merged eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+          "Exact merge SHA push workflows verified: run 48469667205: jobs 148890392782 success; run 48469666958: jobs 148890391725 success. Physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
+        ],
+        "checks": {
+          "source": "PASS",
+          "regression": "PASS",
+          "ci": "PASS",
+          "release": "PASS",
+          "branch": "PASS",
+          "ci_config": "PASS",
+          "draft_pr": "PASS",
+          "local": "NOT_RUN",
+          "ready_pr": "PASS",
+          "merge": "PASS",
+          "pages": "PASS",
+          "offline_standalone": "PASS"
+        },
+        "merge_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+        "step": "NEXT_TICKET",
+        "microsteps": [
+          {
+            "id": "CREATE_BRANCH",
+            "action": "Verify fresh main and no overlapping PR, create/reuse work branch, persist receipt."
+          },
+          {
+            "id": "PATCH",
+            "action": "Read acceptance script on work branch, replace fixed initial movement sleep with bounded polling for real displacement >0.1 and guaranteed key release; preserve reload/pickup/renderer assertions. Use explicit finite timeout (e.g. 2000ms) as a candidate harness reliability change, document changed timing allowance; never claim runtime fixed. If source differs or test semantics prohibit longer allowance, instead add bounded diagnostics for simulation/input/collision readiness without changing pass condition. Commit candidate or diagnostics."
+          },
+          {
+            "id": "CI_CONFIG",
+            "action": "CI_CONFIG only: fetch .github/workflows/offline-browser-acceptance.yml on work_branch; claim lease; add pull_request targeting main with same relevant path filters as push, preserve push/main and workflow_dispatch, separate concurrency by ref, checkout exact PR head (fallback github.sha), keep contents read and existing test command. Commit on work_branch; save head and OPEN_DRAFT_PR step. Do not change tests or deploy from PR."
+          },
+          {
+            "id": "OPEN_DRAFT_PR",
+            "action": "Compare branch/main and overlapping PRs; create/reuse one draft PR with documented timing allowance, unvalidated candidate and exact-head CI requirement. Record head and PR number; local tests unavailable remain NOT_RUN."
+          },
+          {
+            "id": "CI_REVIEW",
+            "action": "Require regular PR validation and targeted offline browser acceptance on exact head; inspect actual jobs. If missing check triggers, pending record run IDs, failing record logs and precise repair. Never merge unvalidated candidate."
+          },
+          {
+            "id": "READY_PR",
+            "action": "Only after mandatory and targeted tests pass, mark draft ready for review; confirm exact head and recheck new checks."
+          },
+          {
+            "id": "MERGE",
+            "action": "Any worker may guarded squash merge only non-draft, exact-head checks PASS, current base compatible, lease held."
+          },
+          {
+            "id": "RELEASE_VERIFY",
+            "action": "Check Pages and standalone offline acceptance on merge SHA; preserve failures."
+          }
+        ],
+        "disposition": "Automated release acceptance passed; physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
+      },
+      {
+        "schema": 1,
+        "revision": 42,
+        "ticket": "MC-RELAY-003",
+        "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
+        "stage": "NEXT_TICKET",
+        "last_task": "Sandbox Combat",
+        "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+        "work_branch": "automation/escape-fast-path-20261209",
+        "pr": 264,
+        "head": "e52abcbad9ce6fa10961025d453baa1aa7b1e241",
+        "paths": [
+          "AGENTS.md"
+        ],
+        "evidence": [
+          "MC-RELAY-002 automated Pages and standalone acceptance passed on eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; manual acceptance NOT_RUN.",
+          "Current main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: Pages push run 48469667205 deploy job 148890392782 success. PR #264 open non-draft, mergeable=false, reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 155e3be4db2392a58aac3fcfdac4b5d0ca85a837, AGENTS.md only; proposed instructions retain obsolete Graphics-only/lane model. Not eligible to merge as-is.",
+          "Compared actual main AGENTS.md blob 885615003c5c26af5b9dd9d1003c5623eb2db1eb with PR branch blob 23dabb5f8f79c1ed573518e44342fb350a291161. PR fast path adds useful bounded reference and action guidance but explicitly requires one PR per lane and Graphics-only merge, contrary to current shared relay. Ancestry: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"main\",\"head\":\"automation/escape-fast-path-20261209\",\"status\":\"diverged\",\"ahead_by\":1,\"behind_by\":2,\"total_commits\":1,\"too_large\":null,\"base_commit\":{\"sha\":\"eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\"AGENTS.md\",\"status\":\"modified\",\"additions\":15,\"deletions\":11,\"changes\":26,\"previous_filename\":null}]}",
+          "Engine QA repaired AGENTS.md on PR #264 branch at e52abcbad9ce6fa10961025d453baa1aa7b1e241; shared CAS lease, CI-first, any-worker guarded merge and release checks documented. Local tests NOT_RUN.",
+          "Living World: PR #264 open, non-draft, mergeable=true; exact head e52abcbad9ce6fa10961025d453baa1aa7b1e241 regular validation run 48495087672 job 148975269668 success (regressions, static validation, benchmark, Chromium checks). Only AGENTS.md changed; open PR search returned only #264. Main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2, PR reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, branch two behind/two ahead. Required-check policy and current-base compatibility still require confirmation before merge.",
+          "Sandbox Combat reverse comparison candidate head to main: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"head\":\"main\",\"status\":\"diverged\",\"ahead_by\":2,\"behind_by\":2,\"total_commits\":2,\"too_large\":null,\"base_commit\":{\"sha\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/e52abcbad9ce6fa10961025d453baa1aa7b1e241\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\".github/workflows/offline-browser-acceptance.yml\",\"status\":\"modified\",\"additions\":15,\"deletions\":1,\"changes\":16,\"previous_filename\":null},{\"filename\":\"city-road-building.js\",\"status\":\"modified\",\"additions\":1,\"deletions\":1,\"changes\":2,\"previous_filename\":null},{\"filename\":\"scripts/city-offline-browser-acceptance.mjs\",\"status\":\"modified\",\"additions\":6,\"deletions\":2,\"changes\":8,\"previous_filename\":null},{\"filename\":\"scripts/city-road-building.test.mjs\",\"status\":\"modified\",\"additions\":22,\"deletions\":0,\"changes\":22,\"previous_filename\":null}]}; branch protection/required-check policy is not exposed by available GitHub connector actions. No merge authorized on this evidence alone.",
+          "Engine QA authorized policy endpoint reads: {\"p\":\"branches/main/protection\",\"error\":\"FORBIDDEN: Error code: FORBIDDEN; Error: GitHub API error 403: {\\\"message\\\":\\\"Resource not accessible by integration\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\\\",\\\"status\\\":\\\"403\\\"}\"}; {\"p\":\"rules/branches/main\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)\"}; {\"p\":\"rulesets\",\"r\":{\"result\":{\"content\":\"[]\",\"title\":\"rulesets\",\"modified_date\":null,\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_title\":\"rulesets\",\"structuredContent\":{\"title\":\"rulesets\",\"content\":\"[]\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\"}}}}",
+          "Sandbox Combat reviewed recorded authorized endpoint results: branch protection HTTP 403, branch rules endpoint rejected, empty rulesets does not establish absence of classic protection. PR #264 explicitly deferred, left open and unmerged; no bypass. Pages already PASS. Advance queue with #264 excluded from active relay and coordinate overlap."
+        ],
+        "checks": {
+          "pages": "PASS",
+          "ci": "PASS",
+          "merge": "NOT_RUN",
+          "release": "NOT_RUN",
+          "local": "NOT_RUN",
+          "mergeability": "PASS",
+          "source": "PASS",
+          "patch": "PASS",
+          "required_policy": "NOT_RUN",
+          "current_base": "PASS"
+        },
+        "next": "NEXT_TICKET: archive MC-RELAY-003 with PR #264 explicitly deferred (open, unmerged), activate MC-RELAY-004 and define one bounded starter-route improvement; check #264 overlap before branch work.",
+        "merge_sha": null,
+        "step": "NEXT_TICKET",
+        "microsteps": [
+          {
+            "id": "VERIFY_PAGES_AND_PR264",
+            "action": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging."
+          },
+          {
+            "id": "DIAGNOSE_PR264_CONFLICT",
+            "action": "Compare current main AGENTS.md with PR #264 patch and branch ancestry; identify minimal conflict resolution preserving shared relay rules, then choose safe branch repair or explicit deferral. Do not merge."
+          },
+          {
+            "id": "REPAIR_PR264_GUIDANCE",
+            "action": "Repair AGENTS.md on existing PR #264 branch: preserve current main safeguards and useful fast-path guidance, replace lane/Graphics-only rules with one shared ticket, CAS lease, CI-first and any-worker guarded merge. Verify branch compatibility with current main; if conflict cannot be resolved without unsupported branch update, explicitly defer PR #264. Do not merge."
+          },
+          {
+            "id": "CI_REVIEW",
+            "action": "Verify required exact-head checks and scope for eligible PR #264; if ineligible record precise repair."
+          },
+          {
+            "id": "MERGE",
+            "action": "Guarded squash merge only if eligible and all required checks pass."
+          },
+          {
+            "id": "RELEASE_VERIFY",
+            "action": "Verify Pages and standalone acceptance on merge SHA."
+          }
+        ],
+        "disposition": "Pages verified; PR #264 deferred pending authorized required-check policy evidence."
+      }
+    ],
+    "step": "CREATE_BRANCH",
+    "microsteps": [
+      {
+        "id": "DIAGNOSE_STARTER_ROUTE",
+        "action": "Read current main AGENTS.md, docs/UNIFIED_VISUAL_DELIVERY.md and canonical starter-route source/tests; inspect open PR paths including #264 and coordinate #43. Identify one existing route landmark or directional cue whose visibility can be improved consistently across renderers without changing route geometry, physics, saves or progression; record exact files and measurable acceptance before branch creation."
+      },
+      {
+        "id": "CREATE_BRANCH",
+        "action": "Execute guarded CREATE_BRANCH per relay v3.2."
+      },
+      {
+        "id": "PATCH",
+        "action": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH."
+      },
+      {
+        "id": "CI_CONFIG",
+        "action": "Verify targeted PR coverage; change only if needed."
+      },
+      {
+        "id": "OPEN_DRAFT_PR",
+        "action": "Execute guarded OPEN_DRAFT_PR per relay v3.2."
+      },
+      {
+        "id": "CI_REVIEW",
+        "action": "Execute guarded CI_REVIEW per relay v3.2."
+      },
+      {
+        "id": "READY_PR",
+        "action": "Execute guarded READY_PR per relay v3.2."
+      },
+      {
+        "id": "MERGE",
+        "action": "Execute guarded MERGE per relay v3.2."
+      },
+      {
+        "id": "RELEASE_VERIFY",
+        "action": "Execute guarded RELEASE_VERIFY per relay v3.2."
+      },
+      {
+        "id": "NEXT_TICKET",
+        "action": "Execute guarded NEXT_TICKET per relay v3.2."
+      }
+    ]
+  }
 }
