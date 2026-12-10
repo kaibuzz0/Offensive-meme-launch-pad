@@ -141,9 +141,11 @@ test('malformed or out-of-range road sites never persist invalid workbench coord
  const a=api(),store=storage(),b=a.create('bad-road-site',store);
  for(const invalid of [null,{}, {x:NaN,z:20},{x:Infinity,z:20},
   {x:10.5,z:20},{x:999999,z:20},{x:10,z:-999999}]){
+  assert.equal(b.canPlace(true,player,invalid),false);
   assert.equal(b.place(true,player,invalid),false);
   assert.equal(store.getItem(a.KEY+'bad-road-site'),null);
  }
+ assert.equal(b.canPlace(true,player,site),true);
  assert.equal(b.place(true,player,site),true);
  assert.equal(a.create('bad-road-site',store).placed.kind,'workbench');
 });
