@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "revision": 21,
+  "revision": 22,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
   "stage": "IMPLEMENT",
-  "last_task": "User-authorized Relay v3.1 lease recovery",
+  "last_task": "Graphics Integration",
   "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
   "work_branch": "automation/relay-002-offline-movement",
   "pr": null,
-  "head": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+  "head": "f0431233261a4bd040d530fe7d8667b60a3febab",
   "paths": [
     "scripts/city-offline-browser-acceptance.mjs"
   ],
@@ -17,7 +17,8 @@
     "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected.",
     "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA.",
     "Sandbox Combat created work branch and verified head d9f8ed5a9a971327a7eb575a91b83cca9633f6da; open PR #264 changes AGENTS.md only.",
-    "Expired Graphics lease 2026-12-09T23:03:09Z cleared after all five updated workers verified, latest completed run 2026-12-10T00:21:19.781Z, work branch identical to main, no active relay PR. No code changes."
+    "Expired Graphics lease 2026-12-09T23:03:09Z cleared after all five updated workers verified, latest completed run 2026-12-10T00:21:19.781Z, work branch identical to main, no active relay PR. No code changes.",
+    "PATCH commit f0431233261a4bd040d530fe7d8667b60a3febab: bounded 2000ms polling, finally key release, unchanged >0.1 assertion; candidate only."
   ],
   "checks": {
     "source": "PASS",
@@ -26,15 +27,12 @@
     "release": "NOT_RUN",
     "branch": "PASS"
   },
-  "next": "PATCH only: claim 3-minute UTC lease, fetch full acceptance script on existing work branch, commit bounded movement polling candidate or diagnostic per PATCH microstep, keep >0.1 displacement assertion, then persist receipt and clear lease. Do not recreate branch or repeat prior investigation.",
+  "next": "REGRESSION: syntax-check scripts/city-offline-browser-acceptance.mjs and run targeted browser acceptance if runner available; otherwise arrange exact-head CI.",
   "queue": [
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Graphics Integration",
-    "expires_at": "2026-12-10T01:03:16.226Z"
-  },
+  "lease": null,
   "merge_sha": null,
   "completed": [
     {
@@ -57,7 +55,7 @@
       "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
     }
   ],
-  "step": "PATCH",
+  "step": "REGRESSION",
   "microsteps": [
     {
       "id": "CREATE_BRANCH",
