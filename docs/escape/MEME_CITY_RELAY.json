@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 43,
+  "revision": 44,
   "ticket": "MC-RELAY-004",
   "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
   "stage": "DIAGNOSE_STARTER_ROUTE",
@@ -25,7 +25,10 @@
   "queue": [
     "Gather/build/craft progression after starter-route improvement."
   ],
-  "lease": null,
+  "lease": {
+    "owner": "Physics Combat",
+    "expires_at": "2026-12-10T11:17:49.565Z"
+  },
   "merge_sha": null,
   "completed": [
     {
