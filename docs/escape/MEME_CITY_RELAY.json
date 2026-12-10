@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 52,
+  "revision": 53,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -11,36 +11,34 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "PATCH_SOURCE",
-      "step": "PATCH_SOURCE",
+      "stage": "PATCH_TEST",
+      "step": "PATCH_TEST",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
-      "head": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "head": "29c1129a6d1c3b0d2c9140eba7c1ec81cf34999d",
       "pr": null,
       "paths": [
         "city-voxel-world.js",
         "scripts/city-voxel-world.test.mjs"
       ],
-      "lease": {
-        "owner": "Graphics Integration",
-        "expires_at": "2026-12-10T16:00:20.792Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
         "#43 comment receipt 7584127689",
-        "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
+        "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
+        "Supply flag only: amber to cyan; exact full-file readback matched. One line added, one removed."
       ],
       "checks": {
         "source": "PASS",
-        "patch": "NOT_RUN",
+        "patch": "PASS",
         "ci": "NOT_RUN",
         "local": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
         "coordination": "PASS"
       },
-      "next": "PATCH_SOURCE: read city-voxel-world.js on lane branch; identify only roadside supply flag (4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1), change its color from amber to [.20,.85,.95]; preserve geometry, other amber objects, and behavior. Commit only scoped candidate; next PATCH_TEST.",
+      "next": "PATCH_TEST: add deterministic multi-seed supply flag geometry, non-solid and cyan color regression in scripts/city-voxel-world.test.mjs; verify chunk fragments and replay where supported.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -64,7 +62,11 @@
       "branch_receipt": {
         "branch": "automation/relay-004-supply-wayfinding"
       },
-      "last_task": "Engine QA"
+      "last_task": "Graphics Integration",
+      "patch_receipt": {
+        "commit_sha": "29c1129a6d1c3b0d2c9140eba7c1ec81cf34999d",
+        "content_sha": "40447d9554c9642dd93b9d1561783661faa26275"
+      }
     },
     "physics": {
       "ticket": "MC-V4-PHYS-001",
