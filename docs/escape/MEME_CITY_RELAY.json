@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 28,
+  "revision": 29,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
   "stage": "READY_PR",
@@ -40,7 +40,10 @@
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": null,
+  "lease": {
+    "owner": "Graphics Integration",
+    "expires_at": "2026-12-10T04:00:10.512Z"
+  },
   "merge_sha": null,
   "completed": [
     {
