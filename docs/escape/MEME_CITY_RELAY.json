@@ -1,34 +1,37 @@
 {
   "schema": 1,
-  "revision": 44,
+  "revision": 45,
   "ticket": "MC-RELAY-004",
   "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-  "stage": "DIAGNOSE_STARTER_ROUTE",
-  "last_task": "Graphics Integration",
-  "base": null,
+  "stage": "CREATE_BRANCH",
+  "last_task": "Physics Combat",
+  "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
   "work_branch": null,
   "pr": null,
   "head": null,
-  "paths": [],
+  "paths": [
+    "city-voxel-world.js",
+    "scripts/city-voxel-world.test.mjs"
+  ],
   "evidence": [
-    "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded."
+    "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
+    "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
+    "#43 comment receipt 7584127689"
   ],
   "checks": {
-    "source": "NOT_RUN",
+    "source": "PASS",
     "patch": "NOT_RUN",
     "ci": "NOT_RUN",
     "local": "NOT_RUN",
     "merge": "NOT_RUN",
-    "release": "NOT_RUN"
+    "release": "NOT_RUN",
+    "coordination": "PASS"
   },
-  "next": "DIAGNOSE_STARTER_ROUTE: identify one canonical starter-route visual wayfinding cue and exact renderer-parity acceptance; inspect #264 overlap and coordinate #43 before branch work.",
+  "next": "CREATE_BRANCH: verify current main and disjoint open PRs, create/reuse automation/relay-004-supply-wayfinding from current main; no patch yet.",
   "queue": [
     "Gather/build/craft progression after starter-route improvement."
   ],
-  "lease": {
-    "owner": "Physics Combat",
-    "expires_at": "2026-12-10T11:17:49.565Z"
-  },
+  "lease": null,
   "merge_sha": null,
   "completed": [
     {
@@ -200,7 +203,7 @@
       "disposition": "Pages verified; PR #264 deferred pending authorized required-check policy evidence."
     }
   ],
-  "step": "DIAGNOSE_STARTER_ROUTE",
+  "step": "CREATE_BRANCH",
   "microsteps": [
     {
       "id": "DIAGNOSE_STARTER_ROUTE",
@@ -212,7 +215,7 @@
     },
     {
       "id": "PATCH",
-      "action": "Implement only the diagnosed visual cue and targeted regression preserving renderer parity."
+      "action": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH."
     },
     {
       "id": "CI_CONFIG",
