@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 65,
+  "revision": 66,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -303,7 +303,10 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Sandbox Combat",
+        "expires_at": "2026-12-10T17:53:27.814Z"
+      },
       "evidence": [
         "Current controller exposes place, canPlace, craftTorch, placed and crafted with seed-scoped storage; existing tests and prior blocked-craft correction verified.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
