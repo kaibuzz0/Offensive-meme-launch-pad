@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 29,
+  "revision": 30,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
-  "stage": "READY_PR",
-  "last_task": "Living World",
+  "stage": "MERGE",
+  "last_task": "Graphics Integration",
   "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
   "work_branch": "automation/relay-002-offline-movement",
   "pr": 266,
@@ -23,7 +23,8 @@
     "Verified workflow .github/workflows/offline-browser-acceptance.yml blob de4dbfa776f2551927af00406f0523c87e0b1da2: workflow_dispatch + push/main only, no PR trigger; exact candidate push and PR runs absent. CI must be enabled before draft PR. All five v3.2 prompt updates acknowledged.",
     "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged.",
     "Draft PR #266 created; exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; #264 disjoint. Local tests NOT_RUN.",
-    "Exact-head pull_request workflow query: regular validation run 48464355500 job 148872439602 success; Offline Solo browser acceptance run 48464355492 job 148872439765 success. Candidate passes targeted CI; runtime root cause not established."
+    "Exact-head pull_request workflow query: regular validation run 48464355500 job 148872439602 success; Offline Solo browser acceptance run 48464355492 job 148872439765 success. Candidate passes targeted CI; runtime root cause not established.",
+    "PR #266 marked ready for review at exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; prior exact-head workflows successful; recheck resulting CI before merge."
   ],
   "checks": {
     "source": "PASS",
@@ -33,17 +34,15 @@
     "branch": "PASS",
     "ci_config": "PASS",
     "draft_pr": "PASS",
-    "local": "NOT_RUN"
+    "local": "NOT_RUN",
+    "ready_pr": "PASS"
   },
-  "next": "Verify PR #266 remains draft at recorded head, claim lease, mark ready for review and persist receipt; recheck resulting CI before merge.",
+  "next": "Recheck exact-head CI after ready transition, current base and scope; guarded squash merge PR #266 only if all required checks pass.",
   "queue": [
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Graphics Integration",
-    "expires_at": "2026-12-10T04:00:10.512Z"
-  },
+  "lease": null,
   "merge_sha": null,
   "completed": [
     {
@@ -66,7 +65,7 @@
       "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
     }
   ],
-  "step": "READY_PR",
+  "step": "MERGE",
   "microsteps": [
     {
       "id": "CREATE_BRANCH",
