@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 41,
+  "revision": 42,
   "ticket": "MC-RELAY-003",
   "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
-  "stage": "CI_REVIEW",
-  "last_task": "Engine QA",
+  "stage": "NEXT_TICKET",
+  "last_task": "Sandbox Combat",
   "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
   "work_branch": "automation/escape-fast-path-20261209",
   "pr": 264,
@@ -19,7 +19,8 @@
     "Engine QA repaired AGENTS.md on PR #264 branch at e52abcbad9ce6fa10961025d453baa1aa7b1e241; shared CAS lease, CI-first, any-worker guarded merge and release checks documented. Local tests NOT_RUN.",
     "Living World: PR #264 open, non-draft, mergeable=true; exact head e52abcbad9ce6fa10961025d453baa1aa7b1e241 regular validation run 48495087672 job 148975269668 success (regressions, static validation, benchmark, Chromium checks). Only AGENTS.md changed; open PR search returned only #264. Main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2, PR reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, branch two behind/two ahead. Required-check policy and current-base compatibility still require confirmation before merge.",
     "Sandbox Combat reverse comparison candidate head to main: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"head\":\"main\",\"status\":\"diverged\",\"ahead_by\":2,\"behind_by\":2,\"total_commits\":2,\"too_large\":null,\"base_commit\":{\"sha\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/e52abcbad9ce6fa10961025d453baa1aa7b1e241\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\".github/workflows/offline-browser-acceptance.yml\",\"status\":\"modified\",\"additions\":15,\"deletions\":1,\"changes\":16,\"previous_filename\":null},{\"filename\":\"city-road-building.js\",\"status\":\"modified\",\"additions\":1,\"deletions\":1,\"changes\":2,\"previous_filename\":null},{\"filename\":\"scripts/city-offline-browser-acceptance.mjs\",\"status\":\"modified\",\"additions\":6,\"deletions\":2,\"changes\":8,\"previous_filename\":null},{\"filename\":\"scripts/city-road-building.test.mjs\",\"status\":\"modified\",\"additions\":22,\"deletions\":0,\"changes\":22,\"previous_filename\":null}]}; branch protection/required-check policy is not exposed by available GitHub connector actions. No merge authorized on this evidence alone.",
-    "Engine QA authorized policy endpoint reads: {\"p\":\"branches/main/protection\",\"error\":\"FORBIDDEN: Error code: FORBIDDEN; Error: GitHub API error 403: {\\\"message\\\":\\\"Resource not accessible by integration\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\\\",\\\"status\\\":\\\"403\\\"}\"}; {\"p\":\"rules/branches/main\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)\"}; {\"p\":\"rulesets\",\"r\":{\"result\":{\"content\":\"[]\",\"title\":\"rulesets\",\"modified_date\":null,\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_title\":\"rulesets\",\"structuredContent\":{\"title\":\"rulesets\",\"content\":\"[]\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\"}}}}"
+    "Engine QA authorized policy endpoint reads: {\"p\":\"branches/main/protection\",\"error\":\"FORBIDDEN: Error code: FORBIDDEN; Error: GitHub API error 403: {\\\"message\\\":\\\"Resource not accessible by integration\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\\\",\\\"status\\\":\\\"403\\\"}\"}; {\"p\":\"rules/branches/main\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)\"}; {\"p\":\"rulesets\",\"r\":{\"result\":{\"content\":\"[]\",\"title\":\"rulesets\",\"modified_date\":null,\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_title\":\"rulesets\",\"structuredContent\":{\"title\":\"rulesets\",\"content\":\"[]\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\"}}}}",
+    "Sandbox Combat reviewed recorded authorized endpoint results: branch protection HTTP 403, branch rules endpoint rejected, empty rulesets does not establish absence of classic protection. PR #264 explicitly deferred, left open and unmerged; no bypass. Pages already PASS. Advance queue with #264 excluded from active relay and coordinate overlap."
   ],
   "checks": {
     "pages": "PASS",
@@ -33,7 +34,7 @@
     "required_policy": "NOT_RUN",
     "current_base": "PASS"
   },
-  "next": "Review authorized policy endpoint responses; if inaccessible defer PR #264 and advance queue without merging.",
+  "next": "NEXT_TICKET: archive MC-RELAY-003 with PR #264 explicitly deferred (open, unmerged), activate MC-RELAY-004 and define one bounded starter-route improvement; check #264 overlap before branch work.",
   "queue": [
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
@@ -142,7 +143,7 @@
       "disposition": "Automated release acceptance passed; physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
     }
   ],
-  "step": "CI_REVIEW",
+  "step": "NEXT_TICKET",
   "microsteps": [
     {
       "id": "VERIFY_PAGES_AND_PR264",
@@ -168,5 +169,6 @@
       "id": "RELEASE_VERIFY",
       "action": "Verify Pages and standalone acceptance on merge SHA."
     }
-  ]
+  ],
+  "disposition": "Pages verified; PR #264 deferred pending authorized required-check policy evidence."
 }
