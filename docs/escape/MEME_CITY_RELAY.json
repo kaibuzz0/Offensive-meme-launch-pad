@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 58,
+  "revision": 59,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -125,7 +125,7 @@
     "world": {
       "ticket": "MC-V4-WORLD-001",
       "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
-      "stage": "SCOPE_READ",
+      "stage": "PATCH_SOURCE",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-world-001",
       "head": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
@@ -134,10 +134,7 @@
         "city-terrain-mode.js",
         "scripts/city-lodge-trader-route.test.mjs"
       ],
-      "lease": {
-        "owner": "Living World",
-        "expires_at": "2026-12-10T16:36:04.526Z"
-      },
+      "lease": null,
       "evidence": [
         "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
@@ -145,15 +142,17 @@
       "checks": {
         "source": "NOT_RUN",
         "ci": "NOT_RUN",
-        "release": "NOT_RUN"
+        "release": "NOT_RUN",
+        "scope": "PASS",
+        "local": "NOT_RUN"
       },
-      "next": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
+      "next": "PATCH_SOURCE: add pure keeper cue helper to city-terrain-mode.js (testable without DOM via guarded module export or extracted function), append cue in shared frame status at line 601; preserve existing status and renderer behavior. Then PATCH_TEST.",
       "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
       "history": [],
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
       ],
-      "step": "SCOPE_READ",
+      "step": "PATCH_SOURCE",
       "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -171,6 +170,12 @@
       ],
       "branch_receipt": {
         "branch": "automation/v4-world-001"
+      },
+      "scope": {
+        "source": "city-terrain-mode.js",
+        "location": "frame(), shared first-person status.textContent at line 601",
+        "behavior": "Read canonical keeper via actorById('npc:'+voxel.seed+':roadside-lodge:keeper'); show Lodge keeper nearby only within 24 voxels (6 m) horizontal distance and within 8 voxels vertically of camera feet, suppress in subterranean view. Shared status path covers Canvas and WebGL. No interaction or save changes.",
+        "test": "scripts/city-lodge-trader-route.test.mjs: exercise actual pure cue function in VM, near/boundary/far/vertical/subterranean and missing actor cases across four seeds; verify no cache growth and runtime status wiring."
       }
     },
     "sandbox": {
