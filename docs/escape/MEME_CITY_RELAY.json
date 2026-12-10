@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 76,
+  "revision": 77,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -11,8 +11,8 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
+      "stage": "MERGE",
+      "step": "MERGE",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
       "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
@@ -21,10 +21,7 @@
         "city-voxel-world.js",
         "scripts/city-voxel-world.test.mjs"
       ],
-      "lease": {
-        "owner": "Graphics Integration",
-        "expires_at": "2026-12-10T18:59:25.574Z"
-      },
+      "lease": null,
       "evidence": {
         "0": "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "1": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -42,6 +39,11 @@
           "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
           "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/267",
           "draft": true
+        },
+        "enqueue": {
+          "pr": 267,
+          "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
+          "visual": "NOT_RUN"
         }
       },
       "checks": {
@@ -58,7 +60,7 @@
         "physicalAndroid": "NOT_RUN",
         "ready": "PASS"
       },
-      "next": "ENQUEUE: reserve integration and graphics leases atomically; enqueue PR 267 exact head with regular/offline receipts; visual captures remain NOT_RUN and must be resolved before merge if required.",
+      "next": "MERGE: resolve required same-seed Canvas/WebGL visual acceptance, then verify current base, required policy and exact-head CI before guarded merge.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -82,7 +84,7 @@
       "branch_receipt": {
         "branch": "automation/relay-004-supply-wayfinding"
       },
-      "last_task": "Engine QA",
+      "last_task": "Graphics Integration",
       "patch_receipt": {
         "commit_sha": "29c1129a6d1c3b0d2c9140eba7c1ec81cf34999d",
         "content_sha": "40447d9554c9642dd93b9d1561783661faa26275"
@@ -529,12 +531,207 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Graphics Integration",
-      "expires_at": "2026-12-10T18:59:25.574Z"
-    },
+    "lease": null,
     "active": null,
-    "queue": [],
+    "queue": [
+      {
+        "lane": "graphics",
+        "ticket": "MC-RELAY-004",
+        "pr": 267,
+        "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
+        "paths": [
+          "city-voxel-world.js",
+          "scripts/city-voxel-world.test.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "patch": "PASS",
+          "ci": "PASS",
+          "local": "NOT_RUN",
+          "merge": "NOT_RUN",
+          "release": "NOT_RUN",
+          "coordination": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "visual": "NOT_RUN",
+          "physicalAndroid": "NOT_RUN",
+          "ready": "PASS"
+        },
+        "ci_receipt": {
+          "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
+          "runs": [
+            {
+              "run": {
+                "id": 48599378054,
+                "name": "Offline Solo browser acceptance",
+                "status": "completed",
+                "conclusion": "success",
+                "run_number": 8,
+                "jobs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378054/jobs",
+                "logs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378054/logs",
+                "workflow_id": 445904850
+              },
+              "result": {
+                "jobs": [
+                  {
+                    "id": 149341003561,
+                    "name": "offline-solo",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "run_id": 48599378054,
+                    "logs_url": null,
+                    "steps": [
+                      {
+                        "name": "Set up job",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 1
+                      },
+                      {
+                        "name": "Run actions/checkout@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 2
+                      },
+                      {
+                        "name": "Run actions/setup-node@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 3
+                      },
+                      {
+                        "name": "Real Chromium offline Solo acceptance",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 4
+                      },
+                      {
+                        "name": "Post Run actions/setup-node@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 7
+                      },
+                      {
+                        "name": "Post Run actions/checkout@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 8
+                      },
+                      {
+                        "name": "Complete job",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 9
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "run": {
+                "id": 48599378032,
+                "name": "Meme City validation",
+                "status": "completed",
+                "conclusion": "success",
+                "run_number": 1691,
+                "jobs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378032/jobs",
+                "logs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378032/logs",
+                "workflow_id": 402872860
+              },
+              "result": {
+                "jobs": [
+                  {
+                    "id": 149341002074,
+                    "name": "Node 22 test and static validation",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "run_id": 48599378032,
+                    "logs_url": null,
+                    "steps": [
+                      {
+                        "name": "Set up job",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 1
+                      },
+                      {
+                        "name": "Run actions/checkout@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 2
+                      },
+                      {
+                        "name": "Run actions/setup-node@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 3
+                      },
+                      {
+                        "name": "Verify patch whitespace",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 4
+                      },
+                      {
+                        "name": "Run all game and server regression tests",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 5
+                      },
+                      {
+                        "name": "Validate static files and deployment references",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 6
+                      },
+                      {
+                        "name": "Run deterministic room benchmark",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 7
+                      },
+                      {
+                        "name": "Verify original World V1 graphics and mobile entry in real Chromium",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 8
+                      },
+                      {
+                        "name": "Verify terrain-only 132-biome entry and persistence in real Chromium",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 9
+                      },
+                      {
+                        "name": "Post Run actions/setup-node@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 17
+                      },
+                      {
+                        "name": "Post Run actions/checkout@v4",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 18
+                      },
+                      {
+                        "name": "Complete job",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "number": 19
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        },
+        "blocker": "Required same-seed Canvas/WebGL supply flag captures NOT_RUN; resolve before merge."
+      }
+    ],
     "deferred": [
       {
         "pr": 264,
