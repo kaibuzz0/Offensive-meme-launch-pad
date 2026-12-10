@@ -4,6 +4,10 @@
  const VERSION=1;
  const KEY='meme-city-road-build-v1:';
  const CRAFT_KEY='meme-city-road-craft-v1:';
+ function validSite(site){
+  return !!site&&Number.isSafeInteger(site.x)&&Number.isSafeInteger(site.z)&&
+   Math.abs(site.x)<=999990&&Math.abs(site.z)<=999990;
+ }
  function create(seed,storage){
   if(typeof seed!=='string'||!seed||seed.length>128)throw new TypeError('invalid seed');
   if(!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function')throw new TypeError('storage required');
@@ -60,16 +64,12 @@
    get placed(){refresh();return saved;},
    canPlace(suppliesClaimed,position,site){
     refresh();
-    return !saved&&suppliesClaimed&&position&&site&&
+    return !saved&&!!suppliesClaimed&&!!position&&validSite(site)&&
      Number.isFinite(position.x)&&Number.isFinite(position.z)&&
      Math.hypot(position.x-site.x,position.z-site.z)<10;
    },
    place(suppliesClaimed,position,site){
     if(!this.canPlace(suppliesClaimed,position,site))return false;
-    // The site is supplied by the seeded road. Reject missing or corrupt
-    // coordinates before writing: JSON.stringify(NaN) silently stores null.
-    if(!site||!Number.isSafeInteger(site.x)||!Number.isSafeInteger(site.z)||
-       Math.abs(site.x)>999990||Math.abs(site.z)>999990)return false;
     let next;
     try{
      // A pre-existing craft marker without a bench is not a valid reward.
