@@ -1,26 +1,30 @@
 {
   "schema": 1,
-  "revision": 34,
+  "revision": 35,
   "ticket": "MC-RELAY-003",
   "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
   "stage": "DIAGNOSTIC",
-  "last_task": "Sandbox Combat",
+  "last_task": "Physics Combat",
   "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-  "work_branch": null,
-  "pr": null,
-  "head": null,
-  "paths": [],
+  "work_branch": "automation/escape-fast-path-20261209",
+  "pr": 264,
+  "head": "155e3be4db2392a58aac3fcfdac4b5d0ca85a837",
+  "paths": [
+    "AGENTS.md"
+  ],
   "evidence": [
-    "MC-RELAY-002 automated Pages and standalone acceptance passed on eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; manual acceptance NOT_RUN."
+    "MC-RELAY-002 automated Pages and standalone acceptance passed on eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; manual acceptance NOT_RUN.",
+    "Current main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: Pages push run 48469667205 deploy job 148890392782 success. PR #264 open non-draft, mergeable=false, reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 155e3be4db2392a58aac3fcfdac4b5d0ca85a837, AGENTS.md only; proposed instructions retain obsolete Graphics-only/lane model. Not eligible to merge as-is."
   ],
   "checks": {
-    "pages": "NOT_RUN",
+    "pages": "PASS",
     "ci": "NOT_RUN",
     "merge": "NOT_RUN",
     "release": "NOT_RUN",
-    "local": "NOT_RUN"
+    "local": "NOT_RUN",
+    "mergeability": "FAIL"
   },
-  "next": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging.",
+  "next": "Compare current main AGENTS.md with PR #264 patch and branch ancestry; identify minimal conflict resolution preserving shared relay rules, then choose safe branch repair or explicit deferral. Do not merge.",
   "queue": [
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
@@ -129,11 +133,15 @@
       "disposition": "Automated release acceptance passed; physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
     }
   ],
-  "step": "VERIFY_PAGES_AND_PR264",
+  "step": "DIAGNOSE_PR264_CONFLICT",
   "microsteps": [
     {
       "id": "VERIFY_PAGES_AND_PR264",
       "action": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging."
+    },
+    {
+      "id": "DIAGNOSE_PR264_CONFLICT",
+      "action": "Compare current main AGENTS.md with PR #264 patch and branch ancestry; identify minimal conflict resolution preserving shared relay rules, then choose safe branch repair or explicit deferral. Do not merge."
     },
     {
       "id": "CI_REVIEW",
