@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 60,
+  "revision": 61,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -181,35 +181,31 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-001",
       "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
-      "stage": "CREATE_BRANCH",
+      "stage": "SCOPE_READ",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-sandbox-001",
-      "head": null,
+      "head": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-10T16:53:48.771Z"
-      },
+      "lease": null,
       "evidence": [
         "Current controller exposes place, canPlace, craftTorch, placed and crafted with seed-scoped storage; existing tests and prior blocked-craft correction verified.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
       ],
       "checks": {
-        "source": "NOT_RUN",
-        "ci": "NOT_RUN",
-        "release": "NOT_RUN"
+        "branch": "PASS",
+        "local": "NOT_RUN"
       },
-      "next": "CREATE_BRANCH ONLY: verify fresh main and open PR filenames, verify no path overlap or existing competing branch, claim sandbox lane lease via CAS, create/reuse automation/v4-sandbox-001 from verified main, persist branch receipt and clear lease. Next: SCOPE_READ.",
+      "next": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
       "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
       "history": [],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
-      "step": "CREATE_BRANCH",
+      "step": "SCOPE_READ",
       "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -224,7 +220,10 @@
         "MERGE",
         "RELEASE_VERIFY",
         "NEXT_TICKET"
-      ]
+      ],
+      "receipt": {
+        "branch": "automation/v4-sandbox-001"
+      }
     }
   },
   "integration": {
