@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 88,
+  "revision": 89,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -383,20 +383,17 @@
     "physics": {
       "ticket": "MC-V4-PHYS-001",
       "goal": "Deliver a concrete player traversal or input reliability improvement on the canonical fortress-road/lodge route, with deterministic regression and no change to saved coordinates or fixed-step semantics.",
-      "stage": "PATCH_TEST",
+      "stage": "PATCH_SOURCE",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-physics-001",
-      "head": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "head": "0daa300db87c99816a27d5e1608112799942fe29",
       "pr": null,
       "paths": [
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs",
         "scripts/city-physics-fixed-step.test.mjs"
       ],
-      "lease": {
-        "owner": "Physics Combat",
-        "expires_at": "2026-12-10T23:16:54.973Z"
-      },
+      "lease": null,
       "evidence": {
         "0": "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
         "1": "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
@@ -412,13 +409,13 @@
         "branch": "PASS",
         "local": "NOT_RUN"
       },
-      "next": "PATCH_TEST: append deterministic callback-only gateRoad.obstructs vertical ascent regression to scripts/city-voxel-physics-input.test.mjs; flat dry world, clear initial capsule, overhead obstruction at a known feet-height threshold, jump and assert capsule never crosses threshold. Inspect existing gateClear and roof handling first; retain geometry-based roof landing behavior. Then PATCH_SOURCE only if regression confirms gap.",
+      "next": "PATCH_SOURCE: verify regression baseline (local if available), then address callback-only gate ascent without changing geometry roof landing; preserve existing tests. Local NOT_RUN if unavailable; CI required.",
       "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
       "history": [],
       "queue": [
         "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
       ],
-      "step": "PATCH_TEST",
+      "step": "PATCH_SOURCE",
       "after_branch": "SCOPE_READ: fetch city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs plus scripts/city-physics-fixed-step.test.mjs in a single batch; persist one exact gap or regression-only target, relevant line/function and acceptance test; do not invent a runtime defect. Next PATCH_TEST for regression-first or PATCH_SOURCE for verified change.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -434,7 +431,15 @@
         "RELEASE_VERIFY",
         "NEXT_TICKET"
       ],
-      "last_task": "Physics Combat"
+      "last_task": "Physics Combat",
+      "last_receipt": {
+        "action": "PATCH_TEST",
+        "verified": true,
+        "commit_sha": "0daa300db87c99816a27d5e1608112799942fe29",
+        "content_sha": "1489b7f3027ae14288671969ede69344a58347fa",
+        "local": "NOT_RUN",
+        "error": null
+      }
     },
     "world": {
       "ticket": "MC-V4-WORLD-001",
