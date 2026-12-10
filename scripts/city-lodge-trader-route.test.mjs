@@ -136,3 +136,31 @@ test('actor activation rejects extreme coordinate overflow without changing worl
   assert.equal(w.caveCacheSize(),cavesBefore);
  }
 });
+
+test('lodge keeper HUD cue respects seeded proximity and underground boundaries',()=>{
+ const source=readFileSync(new URL('../city-terrain-mode.js',import.meta.url),'utf8');
+ const hud={};
+ vm.runInNewContext(source,hud,{filename:'city-terrain-mode.js'});
+ const cue=hud.cityLodgeKeeperCue;
+ assert.equal(typeof cue,'function');
+ assert.ok(source.includes('cityLodgeKeeperCue(voxel,player.x,player.y,cameraY,subterranean)'), 'canonical status must invoke cue');
+ const label=' · Lodge keeper nearby';
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
+  const w=world(seed),k=w.actorById('npc:'+w.seed+':roadside-lodge:keeper');
+  assert.ok(k);
+  const y=k.y+w.EYE_HEIGHT, terrain=w.cacheSize(), caves=w.caveCacheSize();
+  assert.equal(cue(w,k.x,k.z,y,false),label);
+  assert.equal(cue(w,k.x+24,k.z,y,false),label);
+  assert.equal(cue(w,k.x+24.01,k.z,y,false),'');
+  assert.equal(cue(w,k.x+18,k.z+18,y,false),'');
+  assert.equal(cue(w,k.x,k.z,y+8,false),label);
+  assert.equal(cue(w,k.x,k.z,y+8.01,false),'');
+  assert.equal(cue(w,k.x,k.z,y-8.01,false),'');
+  assert.equal(cue(w,k.x,k.z,y,true),'');
+  assert.equal(cue(w,NaN,k.z,y,false),'');
+  assert.equal(cue({seed:w.seed,EYE_HEIGHT:w.EYE_HEIGHT,actorById:()=>null},k.x,k.z,y,false),'');
+  assert.equal(cue(null,k.x,k.z,y,false),'');
+  assert.equal(w.cacheSize(),terrain);
+  assert.equal(w.caveCacheSize(),caves);
+ }
+});
