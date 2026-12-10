@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 86,
+  "revision": 87,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -436,19 +436,16 @@
     "world": {
       "ticket": "MC-V4-WORLD-001",
       "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
-      "stage": "PATCH_TEST",
+      "stage": "CI_CONFIG",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-world-001",
-      "head": "bca998102c4479aafe4c0b4d4ab8e0d596d93cab",
+      "head": "b56b29199b8200e9b1a7d06feafaa70c136882df",
       "pr": null,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-lodge-trader-route.test.mjs"
       ],
-      "lease": {
-        "owner": "Living World",
-        "expires_at": "2026-12-10T22:38:31.918Z"
-      },
+      "lease": null,
       "evidence": [
         "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made."
@@ -458,15 +455,16 @@
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
         "scope": "PASS",
-        "local": "NOT_RUN"
+        "local": "NOT_RUN",
+        "test_source": "PASS"
       },
-      "next": "PATCH_TEST: exercise cityLodgeKeeperCue in VM with actual seeded keeper, near/boundary/far/vertical/subterranean/missing cases and status wiring; preserve existing tests.",
+      "next": "CI_CONFIG: verify existing PR workflow coverage for lodge route regression, then OPEN_DRAFT_PR; local NOT_RUN.",
       "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
       "history": [],
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
       ],
-      "step": "PATCH_TEST",
+      "step": "CI_CONFIG",
       "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -495,6 +493,11 @@
       "source_receipt": {
         "commit_sha": "bca998102c4479aafe4c0b4d4ab8e0d596d93cab",
         "content_sha": "e740aeed7c2fb541aa3d657c53e283bc4a29a406"
+      },
+      "test_receipt": {
+        "commit_sha": "b56b29199b8200e9b1a7d06feafaa70c136882df",
+        "content_sha": "03a2c9c5046bf5655e36a2737455025dcf3b47c3",
+        "added_lines": 28
       }
     },
     "sandbox": {
