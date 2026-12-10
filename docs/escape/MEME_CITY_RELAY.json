@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 69,
+  "revision": 70,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -207,7 +207,10 @@
         "scripts/city-voxel-physics-input.test.mjs",
         "scripts/city-physics-fixed-step.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Physics Combat",
+        "expires_at": "2026-12-10T18:10:54.764Z"
+      },
       "evidence": [
         "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
