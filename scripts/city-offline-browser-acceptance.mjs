@@ -92,8 +92,12 @@ try{
  const key='meme-city-road-supplies-v1:'+fixture.seed;
  await until(()=>evaluate('localStorage.getItem('+JSON.stringify(key)+')==="1"'),'durable offline pickup');
  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
- await delay(400);
- await send('Input.dispatchKeyEvent',{type:'keyUp',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
+ // Allow bounded simulation startup jitter while requiring actual movement.
+ try {
+  await until(async()=>{const pose=await state();return Math.hypot(pose.x-before.x,pose.z-before.z)>.1},'offline movement must actually advance',2000);
+ } finally {
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
+ }
  const moved=await state();
  assert.ok(Math.hypot(moved.x-before.x,moved.z-before.z)>.1,'offline movement must actually advance');
  await navigate(play);
