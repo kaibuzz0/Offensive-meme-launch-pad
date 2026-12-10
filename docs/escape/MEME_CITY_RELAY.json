@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "revision": 26,
+  "revision": 27,
   "ticket": "MC-RELAY-002",
   "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
-  "stage": "OPEN_PR",
-  "last_task": "Physics Combat",
+  "stage": "CI_REVIEW",
+  "last_task": "Engine QA",
   "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
   "work_branch": "automation/relay-002-offline-movement",
-  "pr": null,
+  "pr": 266,
   "head": "dad2c22699c915c6ecb4814c0e39a53cd5af244d",
   "paths": [
     "scripts/city-offline-browser-acceptance.mjs",
@@ -21,7 +21,8 @@
     "Expired Graphics lease 2026-12-09T23:03:09Z cleared after all five updated workers verified, latest completed run 2026-12-10T00:21:19.781Z, work branch identical to main, no active relay PR. No code changes.",
     "PATCH commit f0431233261a4bd040d530fe7d8667b60a3febab: bounded 2000ms polling, finally key release, unchanged >0.1 assertion; candidate only.",
     "Verified workflow .github/workflows/offline-browser-acceptance.yml blob de4dbfa776f2551927af00406f0523c87e0b1da2: workflow_dispatch + push/main only, no PR trigger; exact candidate push and PR runs absent. CI must be enabled before draft PR. All five v3.2 prompt updates acknowledged.",
-    "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged."
+    "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged.",
+    "Draft PR #266 created; exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; #264 disjoint. Local tests NOT_RUN."
   ],
   "checks": {
     "source": "PASS",
@@ -29,17 +30,15 @@
     "ci": "NOT_RUN",
     "release": "NOT_RUN",
     "branch": "PASS",
-    "ci_config": "PASS"
+    "ci_config": "PASS",
+    "draft_pr": "PASS"
   },
-  "next": "Compare branch/main and overlapping PRs; create/reuse one draft PR with documented timing allowance, unvalidated candidate and exact-head CI requirement. Record head and PR number; local tests unavailable remain NOT_RUN.",
+  "next": "Inspect exact-head regular validation and targeted offline browser acceptance workflow runs and jobs for draft PR; record IDs and conclusions.",
   "queue": [
     "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": {
-    "owner": "Engine QA",
-    "expires_at": "2026-12-10T03:29:14.047Z"
-  },
+  "lease": null,
   "merge_sha": null,
   "completed": [
     {
@@ -62,7 +61,7 @@
       "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
     }
   ],
-  "step": "OPEN_DRAFT_PR",
+  "step": "CI_REVIEW",
   "microsteps": [
     {
       "id": "CREATE_BRANCH",
