@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 36,
+  "revision": 37,
   "ticket": "MC-RELAY-003",
   "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
   "stage": "PATCH",
@@ -30,7 +30,10 @@
   "queue": [
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
-  "lease": null,
+  "lease": {
+    "owner": "Engine QA",
+    "expires_at": "2026-12-10T07:25:19.947Z"
+  },
   "merge_sha": null,
   "completed": [
     {
