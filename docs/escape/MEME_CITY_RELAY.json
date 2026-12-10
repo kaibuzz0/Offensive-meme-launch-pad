@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 48,
+  "revision": 49,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -11,20 +11,17 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
+      "stage": "PATCH_SOURCE",
+      "step": "PATCH_SOURCE",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
-      "head": null,
+      "head": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "pr": null,
       "paths": [
         "city-voxel-world.js",
         "scripts/city-voxel-world.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA",
-        "expires_at": "2026-12-10T15:23:00.959Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -40,7 +37,7 @@
         "release": "NOT_RUN",
         "coordination": "PASS"
       },
-      "next": "CREATE_BRANCH ONLY: verify fresh main and open PR filenames, verify no path overlap or existing competing branch, claim graphics lane lease via CAS, create/reuse automation/relay-004-supply-wayfinding from verified main, persist branch receipt and clear lease. Next: PATCH_SOURCE.",
+      "next": "PATCH_SOURCE: read city-voxel-world.js on lane branch; identify only roadside supply flag (4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1), change its color from amber to [.20,.85,.95]; preserve geometry, other amber objects, and behavior. Commit only scoped candidate; next PATCH_TEST.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -60,7 +57,11 @@
         "MERGE",
         "RELEASE_VERIFY",
         "NEXT_TICKET"
-      ]
+      ],
+      "branch_receipt": {
+        "branch": "automation/relay-004-supply-wayfinding"
+      },
+      "last_task": "Engine QA"
     },
     "physics": {
       "ticket": "MC-V4-PHYS-001",
