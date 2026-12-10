@@ -1,42 +1,29 @@
 {
   "schema": 1,
-  "revision": 42,
-  "ticket": "MC-RELAY-003",
-  "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
-  "stage": "NEXT_TICKET",
-  "last_task": "Sandbox Combat",
-  "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-  "work_branch": "automation/escape-fast-path-20261209",
-  "pr": 264,
-  "head": "e52abcbad9ce6fa10961025d453baa1aa7b1e241",
-  "paths": [
-    "AGENTS.md"
-  ],
+  "revision": 43,
+  "ticket": "MC-RELAY-004",
+  "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
+  "stage": "DIAGNOSE_STARTER_ROUTE",
+  "last_task": "Graphics Integration",
+  "base": null,
+  "work_branch": null,
+  "pr": null,
+  "head": null,
+  "paths": [],
   "evidence": [
-    "MC-RELAY-002 automated Pages and standalone acceptance passed on eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; manual acceptance NOT_RUN.",
-    "Current main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: Pages push run 48469667205 deploy job 148890392782 success. PR #264 open non-draft, mergeable=false, reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 155e3be4db2392a58aac3fcfdac4b5d0ca85a837, AGENTS.md only; proposed instructions retain obsolete Graphics-only/lane model. Not eligible to merge as-is.",
-    "Compared actual main AGENTS.md blob 885615003c5c26af5b9dd9d1003c5623eb2db1eb with PR branch blob 23dabb5f8f79c1ed573518e44342fb350a291161. PR fast path adds useful bounded reference and action guidance but explicitly requires one PR per lane and Graphics-only merge, contrary to current shared relay. Ancestry: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"main\",\"head\":\"automation/escape-fast-path-20261209\",\"status\":\"diverged\",\"ahead_by\":1,\"behind_by\":2,\"total_commits\":1,\"too_large\":null,\"base_commit\":{\"sha\":\"eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\"AGENTS.md\",\"status\":\"modified\",\"additions\":15,\"deletions\":11,\"changes\":26,\"previous_filename\":null}]}",
-    "Engine QA repaired AGENTS.md on PR #264 branch at e52abcbad9ce6fa10961025d453baa1aa7b1e241; shared CAS lease, CI-first, any-worker guarded merge and release checks documented. Local tests NOT_RUN.",
-    "Living World: PR #264 open, non-draft, mergeable=true; exact head e52abcbad9ce6fa10961025d453baa1aa7b1e241 regular validation run 48495087672 job 148975269668 success (regressions, static validation, benchmark, Chromium checks). Only AGENTS.md changed; open PR search returned only #264. Main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2, PR reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, branch two behind/two ahead. Required-check policy and current-base compatibility still require confirmation before merge.",
-    "Sandbox Combat reverse comparison candidate head to main: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"head\":\"main\",\"status\":\"diverged\",\"ahead_by\":2,\"behind_by\":2,\"total_commits\":2,\"too_large\":null,\"base_commit\":{\"sha\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/e52abcbad9ce6fa10961025d453baa1aa7b1e241\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\".github/workflows/offline-browser-acceptance.yml\",\"status\":\"modified\",\"additions\":15,\"deletions\":1,\"changes\":16,\"previous_filename\":null},{\"filename\":\"city-road-building.js\",\"status\":\"modified\",\"additions\":1,\"deletions\":1,\"changes\":2,\"previous_filename\":null},{\"filename\":\"scripts/city-offline-browser-acceptance.mjs\",\"status\":\"modified\",\"additions\":6,\"deletions\":2,\"changes\":8,\"previous_filename\":null},{\"filename\":\"scripts/city-road-building.test.mjs\",\"status\":\"modified\",\"additions\":22,\"deletions\":0,\"changes\":22,\"previous_filename\":null}]}; branch protection/required-check policy is not exposed by available GitHub connector actions. No merge authorized on this evidence alone.",
-    "Engine QA authorized policy endpoint reads: {\"p\":\"branches/main/protection\",\"error\":\"FORBIDDEN: Error code: FORBIDDEN; Error: GitHub API error 403: {\\\"message\\\":\\\"Resource not accessible by integration\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\\\",\\\"status\\\":\\\"403\\\"}\"}; {\"p\":\"rules/branches/main\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)\"}; {\"p\":\"rulesets\",\"r\":{\"result\":{\"content\":\"[]\",\"title\":\"rulesets\",\"modified_date\":null,\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_title\":\"rulesets\",\"structuredContent\":{\"title\":\"rulesets\",\"content\":\"[]\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\"}}}}",
-    "Sandbox Combat reviewed recorded authorized endpoint results: branch protection HTTP 403, branch rules endpoint rejected, empty rulesets does not establish absence of classic protection. PR #264 explicitly deferred, left open and unmerged; no bypass. Pages already PASS. Advance queue with #264 excluded from active relay and coordinate overlap."
+    "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded."
   ],
   "checks": {
-    "pages": "PASS",
-    "ci": "PASS",
-    "merge": "NOT_RUN",
-    "release": "NOT_RUN",
+    "source": "NOT_RUN",
+    "patch": "NOT_RUN",
+    "ci": "NOT_RUN",
     "local": "NOT_RUN",
-    "mergeability": "PASS",
-    "source": "PASS",
-    "patch": "PASS",
-    "required_policy": "NOT_RUN",
-    "current_base": "PASS"
+    "merge": "NOT_RUN",
+    "release": "NOT_RUN"
   },
-  "next": "NEXT_TICKET: archive MC-RELAY-003 with PR #264 explicitly deferred (open, unmerged), activate MC-RELAY-004 and define one bounded starter-route improvement; check #264 overlap before branch work.",
+  "next": "DIAGNOSE_STARTER_ROUTE: identify one canonical starter-route visual wayfinding cue and exact renderer-parity acceptance; inspect #264 overlap and coordinate #43 before branch work.",
   "queue": [
-    "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
+    "Gather/build/craft progression after starter-route improvement."
   ],
   "lease": null,
   "merge_sha": null,
@@ -141,34 +128,116 @@
         }
       ],
       "disposition": "Automated release acceptance passed; physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
+    },
+    {
+      "schema": 1,
+      "revision": 42,
+      "ticket": "MC-RELAY-003",
+      "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
+      "stage": "NEXT_TICKET",
+      "last_task": "Sandbox Combat",
+      "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "work_branch": "automation/escape-fast-path-20261209",
+      "pr": 264,
+      "head": "e52abcbad9ce6fa10961025d453baa1aa7b1e241",
+      "paths": [
+        "AGENTS.md"
+      ],
+      "evidence": [
+        "MC-RELAY-002 automated Pages and standalone acceptance passed on eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; manual acceptance NOT_RUN.",
+        "Current main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: Pages push run 48469667205 deploy job 148890392782 success. PR #264 open non-draft, mergeable=false, reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, head 155e3be4db2392a58aac3fcfdac4b5d0ca85a837, AGENTS.md only; proposed instructions retain obsolete Graphics-only/lane model. Not eligible to merge as-is.",
+        "Compared actual main AGENTS.md blob 885615003c5c26af5b9dd9d1003c5623eb2db1eb with PR branch blob 23dabb5f8f79c1ed573518e44342fb350a291161. PR fast path adds useful bounded reference and action guidance but explicitly requires one PR per lane and Graphics-only merge, contrary to current shared relay. Ancestry: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"main\",\"head\":\"automation/escape-fast-path-20261209\",\"status\":\"diverged\",\"ahead_by\":1,\"behind_by\":2,\"total_commits\":1,\"too_large\":null,\"base_commit\":{\"sha\":\"eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/eaaa4dfb6cff556c7e2a29184ccdda01c51155f2\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\"AGENTS.md\",\"status\":\"modified\",\"additions\":15,\"deletions\":11,\"changes\":26,\"previous_filename\":null}]}",
+        "Engine QA repaired AGENTS.md on PR #264 branch at e52abcbad9ce6fa10961025d453baa1aa7b1e241; shared CAS lease, CI-first, any-worker guarded merge and release checks documented. Local tests NOT_RUN.",
+        "Living World: PR #264 open, non-draft, mergeable=true; exact head e52abcbad9ce6fa10961025d453baa1aa7b1e241 regular validation run 48495087672 job 148975269668 success (regressions, static validation, benchmark, Chromium checks). Only AGENTS.md changed; open PR search returned only #264. Main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2, PR reported base c3e2815f9ade0d7f484a5e16fae943c65559bbb3, branch two behind/two ahead. Required-check policy and current-base compatibility still require confirmation before merge.",
+        "Sandbox Combat reverse comparison candidate head to main: {\"repository_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"base\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"head\":\"main\",\"status\":\"diverged\",\"ahead_by\":2,\"behind_by\":2,\"total_commits\":2,\"too_large\":null,\"base_commit\":{\"sha\":\"e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/e52abcbad9ce6fa10961025d453baa1aa7b1e241\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/e52abcbad9ce6fa10961025d453baa1aa7b1e241\"},\"merge_base_commit\":{\"sha\":\"c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/commits/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\",\"html_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/commit/c3e2815f9ade0d7f484a5e16fae943c65559bbb3\"},\"files\":[{\"filename\":\".github/workflows/offline-browser-acceptance.yml\",\"status\":\"modified\",\"additions\":15,\"deletions\":1,\"changes\":16,\"previous_filename\":null},{\"filename\":\"city-road-building.js\",\"status\":\"modified\",\"additions\":1,\"deletions\":1,\"changes\":2,\"previous_filename\":null},{\"filename\":\"scripts/city-offline-browser-acceptance.mjs\",\"status\":\"modified\",\"additions\":6,\"deletions\":2,\"changes\":8,\"previous_filename\":null},{\"filename\":\"scripts/city-road-building.test.mjs\",\"status\":\"modified\",\"additions\":22,\"deletions\":0,\"changes\":22,\"previous_filename\":null}]}; branch protection/required-check policy is not exposed by available GitHub connector actions. No merge authorized on this evidence alone.",
+        "Engine QA authorized policy endpoint reads: {\"p\":\"branches/main/protection\",\"error\":\"FORBIDDEN: Error code: FORBIDDEN; Error: GitHub API error 403: {\\\"message\\\":\\\"Resource not accessible by integration\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\\\",\\\"status\\\":\\\"403\\\"}\"}; {\"p\":\"rules/branches/main\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)\"}; {\"p\":\"rulesets\",\"r\":{\"result\":{\"content\":\"[]\",\"title\":\"rulesets\",\"modified_date\":null,\"url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\",\"display_title\":\"rulesets\",\"structuredContent\":{\"title\":\"rulesets\",\"content\":\"[]\",\"display_url\":\"https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/rulesets\"}}}}",
+        "Sandbox Combat reviewed recorded authorized endpoint results: branch protection HTTP 403, branch rules endpoint rejected, empty rulesets does not establish absence of classic protection. PR #264 explicitly deferred, left open and unmerged; no bypass. Pages already PASS. Advance queue with #264 excluded from active relay and coordinate overlap."
+      ],
+      "checks": {
+        "pages": "PASS",
+        "ci": "PASS",
+        "merge": "NOT_RUN",
+        "release": "NOT_RUN",
+        "local": "NOT_RUN",
+        "mergeability": "PASS",
+        "source": "PASS",
+        "patch": "PASS",
+        "required_policy": "NOT_RUN",
+        "current_base": "PASS"
+      },
+      "next": "NEXT_TICKET: archive MC-RELAY-003 with PR #264 explicitly deferred (open, unmerged), activate MC-RELAY-004 and define one bounded starter-route improvement; check #264 overlap before branch work.",
+      "merge_sha": null,
+      "step": "NEXT_TICKET",
+      "microsteps": [
+        {
+          "id": "VERIFY_PAGES_AND_PR264",
+          "action": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging."
+        },
+        {
+          "id": "DIAGNOSE_PR264_CONFLICT",
+          "action": "Compare current main AGENTS.md with PR #264 patch and branch ancestry; identify minimal conflict resolution preserving shared relay rules, then choose safe branch repair or explicit deferral. Do not merge."
+        },
+        {
+          "id": "REPAIR_PR264_GUIDANCE",
+          "action": "Repair AGENTS.md on existing PR #264 branch: preserve current main safeguards and useful fast-path guidance, replace lane/Graphics-only rules with one shared ticket, CAS lease, CI-first and any-worker guarded merge. Verify branch compatibility with current main; if conflict cannot be resolved without unsupported branch update, explicitly defer PR #264. Do not merge."
+        },
+        {
+          "id": "CI_REVIEW",
+          "action": "Verify required exact-head checks and scope for eligible PR #264; if ineligible record precise repair."
+        },
+        {
+          "id": "MERGE",
+          "action": "Guarded squash merge only if eligible and all required checks pass."
+        },
+        {
+          "id": "RELEASE_VERIFY",
+          "action": "Verify Pages and standalone acceptance on merge SHA."
+        }
+      ],
+      "disposition": "Pages verified; PR #264 deferred pending authorized required-check policy evidence."
     }
   ],
-  "step": "NEXT_TICKET",
+  "step": "DIAGNOSE_STARTER_ROUTE",
   "microsteps": [
     {
-      "id": "VERIFY_PAGES_AND_PR264",
-      "action": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging."
+      "id": "DIAGNOSE_STARTER_ROUTE",
+      "action": "Read current main AGENTS.md, docs/UNIFIED_VISUAL_DELIVERY.md and canonical starter-route source/tests; inspect open PR paths including #264 and coordinate #43. Identify one existing route landmark or directional cue whose visibility can be improved consistently across renderers without changing route geometry, physics, saves or progression; record exact files and measurable acceptance before branch creation."
     },
     {
-      "id": "DIAGNOSE_PR264_CONFLICT",
-      "action": "Compare current main AGENTS.md with PR #264 patch and branch ancestry; identify minimal conflict resolution preserving shared relay rules, then choose safe branch repair or explicit deferral. Do not merge."
+      "id": "CREATE_BRANCH",
+      "action": "Execute guarded CREATE_BRANCH per relay v3.2."
     },
     {
-      "id": "REPAIR_PR264_GUIDANCE",
-      "action": "Repair AGENTS.md on existing PR #264 branch: preserve current main safeguards and useful fast-path guidance, replace lane/Graphics-only rules with one shared ticket, CAS lease, CI-first and any-worker guarded merge. Verify branch compatibility with current main; if conflict cannot be resolved without unsupported branch update, explicitly defer PR #264. Do not merge."
+      "id": "PATCH",
+      "action": "Implement only the diagnosed visual cue and targeted regression preserving renderer parity."
+    },
+    {
+      "id": "CI_CONFIG",
+      "action": "Verify targeted PR coverage; change only if needed."
+    },
+    {
+      "id": "OPEN_DRAFT_PR",
+      "action": "Execute guarded OPEN_DRAFT_PR per relay v3.2."
     },
     {
       "id": "CI_REVIEW",
-      "action": "Verify required exact-head checks and scope for eligible PR #264; if ineligible record precise repair."
+      "action": "Execute guarded CI_REVIEW per relay v3.2."
+    },
+    {
+      "id": "READY_PR",
+      "action": "Execute guarded READY_PR per relay v3.2."
     },
     {
       "id": "MERGE",
-      "action": "Guarded squash merge only if eligible and all required checks pass."
+      "action": "Execute guarded MERGE per relay v3.2."
     },
     {
       "id": "RELEASE_VERIFY",
-      "action": "Verify Pages and standalone acceptance on merge SHA."
+      "action": "Execute guarded RELEASE_VERIFY per relay v3.2."
+    },
+    {
+      "id": "NEXT_TICKET",
+      "action": "Execute guarded NEXT_TICKET per relay v3.2."
     }
-  ],
-  "disposition": "Pages verified; PR #264 deferred pending authorized required-check policy evidence."
+  ]
 }
