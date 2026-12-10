@@ -1,54 +1,31 @@
 {
   "schema": 1,
-  "revision": 33,
-  "ticket": "MC-RELAY-002",
-  "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
-  "stage": "NEXT_TICKET",
-  "last_task": "Engine QA",
-  "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
-  "work_branch": "automation/relay-002-offline-movement",
-  "pr": 266,
-  "head": "dad2c22699c915c6ecb4814c0e39a53cd5af244d",
-  "paths": [
-    "scripts/city-offline-browser-acceptance.mjs",
-    ".github/workflows/offline-browser-acceptance.yml"
-  ],
+  "revision": 34,
+  "ticket": "MC-RELAY-003",
+  "goal": "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
+  "stage": "DIAGNOSTIC",
+  "last_task": "Sandbox Combat",
+  "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+  "work_branch": null,
+  "pr": null,
+  "head": null,
+  "paths": [],
   "evidence": [
-    "Prior standalone failure: workflow 48395622334; Pages 48395622205 passed.",
-    "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected.",
-    "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA.",
-    "Sandbox Combat created work branch and verified head d9f8ed5a9a971327a7eb575a91b83cca9633f6da; open PR #264 changes AGENTS.md only.",
-    "Expired Graphics lease 2026-12-09T23:03:09Z cleared after all five updated workers verified, latest completed run 2026-12-10T00:21:19.781Z, work branch identical to main, no active relay PR. No code changes.",
-    "PATCH commit f0431233261a4bd040d530fe7d8667b60a3febab: bounded 2000ms polling, finally key release, unchanged >0.1 assertion; candidate only.",
-    "Verified workflow .github/workflows/offline-browser-acceptance.yml blob de4dbfa776f2551927af00406f0523c87e0b1da2: workflow_dispatch + push/main only, no PR trigger; exact candidate push and PR runs absent. CI must be enabled before draft PR. All five v3.2 prompt updates acknowledged.",
-    "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged.",
-    "Draft PR #266 created; exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; #264 disjoint. Local tests NOT_RUN.",
-    "Exact-head pull_request workflow query: regular validation run 48464355500 job 148872439602 success; Offline Solo browser acceptance run 48464355492 job 148872439765 success. Candidate passes targeted CI; runtime root cause not established.",
-    "PR #266 marked ready for review at exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; prior exact-head workflows successful; recheck resulting CI before merge.",
-    "Physics Combat rechecked current main, non-draft exact head, disjoint #264, both exact-head CI runs and jobs successful; squash merged eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-    "Exact merge SHA push workflows verified: run 48469667205: jobs 148890392782 success; run 48469666958: jobs 148890391725 success. Physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
+    "MC-RELAY-002 automated Pages and standalone acceptance passed on eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; manual acceptance NOT_RUN."
   ],
   "checks": {
-    "source": "PASS",
-    "regression": "PASS",
-    "ci": "PASS",
-    "release": "PASS",
-    "branch": "PASS",
-    "ci_config": "PASS",
-    "draft_pr": "PASS",
-    "local": "NOT_RUN",
-    "ready_pr": "PASS",
-    "merge": "PASS",
-    "pages": "PASS",
-    "offline_standalone": "PASS"
+    "pages": "NOT_RUN",
+    "ci": "NOT_RUN",
+    "merge": "NOT_RUN",
+    "release": "NOT_RUN",
+    "local": "NOT_RUN"
   },
-  "next": "Archive MC-RELAY-002 with successful automated release checks and advance queue to MC-RELAY-003; preserve manual acceptance limitation.",
+  "next": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging.",
   "queue": [
-    "MC-RELAY-003: verify/repair Pages deployment; integrate eligible PR #264 under CI safeguards.",
     "MC-RELAY-004: one starter-route world/graphics improvement, then gather/build/craft progression."
   ],
   "lease": null,
-  "merge_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+  "merge_sha": null,
   "completed": [
     {
       "ticket": "MC-RELAY-001",
@@ -68,41 +45,107 @@
         "Merge SHA push runs: Pages 48395622205 job 148631093511 PASS including Chromium parity and Deploy; standalone offline 48395622334 job 148631094403 FAIL: AssertionError offline movement must actually advance. Physical Android and live-site manual acceptance NOT_RUN."
       ],
       "disposition": "Deployed; standalone acceptance failure deferred to MC-RELAY-002"
+    },
+    {
+      "schema": 1,
+      "revision": 33,
+      "ticket": "MC-RELAY-002",
+      "goal": "MC-RELAY-002: reproduce and repair offline Solo movement acceptance failure without weakening threshold; use QA/Physics evidence and actual runtime.",
+      "stage": "NEXT_TICKET",
+      "last_task": "Engine QA",
+      "base": "d9f8ed5a9a971327a7eb575a91b83cca9633f6da",
+      "work_branch": "automation/relay-002-offline-movement",
+      "pr": 266,
+      "head": "dad2c22699c915c6ecb4814c0e39a53cd5af244d",
+      "paths": [
+        "scripts/city-offline-browser-acceptance.mjs",
+        ".github/workflows/offline-browser-acceptance.yml"
+      ],
+      "evidence": [
+        "Prior standalone failure: workflow 48395622334; Pages 48395622205 passed.",
+        "Current main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; movement acceptance source inspected.",
+        "Audit verified lines 93–98 fixed 400 ms D-key hold; later collide() uses bounded polling with finally key release. Timing sensitivity is a hypothesis, not established root cause. Standalone failure log job 148631094403, Pages pass on same main SHA.",
+        "Sandbox Combat created work branch and verified head d9f8ed5a9a971327a7eb575a91b83cca9633f6da; open PR #264 changes AGENTS.md only.",
+        "Expired Graphics lease 2026-12-09T23:03:09Z cleared after all five updated workers verified, latest completed run 2026-12-10T00:21:19.781Z, work branch identical to main, no active relay PR. No code changes.",
+        "PATCH commit f0431233261a4bd040d530fe7d8667b60a3febab: bounded 2000ms polling, finally key release, unchanged >0.1 assertion; candidate only.",
+        "Verified workflow .github/workflows/offline-browser-acceptance.yml blob de4dbfa776f2551927af00406f0523c87e0b1da2: workflow_dispatch + push/main only, no PR trigger; exact candidate push and PR runs absent. CI must be enabled before draft PR. All five v3.2 prompt updates acknowledged.",
+        "CI_CONFIG commit dad2c22699c915c6ecb4814c0e39a53cd5af244d: PR main trigger mirrors push paths, ref-specific concurrency, exact head checkout; tests unchanged.",
+        "Draft PR #266 created; exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; main d9f8ed5a9a971327a7eb575a91b83cca9633f6da; #264 disjoint. Local tests NOT_RUN.",
+        "Exact-head pull_request workflow query: regular validation run 48464355500 job 148872439602 success; Offline Solo browser acceptance run 48464355492 job 148872439765 success. Candidate passes targeted CI; runtime root cause not established.",
+        "PR #266 marked ready for review at exact head dad2c22699c915c6ecb4814c0e39a53cd5af244d; prior exact-head workflows successful; recheck resulting CI before merge.",
+        "Physics Combat rechecked current main, non-draft exact head, disjoint #264, both exact-head CI runs and jobs successful; squash merged eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+        "Exact merge SHA push workflows verified: run 48469667205: jobs 148890392782 success; run 48469666958: jobs 148890391725 success. Physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
+      ],
+      "checks": {
+        "source": "PASS",
+        "regression": "PASS",
+        "ci": "PASS",
+        "release": "PASS",
+        "branch": "PASS",
+        "ci_config": "PASS",
+        "draft_pr": "PASS",
+        "local": "NOT_RUN",
+        "ready_pr": "PASS",
+        "merge": "PASS",
+        "pages": "PASS",
+        "offline_standalone": "PASS"
+      },
+      "merge_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "step": "NEXT_TICKET",
+      "microsteps": [
+        {
+          "id": "CREATE_BRANCH",
+          "action": "Verify fresh main and no overlapping PR, create/reuse work branch, persist receipt."
+        },
+        {
+          "id": "PATCH",
+          "action": "Read acceptance script on work branch, replace fixed initial movement sleep with bounded polling for real displacement >0.1 and guaranteed key release; preserve reload/pickup/renderer assertions. Use explicit finite timeout (e.g. 2000ms) as a candidate harness reliability change, document changed timing allowance; never claim runtime fixed. If source differs or test semantics prohibit longer allowance, instead add bounded diagnostics for simulation/input/collision readiness without changing pass condition. Commit candidate or diagnostics."
+        },
+        {
+          "id": "CI_CONFIG",
+          "action": "CI_CONFIG only: fetch .github/workflows/offline-browser-acceptance.yml on work_branch; claim lease; add pull_request targeting main with same relevant path filters as push, preserve push/main and workflow_dispatch, separate concurrency by ref, checkout exact PR head (fallback github.sha), keep contents read and existing test command. Commit on work_branch; save head and OPEN_DRAFT_PR step. Do not change tests or deploy from PR."
+        },
+        {
+          "id": "OPEN_DRAFT_PR",
+          "action": "Compare branch/main and overlapping PRs; create/reuse one draft PR with documented timing allowance, unvalidated candidate and exact-head CI requirement. Record head and PR number; local tests unavailable remain NOT_RUN."
+        },
+        {
+          "id": "CI_REVIEW",
+          "action": "Require regular PR validation and targeted offline browser acceptance on exact head; inspect actual jobs. If missing check triggers, pending record run IDs, failing record logs and precise repair. Never merge unvalidated candidate."
+        },
+        {
+          "id": "READY_PR",
+          "action": "Only after mandatory and targeted tests pass, mark draft ready for review; confirm exact head and recheck new checks."
+        },
+        {
+          "id": "MERGE",
+          "action": "Any worker may guarded squash merge only non-draft, exact-head checks PASS, current base compatible, lease held."
+        },
+        {
+          "id": "RELEASE_VERIFY",
+          "action": "Check Pages and standalone offline acceptance on merge SHA; preserve failures."
+        }
+      ],
+      "disposition": "Automated release acceptance passed; physical Android and manual live-site acceptance NOT_RUN; runtime root cause not established."
     }
   ],
-  "step": "NEXT_TICKET",
+  "step": "VERIFY_PAGES_AND_PR264",
   "microsteps": [
     {
-      "id": "CREATE_BRANCH",
-      "action": "Verify fresh main and no overlapping PR, create/reuse work branch, persist receipt."
-    },
-    {
-      "id": "PATCH",
-      "action": "Read acceptance script on work branch, replace fixed initial movement sleep with bounded polling for real displacement >0.1 and guaranteed key release; preserve reload/pickup/renderer assertions. Use explicit finite timeout (e.g. 2000ms) as a candidate harness reliability change, document changed timing allowance; never claim runtime fixed. If source differs or test semantics prohibit longer allowance, instead add bounded diagnostics for simulation/input/collision readiness without changing pass condition. Commit candidate or diagnostics."
-    },
-    {
-      "id": "CI_CONFIG",
-      "action": "CI_CONFIG only: fetch .github/workflows/offline-browser-acceptance.yml on work_branch; claim lease; add pull_request targeting main with same relevant path filters as push, preserve push/main and workflow_dispatch, separate concurrency by ref, checkout exact PR head (fallback github.sha), keep contents read and existing test command. Commit on work_branch; save head and OPEN_DRAFT_PR step. Do not change tests or deploy from PR."
-    },
-    {
-      "id": "OPEN_DRAFT_PR",
-      "action": "Compare branch/main and overlapping PRs; create/reuse one draft PR with documented timing allowance, unvalidated candidate and exact-head CI requirement. Record head and PR number; local tests unavailable remain NOT_RUN."
+      "id": "VERIFY_PAGES_AND_PR264",
+      "action": "Fetch current main and exact-head Pages workflow/job conclusions; inspect PR #264 status, head/base and changed paths to determine eligibility without merging."
     },
     {
       "id": "CI_REVIEW",
-      "action": "Require regular PR validation and targeted offline browser acceptance on exact head; inspect actual jobs. If missing check triggers, pending record run IDs, failing record logs and precise repair. Never merge unvalidated candidate."
-    },
-    {
-      "id": "READY_PR",
-      "action": "Only after mandatory and targeted tests pass, mark draft ready for review; confirm exact head and recheck new checks."
+      "action": "Verify required exact-head checks and scope for eligible PR #264; if ineligible record precise repair."
     },
     {
       "id": "MERGE",
-      "action": "Any worker may guarded squash merge only non-draft, exact-head checks PASS, current base compatible, lease held."
+      "action": "Guarded squash merge only if eligible and all required checks pass."
     },
     {
       "id": "RELEASE_VERIFY",
-      "action": "Check Pages and standalone offline acceptance on merge SHA; preserve failures."
+      "action": "Verify Pages and standalone acceptance on merge SHA."
     }
   ]
 }
