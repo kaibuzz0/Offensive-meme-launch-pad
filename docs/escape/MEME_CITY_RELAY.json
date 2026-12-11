@@ -1,12 +1,12 @@
 {
   "schema": 2,
-  "protocol": "ESCAPE V11.1 RELAY V4.3 — GUARDED DELIVERY + EXECUTION PERSISTENCE",
-  "revision": 119,
+  "protocol": "ESCAPE V11.1 RELAY V4.4 — RECEIPT RECONCILIATION + EXECUTABLE DELIVERY",
+  "revision": 120,
   "mode": "parallel_feature_lanes_serial_integration",
-  "last_task": "user-authorized V4.3 integration update",
-  "next": "Deliver sandbox #268 first under fresh ordinary policy metadata and internal CI safeguards; advance world #270 with independently verified CI receipts; continue graphics/physics scoped fixes. No production merge performed during migration.",
+  "last_task": "user-authorized V4.4 migration",
+  "next": "Execute concrete lane steps; current main 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; sandbox prior release archived and next ticket reserved. Graphics Canvas capture first, physics first failing regression, world dedicated browser cue test, sandbox CREATE_BRANCH. QA select actual actionable microstep with lease. No feature acceptance weakened.",
   "lease": null,
-  "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+  "base": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
   "lanes": {
     "graphics": {
       "ticket": "MC-RELAY-004",
@@ -37,7 +37,8 @@
         "{\"enqueue\":{\"pr\":267,\"head\":\"3cfad2cd1226541f0f04da819679e30552e5b05a\",\"visual\":\"NOT_RUN\"}}",
         "{\"visual_repair\":{\"reason\":\"Existing exact-head runs contain no screenshots; existing CDP harness supports rendererReady and disposable save fixture; no overlapping PR paths or lane reservations.\",\"paths\":[\"scripts/city-offline-browser-acceptance.mjs\",\".github/workflows/offline-browser-acceptance.yml\"]}}",
         "V4.2 migration: verified actual PR #267 open, non-draft, head 3cfad2cd1226541f0f04da819679e30552e5b05a; branch identical to recorded head; Engine QA lease expired 03:27:44.826Z, before Sandbox completed at 03:49:32.558Z. Cleared stale lease; visual acceptance remains NOT_RUN and mandatory.",
-        "V4.3: scripts/AGENTS.md optional lookup 404 is not a blocker; root AGENTS.md available. Split screenshot work into one capture/verification microstep, then artifact retention, then exact-head visual review."
+        "V4.3: scripts/AGENTS.md optional lookup 404 is not a blocker; root AGENTS.md available. Split screenshot work into one capture/verification microstep, then artifact retention, then exact-head visual review.",
+        "V4.4 splits screenshot implementation into Canvas capture, matching WebGL capture/cyan verification, CI artifact retention and actual visual review. Existing harness uses send('Page.captureScreenshot',...) capability to be verified, existing evaluate, fixture, rendererReady; no capture evidence yet. Do not assume yaw or pitch convention."
       ],
       "checks": {
         "source": "PASS",
@@ -53,7 +54,7 @@
         "physicalAndroid": "NOT_RUN",
         "ready": "PASS"
       },
-      "next": "PATCH_TEST: fetch full scripts/city-offline-browser-acceptance.mjs, implement deterministic same-seed/pose pre-pickup Canvas/WebGL capture and cyan cue verification using existing CDP harness; retain all assertions. Commit one scoped test change, then CI_CONFIG for artifact upload. Actual screenshots remain mandatory; no fake visual PASS.",
+      "next": "PATCH_TEST: implement only deterministic PNG capture helper and first pre-pickup Canvas capture in scripts/city-offline-browser-acceptance.mjs using existing CDP send/evaluate and isolated fixture; wait visible terrain, aim at existing flag with verified camera conventions; verify nonempty actual PNG, preserve all assertions. Commit then PATCH_TEST for same-pose WebGL capture and cyan pixel visibility assertion; then CI_CONFIG artifact retention and actual screenshot review. Visual gate remains mandatory.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -393,7 +394,8 @@
         "V4.3 independently inspected scripts/city-voxel-physics-input.test.mjs: callback-only ascent fixture hardcodes threshold=10.3 although terrain height=10 and initial feet=11. Candidate fixture correction: derive threshold from actual unobstructed control spawn plus 0.3; preserve assertions; do not claim repair until CI. Two additional current-feet regressions unresolved.",
         "{\"action\":\"PATCH_TEST\",\"commit\":\"de42257cf270b7160e3f12cdb78aedc4bd5c1d1b\",\"verified\":true,\"error\":null,\"local\":\"NOT_RUN\",\"runtime_lines\":0,\"test_additions\":2,\"test_deletions\":2}",
         "Exact-head CI 48760936807: 1267 pass, 2 fail, 3 todo; remaining failures airborne structural query uses actual feet, not raised terrain ahead; airborne structural clearance uses actual feet rather than raised terrain. Previous fixture failure absent. Offline Chromium run 48760936824 PASS. Baseline causality not established; static/benchmark/browser steps skipped.",
-        "SCOPE_READ: tick lines 245–274 performs horizontal moveAxis before vertical sweep; callback-only ascent now invokes gateClear at increasing candidateY. Existing capsule tests incorrectly require all callback queries at original feet. Reserve both tests after checking open PRs 264/267/270 and other lane paths, no overlap. Preserve horizontal boundary checks by classifying queries by phase/order, assert vertical samples at final horizontal pose and bounded ascending heights; retain existing grounded/roof tests. CI remains FAIL until exact-head rerun."
+        "SCOPE_READ: tick lines 245–274 performs horizontal moveAxis before vertical sweep; callback-only ascent now invokes gateClear at increasing candidateY. Existing capsule tests incorrectly require all callback queries at original feet. Reserve both tests after checking open PRs 264/267/270 and other lane paths, no overlap. Preserve horizontal boundary checks by classifying queries by phase/order, assert vertical samples at final horizontal pose and bounded ascending heights; retain existing grounded/roof tests. CI remains FAIL until exact-head rerun.",
+        "V4.4 verified both remaining test sources: height test requires every callback y equal airborneFeet; capsule test stores only y for x>=.73. Record x/y and phase/order where needed; no assertion deletion or pass claim before CI."
       ],
       "checks": {
         "source": "PASS",
@@ -408,7 +410,7 @@
         "screenshots": "NOT_RUN",
         "performance": "NOT_RUN"
       },
-      "next": "PATCH_TEST: update scripts/canonical-candidate-capsule-height.test.mjs to assert horizontal boundary queries at original feet and separately validate subsequent ascending sweep samples at final horizontal pose; preserve coverage. Then patch scripts/canonical-candidate-capsule.test.mjs similarly before CI_REVIEW.",
+      "next": "PATCH_TEST: edit only scripts/canonical-candidate-capsule-height.test.mjs on existing branch; distinguish horizontal boundary query phase at original feet from vertical sweep at final horizontal pose with bounded ascent; preserve strict horizontal assertion, assert ordered nonempty vertical samples and correct final pose. If observed runtime contradicts candidate, fix source rather than relaxing test. Commit then PATCH_TEST for scripts/canonical-candidate-capsule.test.mjs, then CI_REVIEW. Never merge failing candidate.",
       "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
       "history": [],
       "queue": [
@@ -485,14 +487,15 @@
     "world": {
       "ticket": "MC-V4-WORLD-001",
       "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
-      "stage": "READY_PR",
+      "stage": "PATCH_TEST",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-world-001",
       "head": "b56b29199b8200e9b1a7d06feafaa70c136882df",
       "pr": 270,
       "paths": [
         "city-terrain-mode.js",
-        "scripts/city-lodge-trader-route.test.mjs"
+        "scripts/city-lodge-trader-route.test.mjs",
+        "scripts/city-terrain-browser-smoke.mjs"
       ],
       "lease": null,
       "evidence": [
@@ -500,7 +503,8 @@
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
         "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens.",
         "Draft PR #270 exact head b56b29199b8200e9b1a7d06feafaa70c136882df",
-        "V4.3 independently verified draft PR #270, exact head b56b29199b8200e9b1a7d06feafaa70c136882df and base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; regular validation + offline acceptance run/job receipts PASS. Physical Android and dedicated screenshot inspection NOT_RUN; no visual proof or merge claimed."
+        "V4.3 independently verified draft PR #270, exact head b56b29199b8200e9b1a7d06feafaa70c136882df and base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; regular validation + offline acceptance run/job receipts PASS. Physical Android and dedicated screenshot inspection NOT_RUN; no visual proof or merge claimed.",
+        "V4.4 reserved scripts/city-terrain-browser-smoke.mjs after checking actual open PR filenames and other lane reservations; existing regular CI runs this browser harness, which already uses fortress-road seed, evalPage/waitFor and first-person status. No new code or screenshot proof. Existing CI receipts apply only to old candidate head."
       ],
       "checks": {
         "source": "PASS",
@@ -513,15 +517,16 @@
         "offline": "PASS",
         "regular": "PASS",
         "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN"
+        "screenshots": "NOT_RUN",
+        "cue_browser": "NOT_RUN"
       },
-      "next": "READY_PR: recheck exact head, actual required lane acceptance and current CI; if eligible mark draft #270 ready, persist receipt then ENQUEUE after recheck. If dedicated cue-specific browser/visual acceptance is missing, retain gate and define minimal targeted test; do not equate general CI with proof of cue visibility.",
+      "next": "PATCH_TEST: extend existing scripts/city-terrain-browser-smoke.mjs in world branch with real rendered HUD keeper cue assertions at known seed near/far keeper, actual canonical actor identity, first-person ready and visible status; use disposable save fixture, preserve existing route/persistence/render checks and restore fixture. No new workflow needed: regular CI already runs this script. Commit targeted test, then CI_REVIEW; dedicated cue acceptance mandatory.",
       "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
       "history": [],
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
       ],
-      "step": "READY_PR",
+      "step": "PATCH_TEST",
       "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -580,47 +585,31 @@
       }
     },
     "sandbox": {
-      "ticket": "MC-V4-SANDBOX-001",
-      "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
-      "stage": "NEXT_TICKET",
-      "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-      "branch": "automation/v4-sandbox-001",
-      "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-      "pr": 268,
+      "ticket": "MC-V4-SANDBOX-002",
+      "goal": "Make construction availability accurately reflect unreadable, malformed, future-version or occupied seed-scoped storage; preserve all records, no new save schema.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "base": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+      "branch": "automation/v4-sandbox-002",
+      "head": null,
+      "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
       "lease": null,
       "evidence": [
-        "{\"scope\":\"canPlace currently only checks player coordinates and distance; place separately rejects invalid site coordinates. Example site/player x=10.5,z=20 yields canPlace true and place false.\"}",
-        "{\"acceptance\":\"Invalid site never advertises placement; valid site still places and reloads; no save schema change.\"}",
-        "{\"local\":\"NOT_RUN\"}",
-        "V4.2 independently verified PR #268 open draft mergeable, exact head 04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c; regular run 48684770225 and offline run 48684770255 succeeded. READY_PR next, then recheck and ENQUEUE. No merge permission bypass.",
-        "Graphics delivery assist: PR #268 ready at 04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c; pre-ready regular 48684770225 and offline 48684770255 PASS; post-ready CI recheck required.",
-        "Engine QA: post-ready PR #268 open non-draft mergeable; exact-head regular 48684770225 and offline 48684770255 PASS; queued for serial integration. Physical Android/screenshots NOT_RUN.",
-        "V4.3: ordinary branch metadata confirms protected=false, protection.enabled=false, required_status_checks.enforcement_level=off, contexts/checks empty; repository rulesets [] at current main. Detailed administrative endpoint 403 remains unavailable. Fresh verification + ordinary guarded GitHub merge permitted only if all project and effective GitHub requirements satisfied. No override.",
-        "Guarded squash merged #268 at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; exact-head regular and offline jobs PASS, no overlapping open PR paths; release pending.",
-        "Exact merge SHA push jobs and all listed steps passed: Pages deploy 149971968373 and offline Solo 149971968386. Physical Android/screenshots NOT_RUN."
+        "Prior ticket #268 verified merged and deployed at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622. Current source shows refresh() sets saved=null on malformed or unreadable records, canPlace() then may return true, place() rejects non-null stored key or read exception. Source-verified mismatch; candidate correction not tested."
       ],
       "checks": {
-        "branch": "PASS",
-        "local": "NOT_RUN",
         "source": "PASS",
-        "ci": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN"
+        "branch": "NOT_RUN",
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN"
       },
-      "next": "NEXT_TICKET: archive completed construction validation ticket and reserve next scoped crafting/equipment feedback or durability feature after checking other lane paths; create fresh branch from current main.",
-      "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
-      "history": [],
-      "queue": [
-        "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
-      ],
-      "step": "NEXT_TICKET",
-      "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
+      "next": "CREATE_BRANCH: verify current main, open PR filenames and lane reservations; create/reuse automation/v4-sandbox-002 from verified main under lease; persist branch receipt. Next PATCH_SOURCE.",
+      "after_branch": "PATCH_SOURCE: fetch full city-road-building.js; make canPlace fail closed unless existing build key is confirmed absent (null), including read exceptions; keep place final recheck, orphan craft protection, validSite, seed/schema, and existing records unchanged. Avoid adding unbounded reads; choose existing refresh-read result if reliable, or guarded explicit read. Commit scoped candidate; next PATCH_TEST.",
+      "acceptance": "Malformed/future/mismatched existing record and storage read exception => canPlace false and place false, no overwrite; absent record + valid supplies/position/site still place and reload, stale-tab final recheck retained. Tests must cover valid case and each failure. Exact-head regular/offline acceptance and post-merge release required.",
       "microsteps": [
         "CREATE_BRANCH",
         "SCOPE_READ",
@@ -635,111 +624,198 @@
         "RELEASE_VERIFY",
         "NEXT_TICKET"
       ],
-      "receipt": {
-        "branch": "automation/v4-sandbox-001"
-      },
-      "source_receipt": {
-        "commit": "b7c2b51832b9212a5ef1910908261ac939570b59",
-        "blob": "5027449ed930e6ff635571789cb4a54792d14d82",
-        "readback": "PASS"
-      },
-      "last_task": "Sandbox Combat",
-      "test_receipt": {
-        "commit": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-        "blob": "c1f7915e1dca2da381c5d2c924a978900d3eaf22",
-        "readback": true,
-        "local": "NOT_RUN",
-        "additions": 2,
-        "removals": 0,
-        "error": null
-      },
-      "pr_receipt": {
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/268",
-        "number": 268,
-        "state": "open",
-        "merged": false,
-        "mergeable": true,
-        "draft": false,
-        "body": "Unify canPlace and place coordinate validation; add regression assertions. Reserved controller and test only (+7/-5). Local tests, screenshots, Android and performance NOT_RUN. Exact-head regular and offline browser acceptance required before readiness. Coordination #43.",
-        "title": "MC-V4-SANDBOX-001: consistent construction site validation",
-        "base": "main",
-        "base_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-        "head": "automation/v4-sandbox-001",
-        "head_sha": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-        "head_repo_id": 1434160223,
-        "head_repo_full_name": "kaibuzz0/Offensive-meme-launch-pad",
-        "merge_commit_sha": null,
-        "user": {
-          "login": "kaibuzz0",
-          "name": "kaibuzz0",
-          "email": null,
-          "avatar_url": "https://avatars.githubusercontent.com/u/104220464?v=4",
-          "id": null
-        },
-        "requested_reviewers": null,
-        "requested_team_reviewers": null,
-        "diff": null,
-        "comments": null,
-        "created_at": "2026-12-11T00:48:13Z",
-        "updated_at": "2026-12-11T04:01:43Z",
-        "closed_at": null,
-        "merged_at": null,
-        "commits": 2,
-        "changed_files": 2,
-        "additions": 7,
-        "deletions": 5,
-        "display_url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/268",
-        "display_title": "MC-V4-SANDBOX-001: consistent construction site validation"
-      },
-      "ci_receipt": {
-        "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-        "runs": [
-          {
-            "id": 48684770225,
-            "job": "Node 22 test and static validation",
-            "conclusion": "success"
+      "history": [
+        {
+          "ticket": "MC-V4-SANDBOX-001",
+          "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
+          "stage": "COMPLETE",
+          "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+          "branch": "automation/v4-sandbox-001",
+          "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+          "pr": 268,
+          "paths": [
+            "city-road-building.js",
+            "scripts/city-road-building.test.mjs"
+          ],
+          "lease": null,
+          "evidence": [
+            "{\"scope\":\"canPlace currently only checks player coordinates and distance; place separately rejects invalid site coordinates. Example site/player x=10.5,z=20 yields canPlace true and place false.\"}",
+            "{\"acceptance\":\"Invalid site never advertises placement; valid site still places and reloads; no save schema change.\"}",
+            "{\"local\":\"NOT_RUN\"}",
+            "V4.2 independently verified PR #268 open draft mergeable, exact head 04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c; regular run 48684770225 and offline run 48684770255 succeeded. READY_PR next, then recheck and ENQUEUE. No merge permission bypass.",
+            "Graphics delivery assist: PR #268 ready at 04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c; pre-ready regular 48684770225 and offline 48684770255 PASS; post-ready CI recheck required.",
+            "Engine QA: post-ready PR #268 open non-draft mergeable; exact-head regular 48684770225 and offline 48684770255 PASS; queued for serial integration. Physical Android/screenshots NOT_RUN.",
+            "V4.3: ordinary branch metadata confirms protected=false, protection.enabled=false, required_status_checks.enforcement_level=off, contexts/checks empty; repository rulesets [] at current main. Detailed administrative endpoint 403 remains unavailable. Fresh verification + ordinary guarded GitHub merge permitted only if all project and effective GitHub requirements satisfied. No override.",
+            "Guarded squash merged #268 at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; exact-head regular and offline jobs PASS, no overlapping open PR paths; release pending.",
+            "Exact merge SHA push jobs and all listed steps passed: Pages deploy 149971968373 and offline Solo 149971968386. Physical Android/screenshots NOT_RUN."
+          ],
+          "checks": {
+            "branch": "PASS",
+            "local": "NOT_RUN",
+            "source": "PASS",
+            "ci": "PASS",
+            "regular": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "merge": "PASS",
+            "release": "PASS"
           },
-          {
-            "id": 48684770255,
-            "job": "offline-solo",
-            "conclusion": "success"
-          }
-        ],
-        "regressions": "PASS",
-        "benchmark": "PASS",
-        "worldV1": "PASS",
-        "terrain132": "PASS",
-        "offline": "PASS",
-        "testCount": "NOT_RETRIEVED"
-      },
-      "merge_receipt": {
-        "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
-        "pr": 268,
-        "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-        "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2"
-      },
-      "release_receipt": {
-        "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
-        "pages": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN",
-        "runs": [
-          {
-            "id": 48781832497,
-            "job": 149971968373,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
+          "next": "COMPLETE: archived after verified production release.",
+          "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
+          "queue": [
+            "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
+          ],
+          "step": "COMPLETE",
+          "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
+          "microsteps": [
+            "CREATE_BRANCH",
+            "SCOPE_READ",
+            "PATCH_SOURCE",
+            "PATCH_TEST",
+            "CI_CONFIG",
+            "OPEN_DRAFT_PR",
+            "CI_REVIEW",
+            "READY_PR",
+            "ENQUEUE",
+            "MERGE",
+            "RELEASE_VERIFY",
+            "NEXT_TICKET"
+          ],
+          "receipt": {
+            "branch": "automation/v4-sandbox-001"
           },
-          {
-            "id": 48781832520,
-            "job": 149971968386,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ]
-      }
+          "source_receipt": {
+            "commit": "b7c2b51832b9212a5ef1910908261ac939570b59",
+            "blob": "5027449ed930e6ff635571789cb4a54792d14d82",
+            "readback": "PASS"
+          },
+          "last_task": "Sandbox Combat",
+          "test_receipt": {
+            "commit": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+            "blob": "c1f7915e1dca2da381c5d2c924a978900d3eaf22",
+            "readback": true,
+            "local": "NOT_RUN",
+            "additions": 2,
+            "removals": 0,
+            "error": null
+          },
+          "pr_receipt": {
+            "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/268",
+            "number": 268,
+            "state": "open",
+            "merged": false,
+            "mergeable": true,
+            "draft": false,
+            "body": "Unify canPlace and place coordinate validation; add regression assertions. Reserved controller and test only (+7/-5). Local tests, screenshots, Android and performance NOT_RUN. Exact-head regular and offline browser acceptance required before readiness. Coordination #43.",
+            "title": "MC-V4-SANDBOX-001: consistent construction site validation",
+            "base": "main",
+            "base_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+            "head": "automation/v4-sandbox-001",
+            "head_sha": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+            "head_repo_id": 1434160223,
+            "head_repo_full_name": "kaibuzz0/Offensive-meme-launch-pad",
+            "merge_commit_sha": null,
+            "user": {
+              "login": "kaibuzz0",
+              "name": "kaibuzz0",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/104220464?v=4",
+              "id": null
+            },
+            "requested_reviewers": null,
+            "requested_team_reviewers": null,
+            "diff": null,
+            "comments": null,
+            "created_at": "2026-12-11T00:48:13Z",
+            "updated_at": "2026-12-11T04:01:43Z",
+            "closed_at": null,
+            "merged_at": null,
+            "commits": 2,
+            "changed_files": 2,
+            "additions": 7,
+            "deletions": 5,
+            "display_url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/268",
+            "display_title": "MC-V4-SANDBOX-001: consistent construction site validation"
+          },
+          "ci_receipt": {
+            "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+            "runs": [
+              {
+                "id": 48684770225,
+                "job": "Node 22 test and static validation",
+                "conclusion": "success"
+              },
+              {
+                "id": 48684770255,
+                "job": "offline-solo",
+                "conclusion": "success"
+              }
+            ],
+            "regressions": "PASS",
+            "benchmark": "PASS",
+            "worldV1": "PASS",
+            "terrain132": "PASS",
+            "offline": "PASS",
+            "testCount": "NOT_RETRIEVED"
+          },
+          "merge_receipt": {
+            "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+            "pr": 268,
+            "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+            "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2"
+          },
+          "release_receipt": {
+            "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "runs": [
+              {
+                "id": 48781832497,
+                "job": 149971968373,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 48781832520,
+                "job": 149971968386,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          },
+          "merge_sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+          "release": {
+            "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "runs": [
+              {
+                "id": 48781832497,
+                "job": 149971968373,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 48781832520,
+                "job": 149971968386,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          },
+          "disposition": "Merged PR #268; release verified; physical Android and screenshots NOT_RUN"
+        }
+      ],
+      "queue": [
+        "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
+      ]
     }
   },
   "integration": {
@@ -853,9 +929,22 @@
   },
   "metrics": {
     "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-    "feature_prs_merged": 0,
-    "feature_packages_accepted": 0,
-    "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota."
+    "feature_prs_merged": 1,
+    "feature_packages_accepted": 1,
+    "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota.",
+    "reconciled_at_revision": 120,
+    "reconciliation": {
+      "source": "Actual main, merged PR #268 and exact merge-SHA successful Pages/offline workflows",
+      "merge_sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+      "prs": [
+        268
+      ],
+      "definition": "Unique V4 feature PRs merged and packages with verified post-merge release acceptance; not feature count by lines. Manual Android and screenshot checks remain NOT_RUN."
+    },
+    "last_audit_code": {
+      "added_line_bytes": 5087,
+      "scope": "Cumulative V4.1–V4.3 observed added lines, including tests and replaced lines, not unique code size. Historical audit figure; not automatically incremented by merge."
+    }
   },
   "rules": {
     "max_active_pr_per_lane": 1,
@@ -865,7 +954,8 @@
     "microstep": "One bounded action per run minimum when feasible; actual tool receipt or exact blocker; no repeated discovery-only completion.",
     "registry_contract": "Every lane stage === step; next begins step label; evidence array of strings (serialize structured receipts without loss); validate before CAS; preserve receipts/history/other lanes; never silently promote unknown tests.",
     "priority": "Eligible integration/release first, then READY_PR/ENQUEUE, completed CI_REVIEW, draft PR creation, scoped patch. Blocked merge cannot starve independent work; persist blocker once and select another executable action.",
-    "policy": "Read fresh ordinary branch metadata and repository rulesets. If explicit unprotected/disabled/off and empty required checks/rulesets, no contradictory evidence, use normal guarded merge with expected_head_sha after mandatory project checks and compatibility; administrative endpoint 403 alone is not a blocker. If protected, unknown, contradictory or merge rejected, hold and record actual requirement; do not bypass."
+    "policy": "Read fresh ordinary branch metadata and repository rulesets. If explicit unprotected/disabled/off and empty required checks/rulesets, no contradictory evidence, use normal guarded merge with expected_head_sha after mandatory project checks and compatibility; administrative endpoint 403 alone is not a blocker. If protected, unknown, contradictory or merge rejected, hold and record actual requirement; do not bypass.",
+    "reconciliation": "Use fresh main SHA for global base, preserve each lane's actual branch base. On verified release, idempotently archive unique PR+merge SHA, count verified unique merged/accepted tickets, advance lane to next scoped branch. Reconcile actual receipts rather than trusting counters; no double-counting code or merge. Keep all prior history."
   },
   "legacy_v3": {
     "schema": 1,
