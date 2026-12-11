@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.3 — GUARDED DELIVERY + EXECUTION PERSISTENCE",
-  "revision": 117,
+  "revision": 118,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.3 integration update",
   "next": "Deliver sandbox #268 first under fresh ordinary policy metadata and internal CI safeguards; advance world #270 with independently verified CI receipts; continue graphics/physics scoped fixes. No production merge performed during migration.",
@@ -377,7 +377,10 @@
         "scripts/city-voxel-physics-input.test.mjs",
         "scripts/city-physics-fixed-step.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Physics Combat",
+        "expires_at": "2026-12-11T14:10:55.213Z"
+      },
       "evidence": [
         "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
