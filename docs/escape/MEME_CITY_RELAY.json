@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.2 — DELIVERY FIRST",
-  "revision": 105,
+  "revision": 106,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.2 delivery-first update",
   "next": "Prioritize existing release, queued eligible merges, then CI-passing READY_PR/ENQUEUE (sandbox #268), then OPEN_DRAFT_PR (physics/world), then scoped patch or visual acceptance. Workers own lanes; QA assists by priority. Keep graphics visual gate.",
@@ -445,23 +445,21 @@
     "world": {
       "ticket": "MC-V4-WORLD-001",
       "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
-      "stage": "OPEN_DRAFT_PR",
+      "stage": "CI_REVIEW",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-world-001",
       "head": "b56b29199b8200e9b1a7d06feafaa70c136882df",
-      "pr": null,
+      "pr": 270,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-lodge-trader-route.test.mjs"
       ],
-      "lease": {
-        "owner": "Living World",
-        "expires_at": "2026-12-11T06:36:52.176Z"
-      },
+      "lease": null,
       "evidence": [
         "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
-        "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens."
+        "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens.",
+        "Draft PR #270 exact head b56b29199b8200e9b1a7d06feafaa70c136882df"
       ],
       "checks": {
         "source": "PASS",
@@ -472,13 +470,13 @@
         "test_source": "PASS",
         "ci_config": "PASS"
       },
-      "next": "OPEN_DRAFT_PR: compare current main and reserved paths, verify no overlapping open PR or duplicate branch PR; acquire lane lease, open/reuse one draft PR from automation/v4-world-001 to main with exact candidate head and acceptance scope; persist number/head and CI_REVIEW. Existing workflows verified; do not repeat CI_CONFIG unless actual source/workflow changed. Local/browser checks not claimed.",
+      "next": "CI_REVIEW: inspect exact-head regular validation and offline browser acceptance jobs; record actual results.",
       "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
       "history": [],
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
       ],
-      "step": "OPEN_DRAFT_PR",
+      "step": "CI_REVIEW",
       "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -512,6 +510,10 @@
         "commit_sha": "b56b29199b8200e9b1a7d06feafaa70c136882df",
         "content_sha": "03a2c9c5046bf5655e36a2737455025dcf3b47c3",
         "added_lines": 28
+      },
+      "pr_receipt": {
+        "number": 270,
+        "head_sha": "b56b29199b8200e9b1a7d06feafaa70c136882df"
       }
     },
     "sandbox": {
