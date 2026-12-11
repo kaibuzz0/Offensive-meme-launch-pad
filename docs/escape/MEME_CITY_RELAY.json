@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.4 — RECEIPT RECONCILIATION + EXECUTABLE DELIVERY",
-  "revision": 133,
+  "revision": 134,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.4 migration",
   "next": "Execute concrete lane steps; current main 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; sandbox prior release archived and next ticket reserved. Graphics Canvas capture first, physics first failing regression, world dedicated browser cue test, sandbox CREATE_BRANCH. QA select actual actionable microstep with lease. No feature acceptance weakened.",
@@ -368,7 +368,7 @@
     "physics": {
       "ticket": "MC-V4-PHYS-001",
       "goal": "Deliver a concrete player traversal or input reliability improvement on the canonical fortress-road/lodge route, with deterministic regression and no change to saved coordinates or fixed-step semantics.",
-      "stage": "CI_REVIEW",
+      "stage": "READY_PR",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-physics-001",
       "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
@@ -380,10 +380,7 @@
         "scripts/canonical-candidate-capsule-height.test.mjs",
         "scripts/canonical-candidate-capsule.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA",
-        "expires_at": "2026-12-11T22:24:57.794Z"
-      },
+      "lease": null,
       "evidence": [
         "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
@@ -400,28 +397,29 @@
         "SCOPE_READ: tick lines 245–274 performs horizontal moveAxis before vertical sweep; callback-only ascent now invokes gateClear at increasing candidateY. Existing capsule tests incorrectly require all callback queries at original feet. Reserve both tests after checking open PRs 264/267/270 and other lane paths, no overlap. Preserve horizontal boundary checks by classifying queries by phase/order, assert vertical samples at final horizontal pose and bounded ascending heights; retain existing grounded/roof tests. CI remains FAIL until exact-head rerun.",
         "V4.4 verified both remaining test sources: height test requires every callback y equal airborneFeet; capsule test stores only y for x>=.73. Record x/y and phase/order where needed; no assertion deletion or pass claim before CI.",
         "{\"target\":\"scripts/canonical-candidate-capsule-height.test.mjs\",\"receipt\":{\"commit_sha\":\"2b92927ded1d5fe4943e8a27e22c76a163daf021\",\"content_sha\":\"fd25e7ffb0ae060ac7e2f7099936686c17ac5adc\"},\"error\":null,\"added\":15,\"removed\":2,\"local\":\"NOT_RUN\"}",
-        "{\"path\":\"scripts/canonical-candidate-capsule.test.mjs\",\"commit\":\"9073192ed52efccdc1b796c6794517e8dbb7e252\",\"blob\":\"b5e115be014e541e266c75374f45c968dec7e041\",\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}"
+        "{\"path\":\"scripts/canonical-candidate-capsule.test.mjs\",\"commit\":\"9073192ed52efccdc1b796c6794517e8dbb7e252\",\"blob\":\"b5e115be014e541e266c75374f45c968dec7e041\",\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}",
+        "Engine QA exact-head CI_REVIEW: all regular regression, static, benchmark, World V1 and terrain Chromium steps passed; offline Chromium passed. Test counts not retrieved. PR #269 open draft, exact head verified."
       ],
       "checks": {
         "source": "PASS",
-        "ci": "FAIL",
+        "ci": "PASS",
         "release": "NOT_RUN",
         "branch": "PASS",
         "local": "NOT_RUN",
         "ci_config": "PASS",
-        "regular": "FAIL",
+        "regular": "PASS",
         "offline": "PASS",
         "physicalAndroid": "NOT_RUN",
         "screenshots": "NOT_RUN",
         "performance": "NOT_RUN"
       },
-      "next": "CI_REVIEW: verify exact-head regular and offline acceptance after both capsule fixture corrections; inspect failures before readiness.",
+      "next": "READY_PR: verify current exact head and mark PR #269 ready, then recheck CI before ENQUEUE.",
       "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
       "history": [],
       "queue": [
         "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
       ],
-      "step": "CI_REVIEW",
+      "step": "READY_PR",
       "after_branch": "SCOPE_READ: fetch city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs plus scripts/city-physics-fixed-step.test.mjs in a single batch; persist one exact gap or regression-only target, relevant line/function and acceptance test; do not invent a runtime defect. Next PATCH_TEST for regression-first or PATCH_SOURCE for verified change.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -437,7 +435,7 @@
         "RELEASE_VERIFY",
         "NEXT_TICKET"
       ],
-      "last_task": "Physics Combat",
+      "last_task": "Engine QA",
       "last_receipt": {
         "action": "PATCH_TEST",
         "verified": true,
@@ -457,29 +455,25 @@
       },
       "pr_receipt": {
         "number": 269,
-        "head": "de42257cf270b7160e3f12cdb78aedc4bd5c1d1b",
+        "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
         "draft": true,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/269"
       },
       "ci_receipt": {
-        "head": "de42257cf270b7160e3f12cdb78aedc4bd5c1d1b",
+        "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
         "runs": [
           {
-            "id": 48760936807,
-            "job_id": 149900381898,
-            "conclusion": "failure"
+            "id": 48876395709,
+            "job_id": 150306139372,
+            "conclusion": "success"
           },
           {
-            "id": 48760936824,
-            "job_id": 149900382422,
+            "id": 48876395706,
+            "job_id": 150306139430,
             "conclusion": "success"
           }
         ],
-        "tests": 1272,
-        "pass": 1267,
-        "fail": 2,
-        "todo": 3,
-        "regular": "FAIL",
+        "regular": "PASS",
         "offline": "PASS"
       },
       "fixture_receipt": {
