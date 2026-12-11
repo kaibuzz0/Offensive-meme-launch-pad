@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.2 — DELIVERY FIRST",
-  "revision": 104,
+  "revision": 105,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.2 delivery-first update",
   "next": "Prioritize existing release, queued eligible merges, then CI-passing READY_PR/ENQUEUE (sandbox #268), then OPEN_DRAFT_PR (physics/world), then scoped patch or visual acceptance. Workers own lanes; QA assists by priority. Keep graphics visual gate.",
@@ -454,7 +454,10 @@
         "city-terrain-mode.js",
         "scripts/city-lodge-trader-route.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Living World",
+        "expires_at": "2026-12-11T06:36:52.176Z"
+      },
       "evidence": [
         "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
