@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.3 — GUARDED DELIVERY + EXECUTION PERSISTENCE",
-  "revision": 115,
+  "revision": 116,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.3 integration update",
   "next": "Deliver sandbox #268 first under fresh ordinary policy metadata and internal CI safeguards; advance world #270 with independently verified CI receipts; continue graphics/physics scoped fixes. No production merge performed during migration.",
@@ -588,7 +588,10 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Sandbox Combat release 268",
+        "expires_at": "2026-12-11T13:48:27.199Z"
+      },
       "evidence": [
         "{\"scope\":\"canPlace currently only checks player coordinates and distance; place separately rejects invalid site coordinates. Example site/player x=10.5,z=20 yields canPlace true and place false.\"}",
         "{\"acceptance\":\"Invalid site never advertises placement; valid site still places and reloads; no save schema change.\"}",
@@ -717,7 +720,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "Sandbox Combat release 268",
+      "expires_at": "2026-12-11T13:48:27.199Z"
+    },
     "active": {
       "lane": "sandbox",
       "ticket": "MC-V4-SANDBOX-001",
