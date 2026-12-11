@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 96,
+  "revision": 97,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -523,7 +523,7 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-001",
       "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
-      "stage": "CI_REVIEW",
+      "stage": "READY_PR",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-sandbox-001",
       "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
@@ -532,10 +532,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-11T03:52:18.411Z"
-      },
+      "lease": null,
       "evidence": {
         "scope": "canPlace currently only checks player coordinates and distance; place separately rejects invalid site coordinates. Example site/player x=10.5,z=20 yields canPlace true and place false.",
         "acceptance": "Invalid site never advertises placement; valid site still places and reloads; no save schema change.",
@@ -545,15 +542,19 @@
         "branch": "PASS",
         "local": "NOT_RUN",
         "source": "PASS",
-        "ci": "NOT_RUN"
+        "ci": "PASS",
+        "regular": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN"
       },
-      "next": "CI_REVIEW: inspect exact-head regular validation and offline browser acceptance jobs; local NOT_RUN.",
+      "next": "READY_PR: mark PR 268 ready for review after exact-head CI PASS; recheck resulting CI before ENQUEUE.",
       "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
       "history": [],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
-      "step": "CI_REVIEW",
+      "step": "READY_PR",
       "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -624,6 +625,27 @@
         "deletions": 5,
         "display_url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/268",
         "display_title": "MC-V4-SANDBOX-001: consistent construction site validation"
+      },
+      "ci_receipt": {
+        "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+        "runs": [
+          {
+            "id": 48684770225,
+            "job": "Node 22 test and static validation",
+            "conclusion": "success"
+          },
+          {
+            "id": 48684770255,
+            "job": "offline-solo",
+            "conclusion": "success"
+          }
+        ],
+        "regressions": "PASS",
+        "benchmark": "PASS",
+        "worldV1": "PASS",
+        "terrain132": "PASS",
+        "offline": "PASS",
+        "testCount": "NOT_RETRIEVED"
       }
     }
   },
