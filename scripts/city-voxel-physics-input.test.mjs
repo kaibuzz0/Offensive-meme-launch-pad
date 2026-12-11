@@ -44,11 +44,11 @@ test('teleport rejects low cave roof across capsule footprint without mutating s
 });
 
 test('callback-only gate obstruction blocks vertical jump ascent',()=>{
- const threshold=10.3;
+ const control=root.CityVoxelPhysics.createController(world,{x:0,z:0});
+ const threshold=control.snapshot().y+0.3;
  const gateWorld={...world,gateRoad:{obstructs:(_x,y)=>y>=threshold}};
  const player=root.CityVoxelPhysics.createController(gateWorld,{x:0,z:0});
  assert.ok(player.snapshot().y<threshold,'initial capsule is clear');
- const control=root.CityVoxelPhysics.createController(world,{x:0,z:0});
  assert.ok(control.tick({jump:true},.05).y>=threshold,'unobstructed jump crosses threshold');
  for(let i=0;i<20;i++){
   const pose=player.tick({jump:i===0},.05);
