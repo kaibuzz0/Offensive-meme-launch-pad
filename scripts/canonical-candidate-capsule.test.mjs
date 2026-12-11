@@ -28,16 +28,30 @@ test('sufficient raised roof accepts grounded step', () => {
 test('airborne structural clearance uses actual feet rather than raised terrain', () => {
   const observed = [];
   const p = context.CityVoxelPhysics.createController(world(20, (x, y) => {
-    if (x >= .73) observed.push(y);
+    observed.push({ x, y });
     return false;
   }), { x: .4, z: 0 });
   p.tick({ jump: true }, .05);
   p.tick({}, .05); // rise above the step before testing lateral airborne clearance
   const before = p.snapshot();
   assert.equal(before.grounded, false);
+  observed.length = 0;
   p.tick({ right: 1 }, .05);
-  assert.ok(observed.length > 0, 'must query the raised boundary');
-  for (const y of observed) assert.ok(Math.abs(y - before.y) < 1e-9);
+  const final = p.snapshot();
+  const verticalStart = observed.findIndex(q => q.y > before.y + 1e-9);
+  assert.ok(verticalStart > 0, 'horizontal queries must precede ascent');
+  const horizontal = observed.slice(0, verticalStart);
+  assert.ok(horizontal.some(q => q.x >= .73), 'must query the raised boundary');
+  for (const q of horizontal) assert.ok(Math.abs(q.y - before.y) < 1e-9);
+  assert.ok(Math.abs(final.x - (before.x + .75)) < 1e-9);
+  assert.ok(final.y > before.y && !final.grounded);
+  let previous = before.y;
+  for (const q of observed.slice(verticalStart)) {
+    assert.ok(Math.abs(q.x - final.x) < 1e-9);
+    assert.ok(q.y > previous && q.y - previous <= .05 + 1e-9);
+    previous = q.y;
+  }
+  assert.ok(Math.abs(previous - final.y) < 1e-9);
 });
 
 test('visual detail changes do not alter shared controller movement or collision', () => {
