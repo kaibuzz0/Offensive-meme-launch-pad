@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "protocol": "ESCAPE V11.1 RELAY V4.2 — DELIVERY FIRST",
-  "revision": 108,
+  "protocol": "ESCAPE V11.1 RELAY V4.3 — GUARDED DELIVERY + EXECUTION PERSISTENCE",
+  "revision": 109,
   "mode": "parallel_feature_lanes_serial_integration",
-  "last_task": "user-authorized V4.2 delivery-first update",
-  "next": "Prioritize existing release, queued eligible merges, then CI-passing READY_PR/ENQUEUE (sandbox #268), then OPEN_DRAFT_PR (physics/world), then scoped patch or visual acceptance. Workers own lanes; QA assists by priority. Keep graphics visual gate.",
+  "last_task": "user-authorized V4.3 integration update",
+  "next": "Deliver sandbox #268 first under fresh ordinary policy metadata and internal CI safeguards; advance world #270 with independently verified CI receipts; continue graphics/physics scoped fixes. No production merge performed during migration.",
   "lease": null,
   "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
   "lanes": {
@@ -36,7 +36,8 @@
         "{\"pr_receipt\":{\"number\":267,\"head\":\"3cfad2cd1226541f0f04da819679e30552e5b05a\",\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/267\",\"draft\":true}}",
         "{\"enqueue\":{\"pr\":267,\"head\":\"3cfad2cd1226541f0f04da819679e30552e5b05a\",\"visual\":\"NOT_RUN\"}}",
         "{\"visual_repair\":{\"reason\":\"Existing exact-head runs contain no screenshots; existing CDP harness supports rendererReady and disposable save fixture; no overlapping PR paths or lane reservations.\",\"paths\":[\"scripts/city-offline-browser-acceptance.mjs\",\".github/workflows/offline-browser-acceptance.yml\"]}}",
-        "V4.2 migration: verified actual PR #267 open, non-draft, head 3cfad2cd1226541f0f04da819679e30552e5b05a; branch identical to recorded head; Engine QA lease expired 03:27:44.826Z, before Sandbox completed at 03:49:32.558Z. Cleared stale lease; visual acceptance remains NOT_RUN and mandatory."
+        "V4.2 migration: verified actual PR #267 open, non-draft, head 3cfad2cd1226541f0f04da819679e30552e5b05a; branch identical to recorded head; Engine QA lease expired 03:27:44.826Z, before Sandbox completed at 03:49:32.558Z. Cleared stale lease; visual acceptance remains NOT_RUN and mandatory.",
+        "V4.3: scripts/AGENTS.md optional lookup 404 is not a blocker; root AGENTS.md available. Split screenshot work into one capture/verification microstep, then artifact retention, then exact-head visual review."
       ],
       "checks": {
         "source": "PASS",
@@ -52,7 +53,7 @@
         "physicalAndroid": "NOT_RUN",
         "ready": "PASS"
       },
-      "next": "PATCH_TEST: add deterministic player-eye supply flag capture in existing offline Chromium acceptance, same seed/pose Canvas and WebGL before pickup, verify visible cyan cue and retain all existing assertions; then CI_CONFIG upload PNG artifacts on PR with read-only permissions. Recheck exact head CI and inspect captures before re-enqueue.",
+      "next": "PATCH_TEST: fetch full scripts/city-offline-browser-acceptance.mjs, implement deterministic same-seed/pose pre-pickup Canvas/WebGL capture and cyan cue verification using existing CDP harness; retain all assertions. Commit one scoped test change, then CI_CONFIG for artifact upload. Actual screenshots remain mandatory; no fake visual PASS.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -386,7 +387,8 @@
         "{\"source_blob\":\"11df0aded8eb6fe6b510a890fc6ac83026c4655f\"}",
         "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens.",
         "Verified branch identity by identical comparison; main and PR paths disjoint; PR #269 opened/recovered at 539a257450768f02365f838deb72985462e7920e",
-        "Exact-head CI logs: 1266 pass, 3 fail, 3 todo. New callback-only ascent test fails initial capsule is clear (line 50); existing canonical-candidate-capsule-height.test.mjs:24 and canonical-candidate-capsule.test.mjs:40 fail current-feet query assertions. Baseline causality not established. Offline Chromium PASS; benchmark and regular browser steps skipped."
+        "Exact-head CI logs: 1266 pass, 3 fail, 3 todo. New callback-only ascent test fails initial capsule is clear (line 50); existing canonical-candidate-capsule-height.test.mjs:24 and canonical-candidate-capsule.test.mjs:40 fail current-feet query assertions. Baseline causality not established. Offline Chromium PASS; benchmark and regular browser steps skipped.",
+        "V4.3 independently inspected scripts/city-voxel-physics-input.test.mjs: callback-only ascent fixture hardcodes threshold=10.3 although terrain height=10 and initial feet=11. Candidate fixture correction: derive threshold from actual unobstructed control spawn plus 0.3; preserve assertions; do not claim repair until CI. Two additional current-feet regressions unresolved."
       ],
       "checks": {
         "source": "PASS",
@@ -401,7 +403,7 @@
         "screenshots": "NOT_RUN",
         "performance": "NOT_RUN"
       },
-      "next": "PATCH_TEST: inspect fixture spawn height and callback signature in reserved physics-input test; correct deterministic setup without weakening assertion. Investigate two existing current-feet failures against base before source changes; no merge until all pass.",
+      "next": "PATCH_TEST: fetch full scripts/city-voxel-physics-input.test.mjs on lane branch, derive obstruction threshold from actual unobstructed controller initial feet + 0.3 (verify source/API), preserve initial-clear, unobstructed-crosses, blocked-ascent assertions; commit scoped correction and rerun CI. Investigate two remaining current-feet query failures against main; do not weaken checks or merge red.",
       "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
       "history": [],
       "queue": [
@@ -472,7 +474,7 @@
     "world": {
       "ticket": "MC-V4-WORLD-001",
       "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
-      "stage": "CI_REVIEW",
+      "stage": "READY_PR",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-world-001",
       "head": "b56b29199b8200e9b1a7d06feafaa70c136882df",
@@ -486,24 +488,29 @@
         "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
         "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens.",
-        "Draft PR #270 exact head b56b29199b8200e9b1a7d06feafaa70c136882df"
+        "Draft PR #270 exact head b56b29199b8200e9b1a7d06feafaa70c136882df",
+        "V4.3 independently verified draft PR #270, exact head b56b29199b8200e9b1a7d06feafaa70c136882df and base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; regular validation + offline acceptance run/job receipts PASS. Physical Android and dedicated screenshot inspection NOT_RUN; no visual proof or merge claimed."
       ],
       "checks": {
         "source": "PASS",
-        "ci": "NOT_RUN",
+        "ci": "PASS",
         "release": "NOT_RUN",
         "scope": "PASS",
         "local": "NOT_RUN",
         "test_source": "PASS",
-        "ci_config": "PASS"
+        "ci_config": "PASS",
+        "offline": "PASS",
+        "regular": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN"
       },
-      "next": "CI_REVIEW: inspect exact-head regular validation and offline browser acceptance jobs; record actual results.",
+      "next": "READY_PR: recheck exact head, actual required lane acceptance and current CI; if eligible mark draft #270 ready, persist receipt then ENQUEUE after recheck. If dedicated cue-specific browser/visual acceptance is missing, retain gate and define minimal targeted test; do not equate general CI with proof of cue visibility.",
       "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
       "history": [],
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
       ],
-      "step": "CI_REVIEW",
+      "step": "READY_PR",
       "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -541,6 +548,24 @@
       "pr_receipt": {
         "number": 270,
         "head_sha": "b56b29199b8200e9b1a7d06feafaa70c136882df"
+      },
+      "ci_receipt": {
+        "head": "b56b29199b8200e9b1a7d06feafaa70c136882df",
+        "runs": [
+          {
+            "id": 48729315992,
+            "job": 149794479987,
+            "conclusion": "success"
+          },
+          {
+            "id": 48729315981,
+            "job": 149794480004,
+            "conclusion": "success"
+          }
+        ],
+        "regular": "PASS",
+        "offline": "PASS",
+        "verified": "individual job steps inspected in current configuration session"
       }
     },
     "sandbox": {
@@ -562,7 +587,8 @@
         "{\"local\":\"NOT_RUN\"}",
         "V4.2 independently verified PR #268 open draft mergeable, exact head 04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c; regular run 48684770225 and offline run 48684770255 succeeded. READY_PR next, then recheck and ENQUEUE. No merge permission bypass.",
         "Graphics delivery assist: PR #268 ready at 04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c; pre-ready regular 48684770225 and offline 48684770255 PASS; post-ready CI recheck required.",
-        "Engine QA: post-ready PR #268 open non-draft mergeable; exact-head regular 48684770225 and offline 48684770255 PASS; queued for serial integration. Physical Android/screenshots NOT_RUN."
+        "Engine QA: post-ready PR #268 open non-draft mergeable; exact-head regular 48684770225 and offline 48684770255 PASS; queued for serial integration. Physical Android/screenshots NOT_RUN.",
+        "V4.3: ordinary branch metadata confirms protected=false, protection.enabled=false, required_status_checks.enforcement_level=off, contexts/checks empty; repository rulesets [] at current main. Detailed administrative endpoint 403 remains unavailable. Fresh verification + ordinary guarded GitHub merge permitted only if all project and effective GitHub requirements satisfied. No override."
       ],
       "checks": {
         "branch": "PASS",
@@ -574,7 +600,7 @@
         "physicalAndroid": "NOT_RUN",
         "screenshots": "NOT_RUN"
       },
-      "next": "MERGE: verify required policy, current main compatibility, overlap and exact-head CI before squash merge.",
+      "next": "MERGE: recheck ordinary branch metadata/rulesets, actual PR #268 non-draft exact head, current base and non-overlapping paths, exact-head regular and offline job PASS; atomically acquire integration+lane lease; ordinary guarded squash merge expected_head_sha, record merge receipt and RELEASE_VERIFY. Stop on actual GitHub rejection; no bypass.",
       "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
       "history": [],
       "queue": [
@@ -730,7 +756,19 @@
       "offline": "PASS",
       "physicalAndroid": "NOT_RUN"
     },
-    "history": []
+    "history": [],
+    "policy_receipt": {
+      "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "source": "GET /repos/kaibuzz0/Offensive-meme-launch-pad/branches/main",
+      "protected": false,
+      "protection_enabled": false,
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": [],
+      "repository_rulesets": [],
+      "administrative_endpoint": "403; unavailable to current integration",
+      "limitations": "Accessible branch metadata, not comprehensive proof of every effective organization rule. Recheck fresh on merge; normal GitHub enforcement must remain in place; no admin override or bypass. Internal exact-head regular, targeted and lane acceptance remain mandatory."
+    }
   },
   "metrics": {
     "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
@@ -745,7 +783,8 @@
     "integration": "single global merge/release lease; all five eligible; one merge then exact SHA release verification before next merge; red release freezes integration, not disjoint branch work",
     "microstep": "One bounded action per run minimum when feasible; actual tool receipt or exact blocker; no repeated discovery-only completion.",
     "registry_contract": "Every lane stage === step; next begins step label; evidence array of strings (serialize structured receipts without loss); validate before CAS; preserve receipts/history/other lanes; never silently promote unknown tests.",
-    "priority": "Integration.active release first, eligible queue next, READY_PR/ENQUEUE next, OPEN_DRAFT_PR next, CI_REVIEW completed checks next, then scoped implementation. Pending/blocked lane cannot starve ready independent work; no policy or acceptance bypass."
+    "priority": "Eligible integration/release first, then READY_PR/ENQUEUE, completed CI_REVIEW, draft PR creation, scoped patch. Blocked merge cannot starve independent work; persist blocker once and select another executable action.",
+    "policy": "Read fresh ordinary branch metadata and repository rulesets. If explicit unprotected/disabled/off and empty required checks/rulesets, no contradictory evidence, use normal guarded merge with expected_head_sha after mandatory project checks and compatibility; administrative endpoint 403 alone is not a blocker. If protected, unknown, contradictory or merge rejected, hold and record actual requirement; do not bypass."
   },
   "legacy_v3": {
     "schema": 1,
