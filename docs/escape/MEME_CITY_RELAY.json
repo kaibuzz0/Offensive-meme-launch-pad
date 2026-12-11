@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.1 — PARALLEL MICROSTEPS",
-  "revision": 90,
+  "revision": 91,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.1 execution-first update",
   "next": "Schema 2: workers execute lane.next exactly, QA prioritizes queued integration or earliest actionable lane. Preserve all legacy history.",
@@ -511,19 +511,16 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-001",
       "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
-      "stage": "OPEN_DRAFT_PR",
+      "stage": "CI_REVIEW",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-sandbox-001",
       "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-      "pr": null,
+      "pr": 268,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-11T00:51:05.783Z"
-      },
+      "lease": null,
       "evidence": {
         "scope": "canPlace currently only checks player coordinates and distance; place separately rejects invalid site coordinates. Example site/player x=10.5,z=20 yields canPlace true and place false.",
         "acceptance": "Invalid site never advertises placement; valid site still places and reloads; no save schema change.",
@@ -535,13 +532,13 @@
         "source": "PASS",
         "ci": "NOT_RUN"
       },
-      "next": "OPEN_DRAFT_PR: verify branch diff and workflow coverage, open scoped draft PR and inspect exact-head CI.",
+      "next": "CI_REVIEW: inspect exact-head regular validation and offline browser acceptance jobs; local NOT_RUN.",
       "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
       "history": [],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
-      "step": "OPEN_DRAFT_PR",
+      "step": "CI_REVIEW",
       "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -574,6 +571,44 @@
         "additions": 2,
         "removals": 0,
         "error": null
+      },
+      "pr_receipt": {
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/268",
+        "number": 268,
+        "state": "open",
+        "merged": false,
+        "mergeable": false,
+        "draft": true,
+        "body": "Unify canPlace and place coordinate validation; add regression assertions. Reserved controller and test only (+7/-5). Local tests, screenshots, Android and performance NOT_RUN. Exact-head regular and offline browser acceptance required before readiness. Coordination #43.",
+        "title": "MC-V4-SANDBOX-001: consistent construction site validation",
+        "base": "main",
+        "base_sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+        "head": "automation/v4-sandbox-001",
+        "head_sha": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+        "head_repo_id": 1434160223,
+        "head_repo_full_name": "kaibuzz0/Offensive-meme-launch-pad",
+        "merge_commit_sha": null,
+        "user": {
+          "login": "kaibuzz0",
+          "name": "kaibuzz0",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/104220464?v=4",
+          "id": 104220464
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-11T00:48:13Z",
+        "updated_at": "2026-12-11T00:48:13Z",
+        "closed_at": null,
+        "merged_at": null,
+        "commits": 2,
+        "changed_files": 2,
+        "additions": 7,
+        "deletions": 5,
+        "display_url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/268",
+        "display_title": "MC-V4-SANDBOX-001: consistent construction site validation"
       }
     }
   },
