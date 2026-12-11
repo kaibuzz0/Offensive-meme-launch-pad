@@ -231,6 +231,51 @@ try{
  if(view.gl)assert.equal(await evalPage('localStorage.getItem("meme-city-gate-seal-v1:"+localStorage.getItem("meme-city-terrain-seed-v1"))'),'1');
  assert.equal(await evalPage('localStorage.getItem("meme-city-road-supplies-v1:"+localStorage.getItem("meme-city-terrain-seed-v1"))'),'1','roadside supplies persist across reload');
  assert.equal(stored.original,null);
+
+ // Exercise the actual rendered keeper HUD using disposable saved poses.
+ // The browser profile is isolated; restore the original traversal record.
+ const keeperFixture=await evalPage(`(()=>{
+  const seed=localStorage.getItem("meme-city-terrain-seed-v1");
+  const atlas=CityTerrainWorld.createTerrain(seed,CityFrontier.regions);
+  const w=CityVoxelWorld.createVoxelWorld(atlas);
+  const k=w.actorById("npc:"+seed+":roadside-lodge:keeper");
+  if(!k||k.role!=="supply-keeper")throw Error("canonical keeper missing");
+  const spawn=w.spawnAt();
+  return {key:"meme-city-terrain-position-v1:"+seed,version:atlas.version,seed,
+   keeper:{x:k.x,z:k.z,y:k.y},far:{x:spawn.x,z:spawn.z??spawn.y},
+   original:localStorage.getItem("meme-city-terrain-position-v1:"+seed)};
+ })()`);
+ assert.ok(Math.hypot(keeperFixture.far.x-keeperFixture.keeper.x,keeperFixture.far.z-keeperFixture.keeper.z)>24,
+  'fortress spawn must be outside keeper cue range');
+ try{
+  for(const near of [false,true]){
+   const p=near?keeperFixture.keeper:keeperFixture.far;
+   const pose={version:keeperFixture.version,seed:keeperFixture.seed,x:p.x+.5,y:p.z+.5,yaw:0,pitch:0,vertical:near?p.y:null};
+   const fixtureSource='localStorage.setItem('+JSON.stringify(keeperFixture.key)+','+JSON.stringify(JSON.stringify(pose))+');';
+   const injection=await request('Page.addScriptToEvaluateOnNewDocument',{source:fixtureSource});
+   try{
+    await request('Page.reload',{ignoreCache:true});
+    await waitFor(()=>evalPage('document.body.classList.contains("terrain-only-mode") && !!document.getElementById("city-voxel-status")'),'keeper fixture boot');
+   }finally{
+    await request('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});
+   }
+   await evalPage('document.getElementById("start-button").click();true');
+   await waitFor(()=>evalPage('(()=>{const e=document.getElementById("city-voxel-status");return !e.hidden&&e.textContent.startsWith("3D ·")&&Number(e.dataset.gpuBytes)>0&&e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility==="visible"&&getComputedStyle(e).display!=="none";})()'),'visible keeper fixture HUD',30000);
+   const hud=await evalPage('(()=>{const e=document.getElementById("city-voxel-status");return {x:Number(e.dataset.worldX),z:Number(e.dataset.worldZ),text:e.textContent};})()');
+   assert.ok(Math.hypot(hud.x-pose.x,hud.z-pose.y)<2,'saved keeper fixture pose must actually load');
+   assert.equal(hud.text.includes("Lodge keeper nearby"),near,'rendered keeper cue must match proximity');
+  }
+  console.log('PASS: rendered lodge keeper HUD near/far acceptance');
+ }finally{
+  const restoreSource='localStorage.setItem('+JSON.stringify(keeperFixture.key)+','+JSON.stringify(keeperFixture.original)+');';
+  const injection=await request('Page.addScriptToEvaluateOnNewDocument',{source:restoreSource});
+  try{
+   await request('Page.reload',{ignoreCache:true});
+   await waitFor(()=>evalPage('document.body.classList.contains("terrain-only-mode")'),'restore traversal fixture');
+  }finally{
+   await request('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});
+  }
+ }
  // Force WebGL initialization failure in this isolated browser session.
  await request('Page.addScriptToEvaluateOnNewDocument',{source:`
   const original=HTMLCanvasElement.prototype.getContext;
