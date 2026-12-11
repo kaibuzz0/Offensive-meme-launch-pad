@@ -238,7 +238,7 @@ try{
   const seed=localStorage.getItem("meme-city-terrain-seed-v1");
   const atlas=CityTerrainWorld.createTerrain(seed,CityFrontier.regions);
   const w=CityVoxelWorld.createVoxelWorld(atlas);
-  const k=w.actorById("npc:"+seed+":roadside-lodge:keeper");
+  const k=w.actorById("npc:"+w.seed+":roadside-lodge:keeper");
   if(!k||k.role!=="supply-keeper")throw Error("canonical keeper missing");
   const spawn=w.spawnAt();
   return {key:"meme-city-terrain-position-v1:"+seed,version:atlas.version,seed,
