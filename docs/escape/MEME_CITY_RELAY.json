@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.3 — GUARDED DELIVERY + EXECUTION PERSISTENCE",
-  "revision": 116,
+  "revision": 117,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.3 integration update",
   "next": "Deliver sandbox #268 first under fresh ordinary policy metadata and internal CI safeguards; advance world #270 with independently verified CI receipts; continue graphics/physics scoped fixes. No production merge performed during migration.",
@@ -579,7 +579,7 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-001",
       "goal": "Deliver a coherent workbench/crafting progression improvement on the existing seed-scoped Fortress Road building controller, with durable state and meaningful tests.",
-      "stage": "RELEASE_VERIFY",
+      "stage": "NEXT_TICKET",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-sandbox-001",
       "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
@@ -588,10 +588,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat release 268",
-        "expires_at": "2026-12-11T13:48:27.199Z"
-      },
+      "lease": null,
       "evidence": [
         "{\"scope\":\"canPlace currently only checks player coordinates and distance; place separately rejects invalid site coordinates. Example site/player x=10.5,z=20 yields canPlace true and place false.\"}",
         "{\"acceptance\":\"Invalid site never advertises placement; valid site still places and reloads; no save schema change.\"}",
@@ -600,7 +597,8 @@
         "Graphics delivery assist: PR #268 ready at 04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c; pre-ready regular 48684770225 and offline 48684770255 PASS; post-ready CI recheck required.",
         "Engine QA: post-ready PR #268 open non-draft mergeable; exact-head regular 48684770225 and offline 48684770255 PASS; queued for serial integration. Physical Android/screenshots NOT_RUN.",
         "V4.3: ordinary branch metadata confirms protected=false, protection.enabled=false, required_status_checks.enforcement_level=off, contexts/checks empty; repository rulesets [] at current main. Detailed administrative endpoint 403 remains unavailable. Fresh verification + ordinary guarded GitHub merge permitted only if all project and effective GitHub requirements satisfied. No override.",
-        "Guarded squash merged #268 at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; exact-head regular and offline jobs PASS, no overlapping open PR paths; release pending."
+        "Guarded squash merged #268 at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; exact-head regular and offline jobs PASS, no overlapping open PR paths; release pending.",
+        "Exact merge SHA push jobs and all listed steps passed: Pages deploy 149971968373 and offline Solo 149971968386. Physical Android/screenshots NOT_RUN."
       ],
       "checks": {
         "branch": "PASS",
@@ -612,13 +610,13 @@
         "physicalAndroid": "NOT_RUN",
         "screenshots": "NOT_RUN"
       },
-      "next": "RELEASE_VERIFY: verify exact merge SHA 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622 push Pages and offline acceptance jobs before next merge.",
+      "next": "NEXT_TICKET: archive completed construction validation ticket and reserve next scoped crafting/equipment feedback or durability feature after checking other lane paths; create fresh branch from current main.",
       "acceptance": "No duplicated rewards, corrupted saves or cross-seed leakage; preserve existing API and storage schema unless explicitly migrated; prove pickup/build/craft/reload behavior. Do not claim player-visible feature unless connected to actual public controls.",
       "history": [],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
-      "step": "RELEASE_VERIFY",
+      "step": "NEXT_TICKET",
       "after_branch": "SCOPE_READ: fetch city-road-building.js and scripts/city-road-building.test.mjs in a single batch; compare current canPlace/place/craftTorch/refresh storage contracts with tests; persist one concrete missing durability or feedback invariant and exact test/patch location. If no safe runtime change, add a meaningful missing regression only; no duplicate rewards or schema changes.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -716,53 +714,34 @@
         "pr": 268,
         "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
         "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2"
+      },
+      "release_receipt": {
+        "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+        "pages": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN",
+        "runs": [
+          {
+            "id": 48781832497,
+            "job": 149971968373,
+            "conclusion": "success",
+            "deploy": "success",
+            "chromium": "success"
+          },
+          {
+            "id": 48781832520,
+            "job": 149971968386,
+            "conclusion": "success",
+            "chromium": "success"
+          }
+        ]
       }
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Sandbox Combat release 268",
-      "expires_at": "2026-12-11T13:48:27.199Z"
-    },
-    "active": {
-      "lane": "sandbox",
-      "ticket": "MC-V4-SANDBOX-001",
-      "pr": 268,
-      "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-      "paths": [
-        "city-road-building.js",
-        "scripts/city-road-building.test.mjs"
-      ],
-      "checks": {
-        "branch": "PASS",
-        "local": "NOT_RUN",
-        "source": "PASS",
-        "ci": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN"
-      },
-      "ci_receipt": {
-        "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
-        "runs": [
-          {
-            "id": 48684770225,
-            "job": "Node 22 test and static validation",
-            "conclusion": "success"
-          },
-          {
-            "id": 48684770255,
-            "job": "offline-solo",
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS"
-      },
-      "merge_sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
-      "step": "RELEASE_VERIFY"
-    },
+    "lease": null,
+    "active": null,
     "queue": [],
     "deferred": [
       {
@@ -772,12 +751,90 @@
       }
     ],
     "release": {
-      "sha": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+      "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
       "pages": "PASS",
       "offline": "PASS",
-      "physicalAndroid": "NOT_RUN"
+      "physicalAndroid": "NOT_RUN",
+      "screenshots": "NOT_RUN",
+      "runs": [
+        {
+          "id": 48781832497,
+          "job": 149971968373,
+          "conclusion": "success",
+          "deploy": "success",
+          "chromium": "success"
+        },
+        {
+          "id": 48781832520,
+          "job": 149971968386,
+          "conclusion": "success",
+          "chromium": "success"
+        }
+      ]
     },
-    "history": [],
+    "history": [
+      {
+        "lane": "sandbox",
+        "ticket": "MC-V4-SANDBOX-001",
+        "pr": 268,
+        "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+        "paths": [
+          "city-road-building.js",
+          "scripts/city-road-building.test.mjs"
+        ],
+        "checks": {
+          "branch": "PASS",
+          "local": "NOT_RUN",
+          "source": "PASS",
+          "ci": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN"
+        },
+        "ci_receipt": {
+          "head": "04e8f0bb333fdb4140b547b5ca2ebd8caa6b3d2c",
+          "runs": [
+            {
+              "id": 48684770225,
+              "job": "Node 22 test and static validation",
+              "conclusion": "success"
+            },
+            {
+              "id": 48684770255,
+              "job": "offline-solo",
+              "conclusion": "success"
+            }
+          ],
+          "regular": "PASS",
+          "offline": "PASS"
+        },
+        "merge_sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+        "step": "RELEASE_VERIFY",
+        "release": {
+          "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+          "pages": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "runs": [
+            {
+              "id": 48781832497,
+              "job": 149971968373,
+              "conclusion": "success",
+              "deploy": "success",
+              "chromium": "success"
+            },
+            {
+              "id": 48781832520,
+              "job": 149971968386,
+              "conclusion": "success",
+              "chromium": "success"
+            }
+          ]
+        }
+      }
+    ],
     "policy_receipt": {
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "source": "GET /repos/kaibuzz0/Offensive-meme-launch-pad/branches/main",
