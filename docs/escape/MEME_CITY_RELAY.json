@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.2 — DELIVERY FIRST",
-  "revision": 107,
+  "revision": 108,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.2 delivery-first update",
   "next": "Prioritize existing release, queued eligible merges, then CI-passing READY_PR/ENQUEUE (sandbox #268), then OPEN_DRAFT_PR (physics/world), then scoped patch or visual acceptance. Workers own lanes; QA assists by priority. Keep graphics visual gate.",
@@ -366,7 +366,7 @@
     "physics": {
       "ticket": "MC-V4-PHYS-001",
       "goal": "Deliver a concrete player traversal or input reliability improvement on the canonical fortress-road/lodge route, with deterministic regression and no change to saved coordinates or fixed-step semantics.",
-      "stage": "CI_REVIEW",
+      "stage": "PATCH_TEST",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-physics-001",
       "head": "539a257450768f02365f838deb72985462e7920e",
@@ -376,10 +376,7 @@
         "scripts/city-voxel-physics-input.test.mjs",
         "scripts/city-physics-fixed-step.test.mjs"
       ],
-      "lease": {
-        "owner": "Physics Combat",
-        "expires_at": "2026-12-11T07:18:32.346Z"
-      },
+      "lease": null,
       "evidence": [
         "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
@@ -388,23 +385,29 @@
         "{\"scope\":\"city-voxel-physics.js lines 262–281 vertical sweep calls structureClear and editBlocks but not gateClear; lines 315 onward separately handle gate parts/queryParts. Callback-only gate obstruction is a candidate gap, not reproduced.\"}",
         "{\"source_blob\":\"11df0aded8eb6fe6b510a890fc6ac83026c4655f\"}",
         "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens.",
-        "Verified branch identity by identical comparison; main and PR paths disjoint; PR #269 opened/recovered at 539a257450768f02365f838deb72985462e7920e"
+        "Verified branch identity by identical comparison; main and PR paths disjoint; PR #269 opened/recovered at 539a257450768f02365f838deb72985462e7920e",
+        "Exact-head CI logs: 1266 pass, 3 fail, 3 todo. New callback-only ascent test fails initial capsule is clear (line 50); existing canonical-candidate-capsule-height.test.mjs:24 and canonical-candidate-capsule.test.mjs:40 fail current-feet query assertions. Baseline causality not established. Offline Chromium PASS; benchmark and regular browser steps skipped."
       ],
       "checks": {
         "source": "PASS",
-        "ci": "NOT_RUN",
+        "ci": "FAIL",
         "release": "NOT_RUN",
         "branch": "PASS",
         "local": "NOT_RUN",
-        "ci_config": "PASS"
+        "ci_config": "PASS",
+        "regular": "FAIL",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN",
+        "performance": "NOT_RUN"
       },
-      "next": "CI_REVIEW: inspect exact-head regular validation and offline browser acceptance runs/jobs; record outcomes before readiness.",
+      "next": "PATCH_TEST: inspect fixture spawn height and callback signature in reserved physics-input test; correct deterministic setup without weakening assertion. Investigate two existing current-feet failures against base before source changes; no merge until all pass.",
       "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
       "history": [],
       "queue": [
         "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
       ],
-      "step": "CI_REVIEW",
+      "step": "PATCH_TEST",
       "after_branch": "SCOPE_READ: fetch city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs plus scripts/city-physics-fixed-step.test.mjs in a single batch; persist one exact gap or regression-only target, relevant line/function and acceptance test; do not invent a runtime defect. Next PATCH_TEST for regression-first or PATCH_SOURCE for verified change.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -443,6 +446,27 @@
         "head": "539a257450768f02365f838deb72985462e7920e",
         "draft": true,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/269"
+      },
+      "ci_receipt": {
+        "head": "539a257450768f02365f838deb72985462e7920e",
+        "runs": [
+          {
+            "id": 48726637605,
+            "job_id": 149785616187,
+            "conclusion": "failure"
+          },
+          {
+            "id": 48726637376,
+            "job_id": 149785616308,
+            "conclusion": "success"
+          }
+        ],
+        "tests": 1272,
+        "pass": 1266,
+        "fail": 3,
+        "todo": 3,
+        "regular": "FAIL",
+        "offline": "PASS"
       }
     },
     "world": {
