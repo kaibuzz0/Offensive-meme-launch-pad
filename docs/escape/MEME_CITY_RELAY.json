@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 178,
+  "revision": 179,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -372,8 +372,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-002",
       "goal": "Verify and improve callback-only gate support during downward traversal without changing geometric gate collision or fixed-step semantics.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
       "base": "46113eda4f19446967c5055123920a4ee7a089d3",
       "branch": "automation/v4-physics-002",
       "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
@@ -382,10 +382,7 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "Physics Combat",
-        "expires_at": "2026-12-12T21:14:02.329Z"
-      },
+      "lease": null,
       "evidence": [
         "Reserved after checking open PRs #264 #267 #270 #271 changed filenames and all other lane reservations; no overlap. Main source inspected: vertical sweep checks callback-only gate obstruction on ascent but not descent; candidate regression target is falling onto callback-only solid support, not yet reproduced. Preserve existing geometric gate landing and fixed-step rollback.",
         "{\"branch\":\"automation/v4-physics-002\",\"base\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"head\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"verification\":\"identical comparison\"}",
@@ -393,7 +390,8 @@
         "{\"commit_sha\":\"30e3bc36c6a42f52df8102f3e0a819249e557252\",\"content_sha\":\"2ec5e5a7fefd33334794d02bc55b6128c009e5fd\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"added\":39,\"deleted\":0,\"local\":\"NOT_RUN\",\"verification\":\"exact readback\"}",
         "{\"commit_sha\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"content_sha\":\"e8563ceffb513088ef946d3bcc92daa830a36705\",\"path\":\"city-voxel-physics.js\",\"added\":2,\"deleted\":2,\"local\":\"NOT_RUN\",\"verification\":\"exact readback\"}",
         "{\"number\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272\"}",
-        "Physics Combat: exact-head regular regression, static, benchmark, World V1 and terrain Chromium steps PASS; offline Solo Chromium PASS; PR 272 open draft mergeable true. Physical Android NOT_RUN."
+        "Physics Combat: exact-head regular regression, static, benchmark, World V1 and terrain Chromium steps PASS; offline Solo Chromium PASS; PR 272 open draft mergeable true. Physical Android NOT_RUN.",
+        "{\"number\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272\"}"
       ],
       "checks": {
         "source": "NOT_RUN",
@@ -404,9 +402,10 @@
         "physicalAndroid": "NOT_RUN",
         "branch": "PASS",
         "regular": "PASS",
-        "offline": "PASS"
+        "offline": "PASS",
+        "ready": "PASS"
       },
-      "next": "READY_PR: fetch actual draft #272, exact head c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726 and verify recorded regular/offline job success still current; acquire lane lease; call mark_pull_request_ready_for_review, confirm actual non-draft receipt and persist ENQUEUE or CI_REVIEW if checks rerun. Do not repeat scope or existing passing tests unnecessarily.",
+      "next": "ENQUEUE: verify post-ready exact-head CI and enqueue under both leases.",
       "acceptance": "Deterministic descent regression with unobstructed control and callback-only support; verify no penetration, stable landing and resumed gravity after support removal; preserve existing geometric gate and fixed-step tests.",
       "history": [
         {
@@ -713,7 +712,7 @@
       "pr_receipt": {
         "number": 272,
         "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
-        "draft": true,
+        "draft": false,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272"
       },
       "ci_receipt": {
