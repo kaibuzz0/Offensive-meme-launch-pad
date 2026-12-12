@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "protocol": "ESCAPE V11.1 RELAY V4.4 — RECEIPT RECONCILIATION + EXECUTABLE DELIVERY",
-  "revision": 175,
+  "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
+  "revision": 176,
   "mode": "parallel_feature_lanes_serial_integration",
-  "last_task": "user-authorized V4.4 migration",
-  "next": "Execute concrete lane steps; current main 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; sandbox prior release archived and next ticket reserved. Graphics Canvas capture first, physics first failing regression, world dedicated browser cue test, sandbox CREATE_BRANCH. QA select actual actionable microstep with lease. No feature acceptance weakened.",
+  "last_task": "user-authorized V4.5 ESCAPE engineering update",
+  "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
   "lease": null,
   "base": "b972d129f03d5baa493f087211485f1abd351b5a",
   "lanes": {
@@ -38,7 +38,8 @@
         "{\"visual_repair\":{\"reason\":\"Existing exact-head runs contain no screenshots; existing CDP harness supports rendererReady and disposable save fixture; no overlapping PR paths or lane reservations.\",\"paths\":[\"scripts/city-offline-browser-acceptance.mjs\",\".github/workflows/offline-browser-acceptance.yml\"]}}",
         "V4.2 migration: verified actual PR #267 open, non-draft, head 3cfad2cd1226541f0f04da819679e30552e5b05a; branch identical to recorded head; Engine QA lease expired 03:27:44.826Z, before Sandbox completed at 03:49:32.558Z. Cleared stale lease; visual acceptance remains NOT_RUN and mandatory.",
         "V4.3: scripts/AGENTS.md optional lookup 404 is not a blocker; root AGENTS.md available. Split screenshot work into one capture/verification microstep, then artifact retention, then exact-head visual review.",
-        "V4.4 splits screenshot implementation into Canvas capture, matching WebGL capture/cyan verification, CI artifact retention and actual visual review. Existing harness uses send('Page.captureScreenshot',...) capability to be verified, existing evaluate, fixture, rendererReady; no capture evidence yet. Do not assume yaw or pitch convention."
+        "V4.4 splits screenshot implementation into Canvas capture, matching WebGL capture/cyan verification, CI artifact retention and actual visual review. Existing harness uses send('Page.captureScreenshot',...) capability to be verified, existing evaluate, fixture, rendererReady; no capture evidence yet. Do not assume yaw or pitch convention.",
+        "V4.5 inspected existing script: import mkdtemp,readFile,rm line 6; send/evaluate and until defined; rendererReady('canvas') near line 114 is an already exercised readiness anchor. First deliver capture plumbing independently of camera orientation. Current head 3cfad2cd1226541f0f04da819679e30552e5b05a; no capture implemented or run."
       ],
       "checks": {
         "source": "PASS",
@@ -54,7 +55,7 @@
         "physicalAndroid": "NOT_RUN",
         "ready": "PASS"
       },
-      "next": "PATCH_TEST: implement only deterministic PNG capture helper and first pre-pickup Canvas capture in scripts/city-offline-browser-acceptance.mjs using existing CDP send/evaluate and isolated fixture; wait visible terrain, aim at existing flag with verified camera conventions; verify nonempty actual PNG, preserve all assertions. Commit then PATCH_TEST for same-pose WebGL capture and cyan pixel visibility assertion; then CI_CONFIG artifact retention and actual screenshot review. Visual gate remains mandatory.",
+      "next": "PATCH_TEST: first commit reusable PNG capture helper ONLY to scripts/city-offline-browser-acceptance.mjs. Extend node:fs/promises import with mkdir,writeFile; use existing send('Page.captureScreenshot',{format:'png',fromSurface:true}), decode result.data with Buffer.from(...,'base64'), assert PNG signature and nonzero IHDR dimensions, write to a dedicated CI artifact directory using fixed filenames (no production saves). Call helper once at existing verified Canvas readiness after reload (baseline smoke capture, NOT flag acceptance). Preserve every existing assertion. Next CI_CONFIG: retain PNG artifacts on PR without deploy; then PATCH_TEST for deterministic pre-pickup flag pose, matched Canvas/WebGL capture and cyan visibility; finally actual visual review. Do not block this first capture on unverified flag camera angles. Baseline capture is not visual acceptance.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -399,7 +400,7 @@
         "regular": "PASS",
         "offline": "PASS"
       },
-      "next": "READY_PR: mark PR #272 ready after rechecking exact head and CI; then verify and enqueue.",
+      "next": "READY_PR: fetch actual draft #272, exact head c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726 and verify recorded regular/offline job success still current; acquire lane lease; call mark_pull_request_ready_for_review, confirm actual non-draft receipt and persist ENQUEUE or CI_REVIEW if checks rerun. Do not repeat scope or existing passing tests unnecessarily.",
       "acceptance": "Deterministic descent regression with unobstructed control and callback-only support; verify no penetration, stable landing and resumed gravity after support removal; preserve existing geometric gate and fixed-step tests.",
       "history": [
         {
@@ -730,9 +731,9 @@
     "world": {
       "ticket": "MC-V4-WORLD-002",
       "goal": "Extend populated lodge interaction with a read-only keeper greeting through the existing USE action when nearby, without altering economy, saves or existing gate/supply priority.",
-      "stage": "SCOPE_READ",
-      "step": "SCOPE_READ",
-      "next": "SCOPE_READ: inspect interactRoad, mobile USE state and existing keeper cue; define greeting lifetime and regression/browser acceptance without modifying shared APIs.",
+      "stage": "PATCH_SOURCE",
+      "step": "PATCH_SOURCE",
+      "next": "PATCH_SOURCE: implement first bounded interactive lodge keeper greeting in city-terrain-mode.js. Reuse cityLodgeKeeperCue's canonical identity and proximity limits; derive same valid first-person/above-ground state from existing runtime, not a new world. Extend interactRoad (line ~353) and mobileInteract disabled/text state (~585) to allow TALK only after existing unclaimed seal/supplies priorities; keyboard E shares handler (~654). Show short deterministic greeting in existing HUD/status for bounded time (e.g. 4 seconds), clear outside eligible proximity; no reward, save, wallet, network or controls changes. Verify actual source and all interaction guards, commit runtime slice; next PATCH_TEST unit and existing browser harness for near/far, gate/supply priority, keyboard E and mobile USE, expiry and unchanged persistence.",
       "branch": "automation/v4-world-002",
       "base": "b972d129f03d5baa493f087211485f1abd351b5a",
       "head": "b972d129f03d5baa493f087211485f1abd351b5a",
@@ -745,10 +746,11 @@
       "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
-        "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}"
+        "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
+        "V4.5 source inspected: cityLodgeKeeperCue at line 6 uses canonical normalized seed and range; interactRoad at 353 selects gate or supplies; mobile USE setup at 399–403 and gating at 584–586; HUD status at 608–610; desktop E at 652–655. Preserve existing guards and use current actual runtime; this is a scoped implementation assignment, not proof of behavior."
       ],
       "checks": {
-        "source": "NOT_RUN",
+        "source": "PASS",
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
@@ -960,7 +962,8 @@
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/271\"},\"error\":null}",
         "{\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"All listed job steps success; regression, static, benchmark, World V1 mobile Chromium, 132-biome persistence, offline Solo.\"}",
         "{\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":false,\"mergeable\":true}",
-        "{\"action\":\"ENQUEUE\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable.\"}"
+        "{\"action\":\"ENQUEUE\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable.\"}",
+        "V4.5 verified #271 is non-draft and mergeable, actual head 1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2. Actual PR base reported 46113eda4f19446967c5055123920a4ee7a089d3, original branch base 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622 preserved. Intervening main paths are physics/world/browser tests, disjoint from construction paths; interface compatibility still must be freshly checked before merge."
       ],
       "checks": {
         "source": "PASS",
@@ -973,7 +976,7 @@
         "screenshots": "NOT_RUN",
         "ready": "PASS"
       },
-      "next": "MERGE: await serial integration turn; verify current base, policy, exact-head checks and both leases before guarded squash.",
+      "next": "MERGE: first queued PR #271, integration.active=null. No waiting for another turn if leases free. Freshly verify ordinary branch metadata/rulesets, current main, exact head and both CI jobs; compare changes since actual branch origin and actual PR base for path/interface compatibility; check all open PR paths. If all gates pass, acquire both leases atomically and recheck current main/head/ownership, execute guarded expected-head squash immediately; persist actual merge receipt and RELEASE_VERIFY. If guard fails, persist exact blocker and required revalidation; no override.",
       "after_branch": "PATCH_SOURCE: fetch full city-road-building.js; make canPlace fail closed unless existing build key is confirmed absent (null), including read exceptions; keep place final recheck, orphan craft protection, validSite, seed/schema, and existing records unchanged. Avoid adding unbounded reads; choose existing refresh-read result if reliable, or guarded explicit read. Commit scoped candidate; next PATCH_TEST.",
       "acceptance": "Malformed/future/mismatched existing record and storage read exception => canPlace false and place false, no overwrite; absent record + valid supplies/position/site still place and reload, stale-tab final recheck retained. Tests must cover valid case and each failure. Exact-head regular/offline acceptance and post-merge release required.",
       "microsteps": [
@@ -1522,8 +1525,8 @@
       "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a"
     },
     "last_audit_code": {
-      "added_line_bytes": 5087,
-      "scope": "Cumulative V4.1–V4.3 observed added lines, including tests and replaced lines, not unique code size. Historical audit figure; not automatically incremented by merge."
+      "added_line_bytes": 13460,
+      "scope": "Cumulative observed V4.1–V4.4 added line bytes including tests and replacements; latest interval 8373 B, 150 added/7 removed lines, 4 runtime additions; excludes registry/report/merge double count. Not unique repository size."
     }
   },
   "rules": {
@@ -1535,7 +1538,8 @@
     "registry_contract": "Every lane stage === step; next begins step label; evidence array of strings (serialize structured receipts without loss); validate before CAS; preserve receipts/history/other lanes; never silently promote unknown tests.",
     "priority": "Eligible integration/release first, then READY_PR/ENQUEUE, completed CI_REVIEW, draft PR creation, scoped patch. Blocked merge cannot starve independent work; persist blocker once and select another executable action.",
     "policy": "Read fresh ordinary branch metadata and repository rulesets. If explicit unprotected/disabled/off and empty required checks/rulesets, no contradictory evidence, use normal guarded merge with expected_head_sha after mandatory project checks and compatibility; administrative endpoint 403 alone is not a blocker. If protected, unknown, contradictory or merge rejected, hold and record actual requirement; do not bypass.",
-    "reconciliation": "Use fresh main SHA for global base, preserve each lane's actual branch base. On verified release, idempotently archive unique PR+merge SHA, count verified unique merged/accepted tickets, advance lane to next scoped branch. Reconcile actual receipts rather than trusting counters; no double-counting code or merge. Keep all prior history."
+    "reconciliation": "Use fresh main SHA for global base, preserve each lane's actual branch base. On verified release, idempotently archive unique PR+merge SHA, count verified unique merged/accepted tickets, advance lane to next scoped branch. Reconcile actual receipts rather than trusting counters; no double-counting code or merge. Keep all prior history.",
+    "execution": "Prepare exact small operation before claiming lease. Scope and patch may execute consecutively when safe; no repeated read-only scope if verified. Prioritize runtime vertical slices after mandatory delivery; no arbitrary code quota. Separate capture infrastructure from visual acceptance. Persist each completed microstep; record concrete failure rather than repeat known investigation."
   },
   "legacy_v3": {
     "schema": 1,
