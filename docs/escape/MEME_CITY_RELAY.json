@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.4 — RECEIPT RECONCILIATION + EXECUTABLE DELIVERY",
-  "revision": 144,
+  "revision": 145,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.4 migration",
   "next": "Execute concrete lane steps; current main 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; sandbox prior release archived and next ticket reserved. Graphics Canvas capture first, physics first failing regression, world dedicated browser cue test, sandbox CREATE_BRANCH. QA select actual actionable microstep with lease. No feature acceptance weakened.",
   "lease": null,
-  "base": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+  "base": "46113eda4f19446967c5055123920a4ee7a089d3",
   "lanes": {
     "graphics": {
       "ticket": "MC-RELAY-004",
@@ -368,7 +368,7 @@
     "physics": {
       "ticket": "MC-V4-PHYS-001",
       "goal": "Deliver a concrete player traversal or input reliability improvement on the canonical fortress-road/lodge route, with deterministic regression and no change to saved coordinates or fixed-step semantics.",
-      "stage": "RELEASE_VERIFY",
+      "stage": "NEXT_TICKET",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-physics-001",
       "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
@@ -380,10 +380,7 @@
         "scripts/canonical-candidate-capsule-height.test.mjs",
         "scripts/canonical-candidate-capsule.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA release 269",
-        "expires_at": "2026-12-12T00:32:02.008Z"
-      },
+      "lease": null,
       "evidence": [
         "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
@@ -404,12 +401,13 @@
         "Engine QA exact-head CI_REVIEW: all regular regression, static, benchmark, World V1 and terrain Chromium steps passed; offline Chromium passed. Test counts not retrieved. PR #269 open draft, exact head verified.",
         "{\"action\":\"READY_PR\",\"receipt\":{\"number\":269,\"head\":\"9073192ed52efccdc1b796c6794517e8dbb7e252\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/269\"},\"error\":null}",
         "Engine QA: post-ready PR #269 open non-draft mergeable, exact head regular and offline jobs PASS; queued for guarded merge.",
-        "{\"merge\":{\"sha\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"merged\":true,\"message\":\"Pull Request successfully merged\"},\"compatible_base\":\"0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622\",\"policy\":\"unprotected; no repository rulesets\",\"regular_job\":150306139372,\"offline_job\":150306139430}"
+        "{\"merge\":{\"sha\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"merged\":true,\"message\":\"Pull Request successfully merged\"},\"compatible_base\":\"0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622\",\"policy\":\"unprotected; no repository rulesets\",\"regular_job\":150306139372,\"offline_job\":150306139430}",
+        "Exact merge SHA push Pages deploy and offline Chromium jobs passed: 150401657011, 150401657268."
       ],
       "checks": {
         "source": "PASS",
         "ci": "PASS",
-        "release": "NOT_RUN",
+        "release": "PASS",
         "branch": "PASS",
         "local": "NOT_RUN",
         "ci_config": "PASS",
@@ -418,15 +416,286 @@
         "physicalAndroid": "NOT_RUN",
         "screenshots": "NOT_RUN",
         "performance": "NOT_RUN",
-        "ready": "PASS"
+        "ready": "PASS",
+        "merge": "PASS"
       },
-      "next": "RELEASE_VERIFY: verify exact merge SHA 46113eda4f19446967c5055123920a4ee7a089d3 push Pages and offline acceptance",
+      "next": "NEXT_TICKET: reserve next coherent doorway/slope traversal or touch input reliability ticket; verify nonoverlap before branch creation.",
       "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
-      "history": [],
+      "history": [
+        {
+          "ticket": "MC-V4-PHYS-001",
+          "goal": "Deliver a concrete player traversal or input reliability improvement on the canonical fortress-road/lodge route, with deterministic regression and no change to saved coordinates or fixed-step semantics.",
+          "stage": "COMPLETE",
+          "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+          "branch": "automation/v4-physics-001",
+          "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
+          "pr": 269,
+          "paths": [
+            "city-voxel-physics.js",
+            "scripts/city-voxel-physics-input.test.mjs",
+            "scripts/city-physics-fixed-step.test.mjs",
+            "scripts/canonical-candidate-capsule-height.test.mjs",
+            "scripts/canonical-candidate-capsule.test.mjs"
+          ],
+          "lease": null,
+          "evidence": [
+            "Current main physics controller and existing input/fixed-step tests located; specific defect not yet established.",
+            "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
+            "Branch creation not verified: {\"result\":{\"branch\":\"automation/v4-physics-001\"}}",
+            "Recovered existing automation/v4-physics-001: compare main identical, ahead 0 behind 0, base/head eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; PR #264 AGENTS.md and #267 world files disjoint; other lane reservations disjoint.",
+            "{\"scope\":\"city-voxel-physics.js lines 262–281 vertical sweep calls structureClear and editBlocks but not gateClear; lines 315 onward separately handle gate parts/queryParts. Callback-only gate obstruction is a candidate gap, not reproduced.\"}",
+            "{\"source_blob\":\"11df0aded8eb6fe6b510a890fc6ac83026c4655f\"}",
+            "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens.",
+            "Verified branch identity by identical comparison; main and PR paths disjoint; PR #269 opened/recovered at 539a257450768f02365f838deb72985462e7920e",
+            "Exact-head CI logs: 1266 pass, 3 fail, 3 todo. New callback-only ascent test fails initial capsule is clear (line 50); existing canonical-candidate-capsule-height.test.mjs:24 and canonical-candidate-capsule.test.mjs:40 fail current-feet query assertions. Baseline causality not established. Offline Chromium PASS; benchmark and regular browser steps skipped.",
+            "V4.3 independently inspected scripts/city-voxel-physics-input.test.mjs: callback-only ascent fixture hardcodes threshold=10.3 although terrain height=10 and initial feet=11. Candidate fixture correction: derive threshold from actual unobstructed control spawn plus 0.3; preserve assertions; do not claim repair until CI. Two additional current-feet regressions unresolved.",
+            "{\"action\":\"PATCH_TEST\",\"commit\":\"de42257cf270b7160e3f12cdb78aedc4bd5c1d1b\",\"verified\":true,\"error\":null,\"local\":\"NOT_RUN\",\"runtime_lines\":0,\"test_additions\":2,\"test_deletions\":2}",
+            "Exact-head CI 48760936807: 1267 pass, 2 fail, 3 todo; remaining failures airborne structural query uses actual feet, not raised terrain ahead; airborne structural clearance uses actual feet rather than raised terrain. Previous fixture failure absent. Offline Chromium run 48760936824 PASS. Baseline causality not established; static/benchmark/browser steps skipped.",
+            "SCOPE_READ: tick lines 245–274 performs horizontal moveAxis before vertical sweep; callback-only ascent now invokes gateClear at increasing candidateY. Existing capsule tests incorrectly require all callback queries at original feet. Reserve both tests after checking open PRs 264/267/270 and other lane paths, no overlap. Preserve horizontal boundary checks by classifying queries by phase/order, assert vertical samples at final horizontal pose and bounded ascending heights; retain existing grounded/roof tests. CI remains FAIL until exact-head rerun.",
+            "V4.4 verified both remaining test sources: height test requires every callback y equal airborneFeet; capsule test stores only y for x>=.73. Record x/y and phase/order where needed; no assertion deletion or pass claim before CI.",
+            "{\"target\":\"scripts/canonical-candidate-capsule-height.test.mjs\",\"receipt\":{\"commit_sha\":\"2b92927ded1d5fe4943e8a27e22c76a163daf021\",\"content_sha\":\"fd25e7ffb0ae060ac7e2f7099936686c17ac5adc\"},\"error\":null,\"added\":15,\"removed\":2,\"local\":\"NOT_RUN\"}",
+            "{\"path\":\"scripts/canonical-candidate-capsule.test.mjs\",\"commit\":\"9073192ed52efccdc1b796c6794517e8dbb7e252\",\"blob\":\"b5e115be014e541e266c75374f45c968dec7e041\",\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}",
+            "Engine QA exact-head CI_REVIEW: all regular regression, static, benchmark, World V1 and terrain Chromium steps passed; offline Chromium passed. Test counts not retrieved. PR #269 open draft, exact head verified.",
+            "{\"action\":\"READY_PR\",\"receipt\":{\"number\":269,\"head\":\"9073192ed52efccdc1b796c6794517e8dbb7e252\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/269\"},\"error\":null}",
+            "Engine QA: post-ready PR #269 open non-draft mergeable, exact head regular and offline jobs PASS; queued for guarded merge.",
+            "{\"merge\":{\"sha\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"merged\":true,\"message\":\"Pull Request successfully merged\"},\"compatible_base\":\"0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622\",\"policy\":\"unprotected; no repository rulesets\",\"regular_job\":150306139372,\"offline_job\":150306139430}",
+            "Exact merge SHA push Pages deploy and offline Chromium jobs passed: 150401657011, 150401657268."
+          ],
+          "checks": {
+            "source": "PASS",
+            "ci": "PASS",
+            "release": "PASS",
+            "branch": "PASS",
+            "local": "NOT_RUN",
+            "ci_config": "PASS",
+            "regular": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "performance": "NOT_RUN",
+            "ready": "PASS",
+            "merge": "PASS"
+          },
+          "next": "COMPLETE: archived after verified production release.",
+          "acceptance": "Real deterministic movement/collision or input regression, 60 Hz bounded step and rollback preserved, existing browser acceptance passes. Do not loosen movement checks or invent a defect.",
+          "queue": [
+            "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
+          ],
+          "step": "COMPLETE",
+          "after_branch": "SCOPE_READ: fetch city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs plus scripts/city-physics-fixed-step.test.mjs in a single batch; persist one exact gap or regression-only target, relevant line/function and acceptance test; do not invent a runtime defect. Next PATCH_TEST for regression-first or PATCH_SOURCE for verified change.",
+          "microsteps": [
+            "CREATE_BRANCH",
+            "SCOPE_READ",
+            "PATCH_SOURCE",
+            "PATCH_TEST",
+            "CI_CONFIG",
+            "OPEN_DRAFT_PR",
+            "CI_REVIEW",
+            "READY_PR",
+            "ENQUEUE",
+            "MERGE",
+            "RELEASE_VERIFY",
+            "NEXT_TICKET"
+          ],
+          "last_task": "Engine QA",
+          "last_receipt": {
+            "action": "PATCH_TEST",
+            "verified": true,
+            "commit_sha": "0daa300db87c99816a27d5e1608112799942fe29",
+            "content_sha": "1489b7f3027ae14288671969ede69344a58347fa",
+            "local": "NOT_RUN",
+            "error": null
+          },
+          "source_receipt": {
+            "commit_sha": "539a257450768f02365f838deb72985462e7920e",
+            "content_sha": "e7b0d4fbdc0a0a3de1b52f099943785b36da8627",
+            "path": "city-voxel-physics.js",
+            "additions": 1,
+            "deletions": 1,
+            "verification": "exact file readback PASS",
+            "local": "NOT_RUN"
+          },
+          "pr_receipt": {
+            "number": 269,
+            "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
+            "draft": false,
+            "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/269"
+          },
+          "ci_receipt": {
+            "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
+            "runs": [
+              {
+                "id": 48876395709,
+                "job_id": 150306139372,
+                "conclusion": "success"
+              },
+              {
+                "id": 48876395706,
+                "job_id": 150306139430,
+                "conclusion": "success"
+              }
+            ],
+            "regular": "PASS",
+            "offline": "PASS"
+          },
+          "fixture_receipt": {
+            "commit_sha": "de42257cf270b7160e3f12cdb78aedc4bd5c1d1b",
+            "content_sha": "d34ab7c565aeef67b2aef35bec9109bd54c44cf8",
+            "verified": true,
+            "local": "NOT_RUN"
+          },
+          "post_ready_ci": {
+            "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
+            "runs": [
+              [
+                {
+                  "id": 150306139372,
+                  "run_id": 48876395709,
+                  "conclusion": "success",
+                  "steps": [
+                    {
+                      "name": "Set up job",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Run actions/checkout@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Run actions/setup-node@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Verify patch whitespace",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Run all game and server regression tests",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Validate static files and deployment references",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Run deterministic room benchmark",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Verify original World V1 graphics and mobile entry in real Chromium",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Verify terrain-only 132-biome entry and persistence in real Chromium",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Post Run actions/setup-node@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Post Run actions/checkout@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Complete job",
+                      "conclusion": "success"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "id": 150306139430,
+                  "run_id": 48876395706,
+                  "conclusion": "success",
+                  "steps": [
+                    {
+                      "name": "Set up job",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Run actions/checkout@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Run actions/setup-node@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Real Chromium offline Solo acceptance",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Post Run actions/setup-node@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Post Run actions/checkout@v4",
+                      "conclusion": "success"
+                    },
+                    {
+                      "name": "Complete job",
+                      "conclusion": "success"
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          "release_receipt": {
+            "sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "performance": "NOT_RUN",
+            "runs": [
+              {
+                "id": 48903887965,
+                "job": 150401657011,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 48903887852,
+                "job": 150401657268,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          },
+          "merge_sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+          "release": {
+            "sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "performance": "NOT_RUN",
+            "runs": [
+              {
+                "id": 48903887965,
+                "job": 150401657011,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 48903887852,
+                "job": 150401657268,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          }
+        }
+      ],
       "queue": [
         "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
       ],
-      "step": "RELEASE_VERIFY",
+      "step": "NEXT_TICKET",
       "after_branch": "SCOPE_READ: fetch city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs plus scripts/city-physics-fixed-step.test.mjs in a single batch; persist one exact gap or regression-only target, relevant line/function and acceptance test; do not invent a runtime defect. Next PATCH_TEST for regression-first or PATCH_SOURCE for verified change.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -586,6 +855,53 @@
               ]
             }
           ]
+        ]
+      },
+      "release_receipt": {
+        "sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+        "pages": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN",
+        "performance": "NOT_RUN",
+        "runs": [
+          {
+            "id": 48903887965,
+            "job": 150401657011,
+            "conclusion": "success",
+            "deploy": "success",
+            "chromium": "success"
+          },
+          {
+            "id": 48903887852,
+            "job": 150401657268,
+            "conclusion": "success",
+            "chromium": "success"
+          }
+        ]
+      },
+      "merge_sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+      "release": {
+        "sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+        "pages": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN",
+        "performance": "NOT_RUN",
+        "runs": [
+          {
+            "id": 48903887965,
+            "job": 150401657011,
+            "conclusion": "success",
+            "deploy": "success",
+            "chromium": "success"
+          },
+          {
+            "id": 48903887852,
+            "job": 150401657268,
+            "conclusion": "success",
+            "chromium": "success"
+          }
         ]
       }
     },
@@ -938,102 +1254,9 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine QA release 269",
-      "expires_at": "2026-12-12T00:32:02.008Z"
-    },
-    "active": {
-      "lane": "physics",
-      "ticket": "MC-V4-PHYS-001",
-      "pr": 269,
-      "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
-      "paths": [
-        "city-voxel-physics.js",
-        "scripts/city-voxel-physics-input.test.mjs",
-        "scripts/city-physics-fixed-step.test.mjs",
-        "scripts/canonical-candidate-capsule-height.test.mjs",
-        "scripts/canonical-candidate-capsule.test.mjs"
-      ],
-      "checks": {
-        "source": "PASS",
-        "ci": "PASS",
-        "release": "NOT_RUN",
-        "branch": "PASS",
-        "local": "NOT_RUN",
-        "ci_config": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN",
-        "performance": "NOT_RUN",
-        "ready": "PASS"
-      },
-      "ci_receipt": {
-        "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
-        "runs": [
-          {
-            "id": 48876395709,
-            "job_id": 150306139372,
-            "conclusion": "success"
-          },
-          {
-            "id": 48876395706,
-            "job_id": 150306139430,
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS"
-      },
-      "merge_sha": "46113eda4f19446967c5055123920a4ee7a089d3",
-      "step": "RELEASE_VERIFY"
-    },
-    "queue": [
-      {
-        "lane": "physics",
-        "ticket": "MC-V4-PHYS-001",
-        "pr": 269,
-        "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
-        "paths": [
-          "city-voxel-physics.js",
-          "scripts/city-voxel-physics-input.test.mjs",
-          "scripts/city-physics-fixed-step.test.mjs",
-          "scripts/canonical-candidate-capsule-height.test.mjs",
-          "scripts/canonical-candidate-capsule.test.mjs"
-        ],
-        "checks": {
-          "source": "PASS",
-          "ci": "PASS",
-          "release": "NOT_RUN",
-          "branch": "PASS",
-          "local": "NOT_RUN",
-          "ci_config": "PASS",
-          "regular": "PASS",
-          "offline": "PASS",
-          "physicalAndroid": "NOT_RUN",
-          "screenshots": "NOT_RUN",
-          "performance": "NOT_RUN",
-          "ready": "PASS"
-        },
-        "ci_receipt": {
-          "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
-          "runs": [
-            {
-              "id": 48876395709,
-              "job_id": 150306139372,
-              "conclusion": "success"
-            },
-            {
-              "id": 48876395706,
-              "job_id": 150306139430,
-              "conclusion": "success"
-            }
-          ],
-          "regular": "PASS",
-          "offline": "PASS"
-        }
-      }
-    ],
+    "lease": null,
+    "active": null,
+    "queue": [],
     "deferred": [
       {
         "pr": 264,
@@ -1042,22 +1265,23 @@
       }
     ],
     "release": {
-      "sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+      "sha": "46113eda4f19446967c5055123920a4ee7a089d3",
       "pages": "PASS",
       "offline": "PASS",
       "physicalAndroid": "NOT_RUN",
       "screenshots": "NOT_RUN",
+      "performance": "NOT_RUN",
       "runs": [
         {
-          "id": 48781832497,
-          "job": 149971968373,
+          "id": 48903887965,
+          "job": 150401657011,
           "conclusion": "success",
           "deploy": "success",
           "chromium": "success"
         },
         {
-          "id": 48781832520,
-          "job": 149971968386,
+          "id": 48903887852,
+          "job": 150401657268,
           "conclusion": "success",
           "chromium": "success"
         }
@@ -1124,6 +1348,75 @@
             }
           ]
         }
+      },
+      {
+        "lane": "physics",
+        "ticket": "MC-V4-PHYS-001",
+        "pr": 269,
+        "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
+        "paths": [
+          "city-voxel-physics.js",
+          "scripts/city-voxel-physics-input.test.mjs",
+          "scripts/city-physics-fixed-step.test.mjs",
+          "scripts/canonical-candidate-capsule-height.test.mjs",
+          "scripts/canonical-candidate-capsule.test.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "ci": "PASS",
+          "release": "NOT_RUN",
+          "branch": "PASS",
+          "local": "NOT_RUN",
+          "ci_config": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "performance": "NOT_RUN",
+          "ready": "PASS"
+        },
+        "ci_receipt": {
+          "head": "9073192ed52efccdc1b796c6794517e8dbb7e252",
+          "runs": [
+            {
+              "id": 48876395709,
+              "job_id": 150306139372,
+              "conclusion": "success"
+            },
+            {
+              "id": 48876395706,
+              "job_id": 150306139430,
+              "conclusion": "success"
+            }
+          ],
+          "regular": "PASS",
+          "offline": "PASS"
+        },
+        "merge_sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+        "step": "RELEASE_VERIFY",
+        "release": {
+          "sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+          "pages": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "performance": "NOT_RUN",
+          "runs": [
+            {
+              "id": 48903887965,
+              "job": 150401657011,
+              "conclusion": "success",
+              "deploy": "success",
+              "chromium": "success"
+            },
+            {
+              "id": 48903887852,
+              "job": 150401657268,
+              "conclusion": "success",
+              "chromium": "success"
+            }
+          ]
+        }
       }
     ],
     "policy_receipt": {
@@ -1141,17 +1434,17 @@
   },
   "metrics": {
     "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-    "feature_prs_merged": 1,
-    "feature_packages_accepted": 1,
+    "feature_prs_merged": 2,
+    "feature_packages_accepted": 2,
     "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota.",
-    "reconciled_at_revision": 120,
+    "reconciled_at_revision": 145,
     "reconciliation": {
-      "source": "Actual main, merged PR #268 and exact merge-SHA successful Pages/offline workflows",
-      "merge_sha": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+      "source": "Verified merge receipts and exact merge-SHA Pages/offline jobs",
       "prs": [
-        268
+        268,
+        269
       ],
-      "definition": "Unique V4 feature PRs merged and packages with verified post-merge release acceptance; not feature count by lines. Manual Android and screenshot checks remain NOT_RUN."
+      "merge_sha": "46113eda4f19446967c5055123920a4ee7a089d3"
     },
     "last_audit_code": {
       "added_line_bytes": 5087,
