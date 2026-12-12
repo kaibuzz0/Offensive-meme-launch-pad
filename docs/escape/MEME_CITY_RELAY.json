@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.4 — RECEIPT RECONCILIATION + EXECUTABLE DELIVERY",
-  "revision": 166,
+  "revision": 167,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.4 migration",
   "next": "Execute concrete lane steps; current main 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; sandbox prior release archived and next ticket reserved. Graphics Canvas capture first, physics first failing regression, world dedicated browser cue test, sandbox CREATE_BRANCH. QA select actual actionable microstep with lease. No feature acceptance weakened.",
   "lease": null,
-  "base": "46113eda4f19446967c5055123920a4ee7a089d3",
+  "base": "b972d129f03d5baa493f087211485f1abd351b5a",
   "lanes": {
     "graphics": {
       "ticket": "MC-RELAY-004",
@@ -705,7 +705,7 @@
     "world": {
       "ticket": "MC-V4-WORLD-001",
       "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
-      "stage": "RELEASE_VERIFY",
+      "stage": "NEXT_TICKET",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/v4-world-001",
       "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
@@ -715,10 +715,7 @@
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-12T15:51:29.550Z"
-      },
+      "lease": null,
       "evidence": [
         "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
@@ -731,12 +728,13 @@
         "Exact-head dec1ba6faa462bbe60ed561c0f72ce9b468fdf38 regular run 48890674621 job 150356066264 PASS including actual rendered keeper near/far log; offline run 48890674637 job 150356066228 PASS. 2026-12-11T22:38:55.8393966Z PASS: rendered lodge keeper HUD near/far acceptance",
         "Exact-head regular job 150356066264 and offline job 150356066228 success; verified committed near/far rendered HUD assertion and successful Chromium terrain step. PR #270 promoted and verified non-draft.",
         "Post-ready exact-head PR #270 open non-draft mergeable; regular job 150356066264 and offline job 150356066228 completed success; queued for guarded integration.",
-        "{\"merge\":{\"sha\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"merged\":true,\"message\":\"Pull Request successfully merged\"},\"compatible_base\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"regular_job\":150356066264,\"offline_job\":150356066228}"
+        "{\"merge\":{\"sha\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"merged\":true,\"message\":\"Pull Request successfully merged\"},\"compatible_base\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"regular_job\":150356066264,\"offline_job\":150356066228}",
+        "Exact merge SHA Pages deploy and standalone offline Chromium jobs passed: 150688288714, 150688288709."
       ],
       "checks": {
         "source": "PASS",
         "ci": "PASS",
-        "release": "NOT_RUN",
+        "release": "PASS",
         "scope": "PASS",
         "local": "NOT_RUN",
         "test_source": "PASS",
@@ -749,13 +747,167 @@
         "ready": "PASS",
         "merge": "PASS"
       },
-      "next": "RELEASE_VERIFY: verify exact merge SHA Pages and standalone offline jobs.",
+      "next": "NEXT_TICKET: reserve next coherent nonoverlapping living world ticket after checking current main and open PR paths.",
       "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
-      "history": [],
+      "history": [
+        {
+          "ticket": "MC-V4-WORLD-001",
+          "goal": "Improve the populated lodge starter-route experience with an actual player-visible, proximity-aware keeper/landmark cue in the existing terrain-mode interface.",
+          "stage": "COMPLETE",
+          "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
+          "branch": "automation/v4-world-001",
+          "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
+          "pr": 270,
+          "paths": [
+            "city-terrain-mode.js",
+            "scripts/city-lodge-trader-route.test.mjs",
+            "scripts/city-terrain-browser-smoke.mjs"
+          ],
+          "lease": null,
+          "evidence": [
+            "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
+            "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
+            "V4.2 verified at main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2: .github/workflows/city-validation.yml (blob ebd088909bef8cc77e31bcf84f516270ac1db3b8) triggers pull_request and npm test; package.json test is node --test scripts/*.test.mjs; .github/workflows/offline-browser-acceptance.yml PR paths include both city-voxel-physics.js and city-terrain-mode.js. Both feature branches are two commits ahead, zero behind, source/test paths only. No CI config edit required. Actual PR CI NOT_RUN until PR opens.",
+            "Draft PR #270 exact head b56b29199b8200e9b1a7d06feafaa70c136882df",
+            "V4.3 independently verified draft PR #270, exact head b56b29199b8200e9b1a7d06feafaa70c136882df and base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2; regular validation + offline acceptance run/job receipts PASS. Physical Android and dedicated screenshot inspection NOT_RUN; no visual proof or merge claimed.",
+            "V4.4 reserved scripts/city-terrain-browser-smoke.mjs after checking actual open PR filenames and other lane reservations; existing regular CI runs this browser harness, which already uses fortress-road seed, evalPage/waitFor and first-person status. No new code or screenshot proof. Existing CI receipts apply only to old candidate head.",
+            "{\"commit\":\"bd7a174feba6cb4276bda23f92eabb6ac2d98394\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"addedLines\":45,\"addedBytes\":3124,\"local\":\"NOT_RUN\",\"error\":null}",
+            "CI head bd7a174: regular run 48881435684 job 150323764928 failed terrain browser: canonical keeper missing; 1269 passed, 3 todo, offline run 48881435590 passed. Fixture used raw storage seed instead of canonical w.seed. Repair commit dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
+            "Exact-head dec1ba6faa462bbe60ed561c0f72ce9b468fdf38 regular run 48890674621 job 150356066264 PASS including actual rendered keeper near/far log; offline run 48890674637 job 150356066228 PASS. 2026-12-11T22:38:55.8393966Z PASS: rendered lodge keeper HUD near/far acceptance",
+            "Exact-head regular job 150356066264 and offline job 150356066228 success; verified committed near/far rendered HUD assertion and successful Chromium terrain step. PR #270 promoted and verified non-draft.",
+            "Post-ready exact-head PR #270 open non-draft mergeable; regular job 150356066264 and offline job 150356066228 completed success; queued for guarded integration.",
+            "{\"merge\":{\"sha\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"merged\":true,\"message\":\"Pull Request successfully merged\"},\"compatible_base\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"regular_job\":150356066264,\"offline_job\":150356066228}",
+            "Exact merge SHA Pages deploy and standalone offline Chromium jobs passed: 150688288714, 150688288709."
+          ],
+          "checks": {
+            "source": "PASS",
+            "ci": "PASS",
+            "release": "PASS",
+            "scope": "PASS",
+            "local": "NOT_RUN",
+            "test_source": "PASS",
+            "ci_config": "PASS",
+            "offline": "PASS",
+            "regular": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "cue_browser": "PASS",
+            "ready": "PASS",
+            "merge": "PASS"
+          },
+          "next": "COMPLETE: archived after verified production release.",
+          "acceptance": "Existing seeded actor stays stable; actual cue visible only at appropriate proximity, works without wallet/network, no new economy or duplicate world; browser verification and before/after evidence or NOT_RUN.",
+          "queue": [
+            "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
+          ],
+          "step": "COMPLETE",
+          "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
+          "microsteps": [
+            "CREATE_BRANCH",
+            "SCOPE_READ",
+            "PATCH_SOURCE",
+            "PATCH_TEST",
+            "CI_CONFIG",
+            "OPEN_DRAFT_PR",
+            "CI_REVIEW",
+            "READY_PR",
+            "ENQUEUE",
+            "MERGE",
+            "RELEASE_VERIFY",
+            "NEXT_TICKET"
+          ],
+          "branch_receipt": {
+            "branch": "automation/v4-world-001"
+          },
+          "scope": {
+            "source": "city-terrain-mode.js",
+            "location": "frame(), shared first-person status.textContent at line 601",
+            "behavior": "Read canonical keeper via actorById('npc:'+voxel.seed+':roadside-lodge:keeper'); show Lodge keeper nearby only within 24 voxels (6 m) horizontal distance and within 8 voxels vertically of camera feet, suppress in subterranean view. Shared status path covers Canvas and WebGL. No interaction or save changes.",
+            "test": "scripts/city-lodge-trader-route.test.mjs: exercise actual pure cue function in VM, near/boundary/far/vertical/subterranean and missing actor cases across four seeds; verify no cache growth and runtime status wiring."
+          },
+          "last_task": "Living World",
+          "source_receipt": {
+            "commit_sha": "bca998102c4479aafe4c0b4d4ab8e0d596d93cab",
+            "content_sha": "e740aeed7c2fb541aa3d657c53e283bc4a29a406"
+          },
+          "test_receipt": {
+            "commit_sha": "b56b29199b8200e9b1a7d06feafaa70c136882df",
+            "content_sha": "03a2c9c5046bf5655e36a2737455025dcf3b47c3",
+            "added_lines": 28
+          },
+          "pr_receipt": {
+            "number": 270,
+            "head_sha": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38"
+          },
+          "ci_receipt": {
+            "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
+            "runs": [
+              {
+                "id": 48890674621,
+                "job": 150356066264,
+                "conclusion": "success"
+              },
+              {
+                "id": 48890674637,
+                "job": 150356066228,
+                "conclusion": "success"
+              }
+            ],
+            "regular": "PASS",
+            "offline": "PASS",
+            "verified": "Exact-head workflow jobs and committed cue assertion inspected"
+          },
+          "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+          "release": {
+            "sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "runs": [
+              {
+                "id": 48991943114,
+                "job": 150688288714,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 48991943127,
+                "job": 150688288709,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          },
+          "release_receipt": {
+            "sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "runs": [
+              {
+                "id": 48991943114,
+                "job": 150688288714,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 48991943127,
+                "job": 150688288709,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          }
+        }
+      ],
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
       ],
-      "step": "RELEASE_VERIFY",
+      "step": "NEXT_TICKET",
       "after_branch": "SCOPE_READ: fetch city-terrain-mode.js and scripts/city-lodge-trader-route.test.mjs; inspect existing status update and stable keeper actorById/proximity API in city-voxel-world.js read-only. Identify exact function for a read-only near-lodge keeper cue, hidden outside proximity, with no save/economy/control changes. Persist precise patch and test target.",
       "microsteps": [
         "CREATE_BRANCH",
@@ -812,7 +964,51 @@
         "offline": "PASS",
         "verified": "Exact-head workflow jobs and committed cue assertion inspected"
       },
-      "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a"
+      "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+      "release": {
+        "sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+        "pages": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN",
+        "runs": [
+          {
+            "id": 48991943114,
+            "job": 150688288714,
+            "conclusion": "success",
+            "deploy": "success",
+            "chromium": "success"
+          },
+          {
+            "id": 48991943127,
+            "job": 150688288709,
+            "conclusion": "success",
+            "chromium": "success"
+          }
+        ]
+      },
+      "release_receipt": {
+        "sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+        "pages": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN",
+        "runs": [
+          {
+            "id": 48991943114,
+            "job": 150688288714,
+            "conclusion": "success",
+            "deploy": "success",
+            "chromium": "success"
+          },
+          {
+            "id": 48991943127,
+            "job": 150688288709,
+            "conclusion": "success",
+            "chromium": "success"
+          }
+        ]
+      }
     },
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-002",
@@ -1096,64 +1292,9 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Sandbox Combat",
-      "expires_at": "2026-12-12T15:51:29.550Z"
-    },
-    "active": {
-      "lane": "world",
-      "ticket": "MC-V4-WORLD-001",
-      "pr": 270,
-      "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
-      "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a",
-      "step": "RELEASE_VERIFY"
-    },
+    "lease": null,
+    "active": null,
     "queue": [
-      {
-        "lane": "world",
-        "ticket": "MC-V4-WORLD-001",
-        "pr": 270,
-        "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
-        "paths": [
-          "city-terrain-mode.js",
-          "scripts/city-lodge-trader-route.test.mjs",
-          "scripts/city-terrain-browser-smoke.mjs"
-        ],
-        "checks": {
-          "source": "PASS",
-          "ci": "PASS",
-          "release": "NOT_RUN",
-          "scope": "PASS",
-          "local": "NOT_RUN",
-          "test_source": "PASS",
-          "ci_config": "PASS",
-          "offline": "PASS",
-          "regular": "PASS",
-          "physicalAndroid": "NOT_RUN",
-          "screenshots": "NOT_RUN",
-          "cue_browser": "PASS",
-          "ready": "PASS"
-        },
-        "ci_receipt": {
-          "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
-          "runs": [
-            {
-              "id": 48890674621,
-              "job": 150356066264,
-              "conclusion": "success"
-            },
-            {
-              "id": 48890674637,
-              "job": 150356066228,
-              "conclusion": "success"
-            }
-          ],
-          "regular": "PASS",
-          "offline": "PASS",
-          "verified": "Exact-head workflow jobs and committed cue assertion inspected"
-        },
-        "step": "MERGE"
-      },
       {
         "lane": "sandbox",
         "ticket": "MC-V4-SANDBOX-002",
@@ -1203,23 +1344,22 @@
       }
     ],
     "release": {
-      "sha": "46113eda4f19446967c5055123920a4ee7a089d3",
+      "sha": "b972d129f03d5baa493f087211485f1abd351b5a",
       "pages": "PASS",
       "offline": "PASS",
       "physicalAndroid": "NOT_RUN",
       "screenshots": "NOT_RUN",
-      "performance": "NOT_RUN",
       "runs": [
         {
-          "id": 48903887965,
-          "job": 150401657011,
+          "id": 48991943114,
+          "job": 150688288714,
           "conclusion": "success",
           "deploy": "success",
           "chromium": "success"
         },
         {
-          "id": 48903887852,
-          "job": 150401657268,
+          "id": 48991943127,
+          "job": 150688288709,
           "conclusion": "success",
           "chromium": "success"
         }
@@ -1355,6 +1495,75 @@
             }
           ]
         }
+      },
+      {
+        "lane": "world",
+        "ticket": "MC-V4-WORLD-001",
+        "pr": 270,
+        "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
+        "paths": [
+          "city-terrain-mode.js",
+          "scripts/city-lodge-trader-route.test.mjs",
+          "scripts/city-terrain-browser-smoke.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "ci": "PASS",
+          "release": "PASS",
+          "scope": "PASS",
+          "local": "NOT_RUN",
+          "test_source": "PASS",
+          "ci_config": "PASS",
+          "offline": "PASS",
+          "regular": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "cue_browser": "PASS",
+          "ready": "PASS",
+          "merge": "PASS"
+        },
+        "ci_receipt": {
+          "head": "dec1ba6faa462bbe60ed561c0f72ce9b468fdf38",
+          "runs": [
+            {
+              "id": 48890674621,
+              "job": 150356066264,
+              "conclusion": "success"
+            },
+            {
+              "id": 48890674637,
+              "job": 150356066228,
+              "conclusion": "success"
+            }
+          ],
+          "regular": "PASS",
+          "offline": "PASS",
+          "verified": "Exact-head workflow jobs and committed cue assertion inspected"
+        },
+        "step": "RELEASE_VERIFY",
+        "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+        "release": {
+          "sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+          "pages": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "runs": [
+            {
+              "id": 48991943114,
+              "job": 150688288714,
+              "conclusion": "success",
+              "deploy": "success",
+              "chromium": "success"
+            },
+            {
+              "id": 48991943127,
+              "job": 150688288709,
+              "conclusion": "success",
+              "chromium": "success"
+            }
+          ]
+        }
       }
     ],
     "policy_receipt": {
@@ -1372,17 +1581,18 @@
   },
   "metrics": {
     "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-    "feature_prs_merged": 2,
-    "feature_packages_accepted": 2,
+    "feature_prs_merged": 3,
+    "feature_packages_accepted": 3,
     "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota.",
-    "reconciled_at_revision": 145,
+    "reconciled_at_revision": 167,
     "reconciliation": {
       "source": "Verified merge receipts and exact merge-SHA Pages/offline jobs",
       "prs": [
         268,
-        269
+        269,
+        270
       ],
-      "merge_sha": "46113eda4f19446967c5055123920a4ee7a089d3"
+      "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a"
     },
     "last_audit_code": {
       "added_line_bytes": 5087,
