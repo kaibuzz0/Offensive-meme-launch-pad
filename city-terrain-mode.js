@@ -3,7 +3,14 @@
  * The starter road and gate share the terrain seed and player controller.
  */
 'use strict';
+function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
+ if(subterranean||!voxel||![x,z,cameraY,voxel.EYE_HEIGHT].every(Number.isFinite))return '';
+ const keeper=voxel.actorById?.('npc:'+voxel.seed+':roadside-lodge:keeper');
+ if(!keeper||![keeper.x,keeper.z,keeper.y].every(Number.isFinite))return '';
+ return Math.hypot(x-keeper.x,z-keeper.z)<=24&&Math.abs(cameraY-voxel.EYE_HEIGHT-keeper.y)<=8?' · Lodge keeper nearby':'';
+}
 (() => {
+ if(typeof window==='undefined')return;
  if(new URLSearchParams(window.location.search).get('terrain')!=='1')return;
  const $=selector=>document.querySelector(selector);
  const canvas=$('#city-canvas'),ctx=canvas?.getContext('2d');
@@ -598,7 +605,7 @@
       }
       const gallery=voxel.caveRoomAt?.(Math.floor(player.x),Math.floor(player.y));
       const subterranean=!!gallery&&!gallery.exposed&&cameraY+voxel.EYE_HEIGHT<voxel.surfaceAt(Math.floor(player.x),Math.floor(player.y)).height+1;
-      status.textContent=(perspective.software?'3D · compatibility · ':'3D · ')+metrics.loaded+'/'+metrics.wanted+' chunks · '+(metrics.vertices/1000).toFixed(0)+'k vertices · '+(voxel.VOXEL_METERS*100)+'cm blocks · elevation '+Math.round(cameraY*voxel.VOXEL_METERS)+'m'+(subterranean?' · CAVERN':'')+' · ~'+Math.round(1000/Math.max(1,metrics.frameAverage))+' fps'+' · '+Math.round(metrics.renderScale*100)+'% render'+' · supplies '+(suppliesClaimed?'8':'0')+'/8';
+      status.textContent=(perspective.software?'3D · compatibility · ':'3D · ')+metrics.loaded+'/'+metrics.wanted+' chunks · '+(metrics.vertices/1000).toFixed(0)+'k vertices · '+(voxel.VOXEL_METERS*100)+'cm blocks · elevation '+Math.round(cameraY*voxel.VOXEL_METERS)+'m'+(subterranean?' · CAVERN':'')+' · ~'+Math.round(1000/Math.max(1,metrics.frameAverage))+' fps'+' · '+Math.round(metrics.renderScale*100)+'% render'+' · supplies '+(suppliesClaimed?'8':'0')+'/8'+cityLodgeKeeperCue(voxel,player.x,player.y,cameraY,subterranean);
       status.dataset.renderScale=String(metrics.renderScale);
       status.dataset.viewRadius=String(metrics.viewRadius);
       status.dataset.cavern=String(subterranean);
