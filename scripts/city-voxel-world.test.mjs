@@ -358,3 +358,29 @@ test('roadside actor IDs survive cache churn and never duplicate across adjacent
   }
  }
 });
+
+test('roadside supply flag is cyan, non-solid and deterministic across chunk seams',()=>{
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
+  const w=create(seed),again=create(seed),cache=w.gateRoad.supplies;
+  const matches=w.gateRoad.parts.map((p,i)=>({p,i})).filter(({p})=>
+   p.x===cache.x+1.6&&p.z===cache.z+1.1&&p.y===cache.y+7);
+  assert.equal(matches.length,1);
+  const {p,i}=matches[0];
+  assert.deepEqual([p.w,p.h,p.d],[4,2.8,.22]);
+  assert.equal(p.solid,false);
+  assert.deepEqual(plain(p.color),[.20,.85,.95]);
+  assert.deepEqual(plain(again.gateRoad.parts[i]),plain(p));
+  let area=0;
+  for(let cx=Math.floor(p.x/16);cx<=Math.floor((p.x+p.w-1e-8)/16);cx++)
+   for(let cz=Math.floor(p.z/16);cz<=Math.floor((p.z+p.d-1e-8)/16);cz++){
+    const id='starter-gate:'+w.seed+':'+i;
+    const fragments=w.chunkAt(cx,cz).structures.filter(q=>q.id===id);
+    assert.equal(fragments.length,1);
+    const q=fragments[0];
+    assert.deepEqual(plain(q.color),[.20,.85,.95]);
+    assert.deepEqual(plain(again.chunkAt(cx,cz).structures.filter(q=>q.id===id)),plain(fragments));
+    area+=q.w*q.d;
+   }
+  assert.ok(Math.abs(area-p.w*p.d)<1e-7);
+ }
+});
