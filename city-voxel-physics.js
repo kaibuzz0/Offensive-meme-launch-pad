@@ -270,7 +270,7 @@
     for(let i=1;i<=intervals;i++){
      const candidateY=previousY+(destinationY-previousY)*i/intervals;
      try{
-      if((destinationY>previousY&&!Array.isArray(world.gateRoad?.parts)&&typeof world.gateRoad?.queryParts!=='function'&&!gateClear(state.x,candidateY,state.z))||!structureClear(state.x,candidateY,state.z)||editBlocks(state.x,candidateY,state.z)){blocked=true;break;}
+      if((!Array.isArray(world.gateRoad?.parts)&&typeof world.gateRoad?.queryParts!=='function'&&!gateClear(state.x,candidateY,state.z))||!structureClear(state.x,candidateY,state.z)||editBlocks(state.x,candidateY,state.z)){blocked=true;break;}
      }catch(error){
       if(!error.collisionUnavailable)throw error;
       // Keep the last explicitly clear vertical sample. Unknown geometry
@@ -335,7 +335,7 @@
     // Recheck its support while stationary; removal must resume gravity.
     let supported=false;
     if(state.grounded){
-     try{supported=!structureClear(state.x,state.y-.05,state.z)||editBlocks(state.x,state.y-.05,state.z);}
+     try{supported=(!Array.isArray(world.gateRoad?.parts)&&typeof world.gateRoad?.queryParts!=='function'&&!gateClear(state.x,state.y-.05,state.z))||!structureClear(state.x,state.y-.05,state.z)||editBlocks(state.x,state.y-.05,state.z);}
      catch(error){
       if(!error.collisionUnavailable)throw error;
       // Retain temporary support until the authoritative query returns.
