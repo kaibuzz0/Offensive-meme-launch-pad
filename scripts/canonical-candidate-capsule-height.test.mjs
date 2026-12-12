@@ -20,8 +20,22 @@ test('airborne structural query uses actual feet, not raised terrain ahead', () 
   assert.equal(controller.snapshot().grounded, false, 'jump should put player airborne');
   checked.length = 0; // Exclude grounded structural queries made during takeoff.
   controller.tick({ right: 1 }, 0.05);
-  assert.ok(checked.some(p => p.x >= 0.73), 'sweep should query the raised terrain boundary');
-  assert.ok(checked.every(p => Math.abs(p.y - airborneFeet) < 1e-9), 'airborne collision must query at current feet height');
+  const final = controller.snapshot();
+  const verticalStart = checked.findIndex(p => p.y > airborneFeet + 1e-9);
+  assert.ok(verticalStart > 0, 'horizontal queries must precede a nonempty ascent sweep');
+  const horizontal = checked.slice(0, verticalStart);
+  const vertical = checked.slice(verticalStart);
+  assert.ok(horizontal.some(p => p.x >= 0.73), 'sweep should query the raised terrain boundary');
+  assert.ok(horizontal.every(p => Math.abs(p.y - airborneFeet) < 1e-9), 'airborne horizontal collision must query at current feet height');
+  assert.ok(Math.abs(final.x - 1.15) < 1e-9, 'clear horizontal movement must reach its destination');
+  assert.ok(final.y > airborneFeet && !final.grounded, 'clear ascent must remain airborne');
+  let previous = airborneFeet;
+  for (const p of vertical) {
+    assert.ok(Math.abs(p.x - final.x) < 1e-9, 'vertical sweep must use final horizontal position');
+    assert.ok(p.y > previous && p.y - previous <= 0.05 + 1e-9, 'ascent samples must be ordered and bounded');
+    previous = p.y;
+  }
+  assert.ok(Math.abs(previous - final.y) < 1e-9, 'vertical sweep must reach final feet height');
 });
 
 test('grounded structural query uses stepped-up feet height', () => {
