@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.4 — RECEIPT RECONCILIATION + EXECUTABLE DELIVERY",
-  "revision": 160,
+  "revision": 161,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.4 migration",
   "next": "Execute concrete lane steps; current main 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; sandbox prior release archived and next ticket reserved. Graphics Canvas capture first, physics first failing regression, world dedicated browser cue test, sandbox CREATE_BRANCH. QA select actual actionable microstep with lease. No feature acceptance weakened.",
@@ -807,8 +807,8 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-002",
       "goal": "Make construction availability accurately reflect unreadable, malformed, future-version or occupied seed-scoped storage; preserve all records, no new save schema.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
+      "stage": "MERGE",
+      "step": "MERGE",
       "base": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
       "branch": "automation/v4-sandbox-002",
       "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
@@ -817,10 +817,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-12T13:50:54.261Z"
-      },
+      "lease": null,
       "evidence": [
         "Prior ticket #268 verified merged and deployed at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622. Current source shows refresh() sets saved=null on malformed or unreadable records, canPlace() then may return true, place() rejects non-null stored key or read exception. Source-verified mismatch; candidate correction not tested.",
         "{\"sha\":\"0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622\",\"branch\":\"automation/v4-sandbox-002\",\"result\":{\"branch\":\"automation/v4-sandbox-002\"}}",
@@ -829,7 +826,8 @@
         "{\"action\":\"PATCH_TEST_RECONCILE\",\"commit\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"blob\":\"e31ecf14d7668fccf348ced2b32e56a5e230742f\",\"readback\":\"PASS\",\"additions\":29,\"removals\":0,\"local\":\"NOT_RUN\"}",
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/271\"},\"error\":null}",
         "{\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"All listed job steps success; regression, static, benchmark, World V1 mobile Chromium, 132-biome persistence, offline Solo.\"}",
-        "{\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":false,\"mergeable\":true}"
+        "{\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":false,\"mergeable\":true}",
+        "{\"action\":\"ENQUEUE\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable.\"}"
       ],
       "checks": {
         "source": "PASS",
@@ -842,7 +840,7 @@
         "screenshots": "NOT_RUN",
         "ready": "PASS"
       },
-      "next": "ENQUEUE: recheck exact-head CI and enqueue under both leases.",
+      "next": "MERGE: await serial integration turn; verify current base, policy, exact-head checks and both leases before guarded squash.",
       "after_branch": "PATCH_SOURCE: fetch full city-road-building.js; make canPlace fail closed unless existing build key is confirmed absent (null), including read exceptions; keep place final recheck, orphan craft protection, validSite, seed/schema, and existing records unchanged. Avoid adding unbounded reads; choose existing refresh-read result if reliable, or guarded explicit read. Commit scoped candidate; next PATCH_TEST.",
       "acceptance": "Malformed/future/mismatched existing record and storage read exception => canPlace false and place false, no overwrite; absent record + valid supplies/position/site still place and reload, stale-tab final recheck retained. Tests must cover valid case and each failure. Exact-head regular/offline acceptance and post-merge release required.",
       "microsteps": [
@@ -1083,15 +1081,12 @@
         ],
         "regular": "PASS",
         "offline": "PASS",
-        "verified": "All listed job steps success; regression, static, benchmark, World V1 mobile Chromium, 132-biome persistence, offline Solo."
+        "verified": "Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable."
       }
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Sandbox Combat",
-      "expires_at": "2026-12-12T13:50:54.261Z"
-    },
+    "lease": null,
     "active": null,
     "queue": [
       {
@@ -1136,6 +1131,46 @@
           "regular": "PASS",
           "offline": "PASS",
           "verified": "Exact-head workflow jobs and committed cue assertion inspected"
+        },
+        "step": "MERGE"
+      },
+      {
+        "lane": "sandbox",
+        "ticket": "MC-V4-SANDBOX-002",
+        "pr": 271,
+        "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+        "paths": [
+          "city-road-building.js",
+          "scripts/city-road-building.test.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "branch": "PASS",
+          "ci": "PASS",
+          "release": "NOT_RUN",
+          "regular": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "ready": "PASS"
+        },
+        "ci_receipt": {
+          "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+          "runs": [
+            {
+              "id": 48927597980,
+              "job": 150481771872,
+              "conclusion": "success"
+            },
+            {
+              "id": 48927597721,
+              "job": 150481771404,
+              "conclusion": "success"
+            }
+          ],
+          "regular": "PASS",
+          "offline": "PASS",
+          "verified": "Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable."
         },
         "step": "MERGE"
       }
