@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.4 — RECEIPT RECONCILIATION + EXECUTABLE DELIVERY",
-  "revision": 163,
+  "revision": 164,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.4 migration",
   "next": "Execute concrete lane steps; current main 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622; sandbox prior release archived and next ticket reserved. Graphics Canvas capture first, physics first failing regression, world dedicated browser cue test, sandbox CREATE_BRANCH. QA select actual actionable microstep with lease. No feature acceptance weakened.",
@@ -715,7 +715,10 @@
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Living World",
+        "expires_at": "2026-12-12T15:34:30.602Z"
+      },
       "evidence": [
         "Current city-terrain-mode.js has Fortress Road population/status and existing supplies interactions; lodge keeper has stable identity in voxel world. Existing route test located.",
         "V4.1 audit: no reserved branch, commits, active leases or new PRs existed at revision 46; explicit branch microstep first. No source edits made.",
@@ -1090,7 +1093,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "Living World",
+      "expires_at": "2026-12-12T15:34:30.602Z"
+    },
     "active": null,
     "queue": [
       {
