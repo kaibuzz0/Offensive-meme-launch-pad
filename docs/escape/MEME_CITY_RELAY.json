@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 186,
+  "revision": 187,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
   "lease": null,
-  "base": "b972d129f03d5baa493f087211485f1abd351b5a",
+  "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
   "lanes": {
     "graphics": {
       "ticket": "MC-RELAY-004",
@@ -964,8 +964,8 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-002",
       "goal": "Make construction availability accurately reflect unreadable, malformed, future-version or occupied seed-scoped storage; preserve all records, no new save schema.",
-      "stage": "RELEASE_VERIFY",
-      "step": "RELEASE_VERIFY",
+      "stage": "NEXT_TICKET",
+      "step": "NEXT_TICKET",
       "base": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
       "branch": "automation/v4-sandbox-002",
       "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
@@ -974,10 +974,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA",
-        "expires_at": "2026-12-13T01:29:46.765Z"
-      },
+      "lease": null,
       "evidence": [
         "Prior ticket #268 verified merged and deployed at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622. Current source shows refresh() sets saved=null on malformed or unreadable records, canPlace() then may return true, place() rejects non-null stored key or read exception. Source-verified mismatch; candidate correction not tested.",
         "{\"sha\":\"0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622\",\"branch\":\"automation/v4-sandbox-002\",\"result\":{\"branch\":\"automation/v4-sandbox-002\"}}",
@@ -989,13 +986,14 @@
         "{\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":false,\"mergeable\":true}",
         "{\"action\":\"ENQUEUE\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable.\"}",
         "V4.5 verified #271 is non-draft and mergeable, actual head 1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2. Actual PR base reported 46113eda4f19446967c5055123920a4ee7a089d3, original branch base 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622 preserved. Intervening main paths are physics/world/browser tests, disjoint from construction paths; interface compatibility still must be freshly checked before merge.",
-        "{\"worker\":\"Engine QA\",\"receipt\":{\"sha\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\"},\"error\":null,\"ci\":[48927597980,48927597721],\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\"}"
+        "{\"worker\":\"Engine QA\",\"receipt\":{\"sha\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\"},\"error\":null,\"ci\":[48927597980,48927597721],\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\"}",
+        "{\"sha\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"screenshots\":\"NOT_RUN\",\"runs\":[{\"id\":49045833464,\"job\":150862906749,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":49045833563,\"job\":150862907255,\"conclusion\":\"success\",\"chromium\":\"success\"}]}"
       ],
       "checks": {
         "source": "PASS",
         "branch": "PASS",
         "ci": "PASS",
-        "release": "NOT_RUN",
+        "release": "PASS",
         "regular": "PASS",
         "offline": "PASS",
         "physicalAndroid": "NOT_RUN",
@@ -1003,7 +1001,7 @@
         "ready": "PASS",
         "merge": "PASS"
       },
-      "next": "RELEASE_VERIFY: verify exact merge SHA Pages and offline Solo push jobs before next merge.",
+      "next": "NEXT_TICKET: reserve next nonoverlapping construction or crafting improvement from current main.",
       "after_branch": "PATCH_SOURCE: fetch full city-road-building.js; make canPlace fail closed unless existing build key is confirmed absent (null), including read exceptions; keep place final recheck, orphan craft protection, validSite, seed/schema, and existing records unchanged. Avoid adding unbounded reads; choose existing refresh-read result if reliable, or guarded explicit read. Commit scoped candidate; next PATCH_TEST.",
       "acceptance": "Malformed/future/mismatched existing record and storage read exception => canPlace false and place false, no overwrite; absent record + valid supplies/position/site still place and reload, stale-tab final recheck retained. Tests must cover valid case and each failure. Exact-head regular/offline acceptance and post-merge release required.",
       "microsteps": [
@@ -1207,6 +1205,152 @@
             ]
           },
           "disposition": "Merged PR #268; release verified; physical Android and screenshots NOT_RUN"
+        },
+        {
+          "ticket": "MC-V4-SANDBOX-002",
+          "goal": "Make construction availability accurately reflect unreadable, malformed, future-version or occupied seed-scoped storage; preserve all records, no new save schema.",
+          "stage": "COMPLETE",
+          "step": "COMPLETE",
+          "base": "0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622",
+          "branch": "automation/v4-sandbox-002",
+          "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+          "pr": 271,
+          "paths": [
+            "city-road-building.js",
+            "scripts/city-road-building.test.mjs"
+          ],
+          "lease": null,
+          "evidence": [
+            "Prior ticket #268 verified merged and deployed at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622. Current source shows refresh() sets saved=null on malformed or unreadable records, canPlace() then may return true, place() rejects non-null stored key or read exception. Source-verified mismatch; candidate correction not tested.",
+            "{\"sha\":\"0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622\",\"branch\":\"automation/v4-sandbox-002\",\"result\":{\"branch\":\"automation/v4-sandbox-002\"}}",
+            "{\"action\":\"PATCH_SOURCE\",\"commit\":\"9ead820b661c872540791bdf7baeeaf45804b873\",\"blob\":\"d9609f32e0b3b5a5c3e4d787372ec8a24d730f8e\",\"added\":2,\"removed\":0,\"verification\":\"source readback PASS\",\"tests\":\"NOT_RUN\"}",
+            "PATCH_TEST failure: ReferenceError: TextEncoder is not defined",
+            "{\"action\":\"PATCH_TEST_RECONCILE\",\"commit\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"blob\":\"e31ecf14d7668fccf348ced2b32e56a5e230742f\",\"readback\":\"PASS\",\"additions\":29,\"removals\":0,\"local\":\"NOT_RUN\"}",
+            "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/271\"},\"error\":null}",
+            "{\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"All listed job steps success; regression, static, benchmark, World V1 mobile Chromium, 132-biome persistence, offline Solo.\"}",
+            "{\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"draft\":false,\"mergeable\":true}",
+            "{\"action\":\"ENQUEUE\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"runs\":[{\"id\":48927597980,\"job\":150481771872,\"conclusion\":\"success\"},{\"id\":48927597721,\"job\":150481771404,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable.\"}",
+            "V4.5 verified #271 is non-draft and mergeable, actual head 1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2. Actual PR base reported 46113eda4f19446967c5055123920a4ee7a089d3, original branch base 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622 preserved. Intervening main paths are physics/world/browser tests, disjoint from construction paths; interface compatibility still must be freshly checked before merge.",
+            "{\"worker\":\"Engine QA\",\"receipt\":{\"sha\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"pr\":271,\"head\":\"1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\"},\"error\":null,\"ci\":[48927597980,48927597721],\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\"}",
+            "{\"sha\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"screenshots\":\"NOT_RUN\",\"runs\":[{\"id\":49045833464,\"job\":150862906749,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":49045833563,\"job\":150862907255,\"conclusion\":\"success\",\"chromium\":\"success\"}]}"
+          ],
+          "checks": {
+            "source": "PASS",
+            "branch": "PASS",
+            "ci": "PASS",
+            "release": "PASS",
+            "regular": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "ready": "PASS",
+            "merge": "PASS"
+          },
+          "next": "COMPLETE: verified production release.",
+          "after_branch": "PATCH_SOURCE: fetch full city-road-building.js; make canPlace fail closed unless existing build key is confirmed absent (null), including read exceptions; keep place final recheck, orphan craft protection, validSite, seed/schema, and existing records unchanged. Avoid adding unbounded reads; choose existing refresh-read result if reliable, or guarded explicit read. Commit scoped candidate; next PATCH_TEST.",
+          "acceptance": "Malformed/future/mismatched existing record and storage read exception => canPlace false and place false, no overwrite; absent record + valid supplies/position/site still place and reload, stale-tab final recheck retained. Tests must cover valid case and each failure. Exact-head regular/offline acceptance and post-merge release required.",
+          "microsteps": [
+            "CREATE_BRANCH",
+            "SCOPE_READ",
+            "PATCH_SOURCE",
+            "PATCH_TEST",
+            "CI_CONFIG",
+            "OPEN_DRAFT_PR",
+            "CI_REVIEW",
+            "READY_PR",
+            "ENQUEUE",
+            "MERGE",
+            "RELEASE_VERIFY",
+            "NEXT_TICKET"
+          ],
+          "queue": [
+            "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
+          ],
+          "test_receipt": {
+            "commit": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+            "blob": "e31ecf14d7668fccf348ced2b32e56a5e230742f",
+            "readback": "PASS",
+            "additions": 29,
+            "removals": 0,
+            "local": "NOT_RUN"
+          },
+          "pr_receipt": {
+            "number": 271,
+            "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+            "draft": false,
+            "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/271",
+            "pr": 271,
+            "mergeable": true
+          },
+          "ci_receipt": {
+            "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+            "runs": [
+              {
+                "id": 48927597980,
+                "job": 150481771872,
+                "conclusion": "success"
+              },
+              {
+                "id": 48927597721,
+                "job": 150481771404,
+                "conclusion": "success"
+              }
+            ],
+            "regular": "PASS",
+            "offline": "PASS",
+            "verified": "Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable."
+          },
+          "merge_receipt": {
+            "sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
+            "pr": 271,
+            "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+            "base": "b972d129f03d5baa493f087211485f1abd351b5a"
+          },
+          "release_receipt": {
+            "sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "runs": [
+              {
+                "id": 49045833464,
+                "job": 150862906749,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 49045833563,
+                "job": 150862907255,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          },
+          "merge_sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
+          "release": {
+            "sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "screenshots": "NOT_RUN",
+            "runs": [
+              {
+                "id": 49045833464,
+                "job": 150862906749,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 49045833563,
+                "job": 150862907255,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ]
+          }
         }
       ],
       "queue": [
@@ -1251,96 +1395,35 @@
         "pr": 271,
         "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
         "base": "b972d129f03d5baa493f087211485f1abd351b5a"
+      },
+      "release_receipt": {
+        "sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
+        "pages": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "screenshots": "NOT_RUN",
+        "runs": [
+          {
+            "id": 49045833464,
+            "job": 150862906749,
+            "conclusion": "success",
+            "deploy": "success",
+            "chromium": "success"
+          },
+          {
+            "id": 49045833563,
+            "job": 150862907255,
+            "conclusion": "success",
+            "chromium": "success"
+          }
+        ]
       }
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine QA",
-      "expires_at": "2026-12-13T01:29:46.765Z"
-    },
-    "active": {
-      "lane": "sandbox",
-      "ticket": "MC-V4-SANDBOX-002",
-      "pr": 271,
-      "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
-      "paths": [
-        "city-road-building.js",
-        "scripts/city-road-building.test.mjs"
-      ],
-      "checks": {
-        "source": "PASS",
-        "branch": "PASS",
-        "ci": "PASS",
-        "release": "NOT_RUN",
-        "regular": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN",
-        "ready": "PASS"
-      },
-      "ci_receipt": {
-        "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
-        "runs": [
-          {
-            "id": 48927597980,
-            "job": 150481771872,
-            "conclusion": "success"
-          },
-          {
-            "id": 48927597721,
-            "job": 150481771404,
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS",
-        "verified": "Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable."
-      },
-      "step": "RELEASE_VERIFY",
-      "merge_sha": "44356b90145cd8d6c61203e8712b60618a7054e5"
-    },
+    "lease": null,
+    "active": null,
     "queue": [
-      {
-        "lane": "sandbox",
-        "ticket": "MC-V4-SANDBOX-002",
-        "pr": 271,
-        "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
-        "paths": [
-          "city-road-building.js",
-          "scripts/city-road-building.test.mjs"
-        ],
-        "checks": {
-          "source": "PASS",
-          "branch": "PASS",
-          "ci": "PASS",
-          "release": "NOT_RUN",
-          "regular": "PASS",
-          "offline": "PASS",
-          "physicalAndroid": "NOT_RUN",
-          "screenshots": "NOT_RUN",
-          "ready": "PASS"
-        },
-        "ci_receipt": {
-          "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
-          "runs": [
-            {
-              "id": 48927597980,
-              "job": 150481771872,
-              "conclusion": "success"
-            },
-            {
-              "id": 48927597721,
-              "job": 150481771404,
-              "conclusion": "success"
-            }
-          ],
-          "regular": "PASS",
-          "offline": "PASS",
-          "verified": "Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable."
-        },
-        "step": "MERGE"
-      },
       {
         "lane": "physics",
         "ticket": "MC-V4-PHYS-002",
@@ -1391,22 +1474,22 @@
       }
     ],
     "release": {
-      "sha": "b972d129f03d5baa493f087211485f1abd351b5a",
+      "sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
       "pages": "PASS",
       "offline": "PASS",
       "physicalAndroid": "NOT_RUN",
       "screenshots": "NOT_RUN",
       "runs": [
         {
-          "id": 48991943114,
-          "job": 150688288714,
+          "id": 49045833464,
+          "job": 150862906749,
           "conclusion": "success",
           "deploy": "success",
           "chromium": "success"
         },
         {
-          "id": 48991943127,
-          "job": 150688288709,
+          "id": 49045833563,
+          "job": 150862907255,
           "conclusion": "success",
           "chromium": "success"
         }
@@ -1611,6 +1694,70 @@
             }
           ]
         }
+      },
+      {
+        "lane": "sandbox",
+        "ticket": "MC-V4-SANDBOX-002",
+        "pr": 271,
+        "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+        "paths": [
+          "city-road-building.js",
+          "scripts/city-road-building.test.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "branch": "PASS",
+          "ci": "PASS",
+          "release": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "ready": "PASS",
+          "merge": "PASS"
+        },
+        "ci_receipt": {
+          "head": "1547a9a7d24a7c09c3dcbeca1d70e62ea5ede9d2",
+          "runs": [
+            {
+              "id": 48927597980,
+              "job": 150481771872,
+              "conclusion": "success"
+            },
+            {
+              "id": 48927597721,
+              "job": 150481771404,
+              "conclusion": "success"
+            }
+          ],
+          "regular": "PASS",
+          "offline": "PASS",
+          "verified": "Fresh exact-head workflows and all listed job steps successful; PR open, non-draft, mergeable."
+        },
+        "step": "RELEASE_VERIFY",
+        "merge_sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
+        "release": {
+          "sha": "44356b90145cd8d6c61203e8712b60618a7054e5",
+          "pages": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "runs": [
+            {
+              "id": 49045833464,
+              "job": 150862906749,
+              "conclusion": "success",
+              "deploy": "success",
+              "chromium": "success"
+            },
+            {
+              "id": 49045833563,
+              "job": 150862907255,
+              "conclusion": "success",
+              "chromium": "success"
+            }
+          ]
+        }
       }
     ],
     "policy_receipt": {
@@ -1628,18 +1775,19 @@
   },
   "metrics": {
     "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-    "feature_prs_merged": 3,
-    "feature_packages_accepted": 3,
+    "feature_prs_merged": 4,
+    "feature_packages_accepted": 4,
     "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota.",
-    "reconciled_at_revision": 167,
+    "reconciled_at_revision": 187,
     "reconciliation": {
       "source": "Verified merge receipts and exact merge-SHA Pages/offline jobs",
       "prs": [
         268,
         269,
-        270
+        270,
+        271
       ],
-      "merge_sha": "b972d129f03d5baa493f087211485f1abd351b5a"
+      "merge_sha": "44356b90145cd8d6c61203e8712b60618a7054e5"
     },
     "last_audit_code": {
       "added_line_bytes": 13460,
