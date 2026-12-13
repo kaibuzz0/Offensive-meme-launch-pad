@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 238,
+  "revision": 239,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -854,10 +854,7 @@
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World/2026-12-13T21:35Z",
-        "expires_at": "2026-12-13T21:39:05.751Z"
-      },
+      "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
@@ -868,7 +865,8 @@
         "{\"draft_pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"ci\":\"NOT_RUN\"}",
         "V4.6 verified exact-head regular/offline jobs, all steps success; job 151032151625 logs 1274 pass, 0 fail, 3 TODO and PASS rendered lodge keeper HUD near/far. Inspected exact-head browser source: real keyboard, touch TALK, expiry and unchanged durable storage assertions execute inside successful browser step. Physical Android NOT_RUN.",
         "{\"pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"draft\":false,\"verified_at\":\"2026-12-13T16:37:12.641Z\"}",
-        "V4.7 reverified exact-head #274 is open non-draft mergeable and both workflows/jobs pass after promotion. Keeper-specific acceptance retained from V4.6. Queue admission committed under world and integration leases; merge still pending."
+        "V4.7 reverified exact-head #274 is open non-draft mergeable and both workflows/jobs pass after promotion. Keeper-specific acceptance retained from V4.6. Queue admission committed under world and integration leases; merge still pending.",
+        "{\"blocker\":\"Error: fresh merge guard failed\"}"
       ],
       "checks": {
         "source": "PASS",
@@ -1654,10 +1652,7 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Living World/2026-12-13T21:35Z",
-      "expires_at": "2026-12-13T21:39:05.751Z"
-    },
+    "lease": null,
     "active": null,
     "queue": [
       {
