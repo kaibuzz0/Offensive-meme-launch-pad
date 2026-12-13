@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 218,
+  "revision": 219,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -870,29 +870,27 @@
     "world": {
       "ticket": "MC-V4-WORLD-002",
       "goal": "Extend populated lodge interaction with a read-only keeper greeting through the existing USE action when nearby, without altering economy, saves or existing gate/supply priority.",
-      "stage": "OPEN_DRAFT_PR",
-      "step": "OPEN_DRAFT_PR",
-      "next": "OPEN_DRAFT_PR: create scoped draft for exact-head regular and offline browser CI.",
+      "stage": "CI_REVIEW",
+      "step": "CI_REVIEW",
+      "next": "CI_REVIEW: verify exact-head regular and offline workflow jobs and keeper browser acceptance.",
       "branch": "automation/v4-world-002",
       "base": "b972d129f03d5baa493f087211485f1abd351b5a",
       "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
-      "pr": null,
+      "pr": 274,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World",
-        "expires_at": "2026-12-13T10:36:24.834Z"
-      },
+      "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
         "V4.5 source inspected: cityLodgeKeeperCue at line 6 uses canonical normalized seed and range; interactRoad at 353 selects gate or supplies; mobile USE setup at 399–403 and gating at 584–586; HUD status at 608–610; desktop E at 652–655. Preserve existing guards and use current actual runtime; this is a scoped implementation assignment, not proof of behavior.",
         "{\"receipt\":{\"commit_sha\":\"4bd8df016be0f9b1d2fe19ec259e33ffefa18fa0\",\"content_sha\":\"ed25c6d0d1539e1a6da6b294a732afb51373b47a\",\"path\":\"city-terrain-mode.js\",\"net_runtime_bytes\":879,\"local\":\"NOT_RUN\",\"verified\":true},\"error\":null}",
         "{\"receipt\":{\"commit_sha\":\"5904c2468fd21fea8ff56d0f8147c34d8873714f\",\"content_sha\":\"690a31c2d2745098face0762b2d66bc49d8745ea\",\"path\":\"scripts/city-lodge-trader-route.test.mjs\",\"added_test_bytes\":1739,\"verified\":true,\"local\":\"NOT_RUN\"},\"error\":null}",
-        "{\"receipt\":{\"commit_sha\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"content_sha\":\"e77f424b8251f6625adebeb530d2d46a3c621b20\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"added_test_bytes\":1942,\"added_test_lines\":24,\"local\":\"NOT_RUN\",\"verified\":true,\"diff\":[{\"filename\":\"scripts/city-terrain-browser-smoke.mjs\",\"status\":\"modified\",\"additions\":24,\"deletions\":0,\"changes\":24,\"previous_filename\":null}]},\"error\":null}"
+        "{\"receipt\":{\"commit_sha\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"content_sha\":\"e77f424b8251f6625adebeb530d2d46a3c621b20\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"added_test_bytes\":1942,\"added_test_lines\":24,\"local\":\"NOT_RUN\",\"verified\":true,\"diff\":[{\"filename\":\"scripts/city-terrain-browser-smoke.mjs\",\"status\":\"modified\",\"additions\":24,\"deletions\":0,\"changes\":24,\"previous_filename\":null}]},\"error\":null}",
+        "{\"draft_pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"ci\":\"NOT_RUN\"}"
       ],
       "checks": {
         "source": "PASS",
@@ -1119,6 +1117,10 @@
             "previous_filename": null
           }
         ]
+      },
+      "pr_receipt": {
+        "number": 274,
+        "head_sha": "0230082175ceb36e661cd950b65c0461ff04dcf4"
       }
     },
     "sandbox": {
