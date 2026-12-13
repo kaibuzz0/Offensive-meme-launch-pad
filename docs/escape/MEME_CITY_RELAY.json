@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 222,
+  "revision": 223,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -1140,8 +1140,8 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-003",
       "goal": "Keep workbench visible when only torch storage is temporarily unreadable; fail closed for crafting without permanently invalidating a valid bench.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
       "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
       "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
       "pr": 273,
@@ -1150,10 +1150,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA",
-        "expires_at": "2026-12-13T11:24:06.932Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -1512,7 +1509,8 @@
         "{\"action\":\"PATCH_SOURCE\",\"receipt\":{\"commit\":\"113f02a2b40ab4f7b427d680cfcee9e70a4063ac\",\"blob\":\"3a7b0277d6510a3ced5554601d3a2eb4f8fabf59\",\"readback\":\"PASS\",\"additions\":4,\"removals\":2,\"added_bytes\":287,\"removed_bytes\":194,\"local\":\"NOT_RUN\"},\"error\":null}",
         "{\"commit_sha\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"content_sha\":\"78d98efbd61f150de4b87059c488cb77a095bb0c\",\"test_added_bytes\":1200,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":273,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273\",\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"draft\":true},\"error\":null}",
-        "{\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"runs\":[{\"id\":49088688904,\"job\":151000016175,\"conclusion\":\"success\"},{\"id\":49088688893,\"job\":151000016257,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"All exact-head job steps successful; PR #273 open draft; regression, static, benchmark, World V1 and 132-biome Chromium, offline Solo.\"}"
+        "{\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"runs\":[{\"id\":49088688904,\"job\":151000016175,\"conclusion\":\"success\"},{\"id\":49088688893,\"job\":151000016257,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"All exact-head job steps successful; PR #273 open draft; regression, static, benchmark, World V1 and 132-biome Chromium, offline Solo.\"}",
+        "{\"action\":\"READY_PR\",\"receipt\":{\"pr\":273,\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273\"},\"error\":null}"
       ],
       "checks": {
         "source": "PASS",
@@ -1522,10 +1520,11 @@
         "release": "NOT_RUN",
         "branch": "PASS",
         "regular": "PASS",
-        "offline": "PASS"
+        "offline": "PASS",
+        "ready": "PASS"
       },
       "acceptance": "Valid bench remains visible during craft-key read exception, crafted false and craftTorch false; after recovery existing torch is recognized or absent torch can be crafted once. Invalid/replaced bench still fails closed; preserve all records and seed isolation.",
-      "next": "READY_PR: mark PR #273 ready after exact-head regular and offline acceptance; verify readiness before enqueue.",
+      "next": "ENQUEUE: verify current exact-head CI and non-draft PR #273, then enqueue under both leases.",
       "after_branch": "PATCH_SOURCE: separate craft-key read exception handling in refresh() from build record validation; keep saved and observedBench intact on craft-only read error, crafted false; retain craftTorch final read guard. Then PATCH_TEST.",
       "branch_receipt": {
         "branch": "automation/v4-sandbox-003",
@@ -1574,14 +1573,17 @@
         "offline": "PASS",
         "verified": "All exact-head job steps successful; PR #273 open draft; regression, static, benchmark, World V1 and 132-biome Chromium, offline Solo."
       },
-      "last_task": "Engine QA"
+      "last_task": "Engine QA",
+      "ready_receipt": {
+        "pr": 273,
+        "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
+        "draft": false,
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273"
+      }
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine QA",
-      "expires_at": "2026-12-13T11:24:06.932Z"
-    },
+    "lease": null,
     "active": null,
     "queue": [],
     "deferred": [
