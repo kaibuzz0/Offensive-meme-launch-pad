@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 213,
+  "revision": 214,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -1115,20 +1115,17 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-003",
       "goal": "Keep workbench visible when only torch storage is temporarily unreadable; fail closed for crafting without permanently invalidating a valid bench.",
-      "stage": "OPEN_DRAFT_PR",
-      "step": "OPEN_DRAFT_PR",
+      "stage": "CI_REVIEW",
+      "step": "CI_REVIEW",
       "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
       "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
-      "pr": null,
+      "pr": 273,
       "branch": "automation/v4-sandbox-003",
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-13T08:47:07.897Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -1485,7 +1482,8 @@
         "Main source refresh() combines bench and craft reads in one try/catch; a craft-key read exception clears saved and permanently invalidates observedBench despite valid build record. Separate craft read failure from bench validation; no storage writes or schema changes. Open PRs #272 #267 #264 and other lane reservations disjoint. #272 currently reports mergeable=false; isolated sandbox work can proceed.",
         "{\"receipt\":{\"branch\":\"automation/v4-sandbox-003\",\"base\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"head\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"verification\":\"branch metadata exact SHA\"},\"error\":null}",
         "{\"action\":\"PATCH_SOURCE\",\"receipt\":{\"commit\":\"113f02a2b40ab4f7b427d680cfcee9e70a4063ac\",\"blob\":\"3a7b0277d6510a3ced5554601d3a2eb4f8fabf59\",\"readback\":\"PASS\",\"additions\":4,\"removals\":2,\"added_bytes\":287,\"removed_bytes\":194,\"local\":\"NOT_RUN\"},\"error\":null}",
-        "{\"commit_sha\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"content_sha\":\"78d98efbd61f150de4b87059c488cb77a095bb0c\",\"test_added_bytes\":1200,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}"
+        "{\"commit_sha\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"content_sha\":\"78d98efbd61f150de4b87059c488cb77a095bb0c\",\"test_added_bytes\":1200,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
+        "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":273,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273\",\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"draft\":true},\"error\":null}"
       ],
       "checks": {
         "source": "PASS",
@@ -1496,7 +1494,7 @@
         "branch": "PASS"
       },
       "acceptance": "Valid bench remains visible during craft-key read exception, crafted false and craftTorch false; after recovery existing torch is recognized or absent torch can be crafted once. Invalid/replaced bench still fails closed; preserve all records and seed isolation.",
-      "next": "OPEN_DRAFT_PR: open scoped sandbox draft for exact-head regular and offline CI.",
+      "next": "CI_REVIEW: verify exact-head regular and offline workflows and all required job steps.",
       "after_branch": "PATCH_SOURCE: separate craft-key read exception handling in refresh() from build record validation; keep saved and observedBench intact on craft-only read error, crafted false; retain craftTorch final read guard. Then PATCH_TEST.",
       "branch_receipt": {
         "branch": "automation/v4-sandbox-003",
@@ -1520,6 +1518,12 @@
         "test_added_bytes": 1200,
         "local": "NOT_RUN",
         "readback": "PASS"
+      },
+      "pr_receipt": {
+        "number": 273,
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273",
+        "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
+        "draft": true
       }
     }
   },
