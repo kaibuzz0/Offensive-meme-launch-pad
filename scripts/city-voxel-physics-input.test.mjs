@@ -55,3 +55,42 @@ test('callback-only gate obstruction blocks vertical jump ascent',()=>{
   assert.ok(pose.y<threshold,'jump must not enter callback-only obstruction');
  }
 });
+
+test('callback-only gate supports descent and releases the player when removed',()=>{
+ const control=root.CityVoxelPhysics.createController(world,{x:0,z:0});
+ const floor=control.snapshot().y;
+ const threshold=floor+0.3;
+ let enabled=false;
+ const player=root.CityVoxelPhysics.createController({...world,gateRoad:{
+  obstructs:(_x,y)=>enabled&&y<threshold
+ }},{x:0,z:0});
+ const dt=1/60;
+ let pose;
+ for(let i=0;i<120;i++){
+  const expected=control.tick({jump:i===0},dt);
+  pose=player.tick({jump:i===0},dt);
+  assert.equal(pose.y,expected.y);
+  if(pose.y>threshold+.1){enabled=true;break;}
+ }
+ assert.ok(enabled,'unobstructed ascent reaches above support');
+ for(let i=0;i<240;i++){
+  pose=player.tick({},dt);
+  control.tick({},dt);
+  assert.ok(pose.y>=threshold,'descending capsule must not penetrate support');
+  if(pose.grounded)break;
+ }
+ assert.ok(pose.grounded,'descent lands on callback support');
+ assert.ok(pose.y<=threshold+.05+1e-9,'landing remains within sweep tolerance');
+ const landedY=pose.y;
+ for(let i=0;i<30;i++){
+  pose=player.tick({},dt);
+  assert.equal(pose.grounded,true);
+  assert.equal(pose.y,landedY);
+  control.tick({},dt);
+ }
+ assert.equal(control.snapshot().y,floor,'unobstructed control returns to terrain');
+ enabled=false;
+ for(let i=0;i<120;i++)pose=player.tick({},dt);
+ assert.equal(pose.y,floor,'removing support resumes gravity to terrain');
+ assert.equal(pose.grounded,true);
+});
