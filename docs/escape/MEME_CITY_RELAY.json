@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 223,
+  "revision": 224,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -1150,7 +1150,10 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "V4.6 configuration migration",
+        "expires_at": "2026-12-13T12:59:50.665Z"
+      },
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -1583,7 +1586,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "V4.6 configuration migration",
+      "expires_at": "2026-12-13T12:59:50.665Z"
+    },
     "active": null,
     "queue": [],
     "deferred": [
