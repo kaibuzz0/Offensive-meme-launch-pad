@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "protocol": "ESCAPE V11.1 RELAY V4.6 — RECEIPT RECOVERY + FEATURE DELIVERY",
-  "revision": 234,
+  "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
+  "revision": 235,
   "mode": "parallel_feature_lanes_serial_integration",
-  "last_task": "user-authorized V4.6 configuration update",
-  "next": "First eligible #273 guarded merge; world #274 READY_PR; physics draft; graphics deterministic aim then actual cyan-pixel verification. Preserve all acceptance gates and history.",
+  "last_task": "user-authorized V4.7 configuration update",
+  "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
   "lease": null,
   "base": "1de18616fd4ec4824171c8132ce0d6aecd122407",
   "lanes": {
@@ -23,10 +23,7 @@
         "scripts/city-offline-browser-acceptance.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "V4.7 configuration migration",
-        "expires_at": "2026-12-13T17:24:06.788Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -46,7 +43,8 @@
         "{\"baseline_capture\":{\"commit_sha\":\"140ccebe8950e7a0db88722468412d6719b46df5\",\"content_sha\":\"0d9f1591162c4a457df5991061d2922f3439d9b1\"},\"error\":null,\"local\":\"NOT_RUN\",\"test_added_bytes\":616}",
         "{\"artifact_retention\":{\"commit_sha\":\"3e697b546082dbe304f3c5580b21811358d7a71e\",\"content_sha\":\"e3a82ac7df15e8bec187fa609dc0635a0c85891b\"},\"error\":null,\"ci\":\"NOT_RUN\",\"test_infrastructure_added_bytes\":275}",
         "{\"pre_pickup_capture\":{\"commit_sha\":\"7be1f492360db79a8e2a35fecb9fac7db5279bea\",\"content_sha\":\"389fd57090b8eaca2616bc13cba0239420cb52a1\"},\"error\":null,\"local\":\"NOT_RUN\",\"test_added_bytes\":738}",
-        "V4.6 verified current exact-head regular/offline CI and PNG upload success. Artifact 16659154190, 342572 bytes; image contents not accessible through connector. Renderer source line 381 forward=(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)); terrain-mode passes feet y and saved yaw/pitch. Flag part at supplies.x+1.6,z+1.1,y+7, w4,h2.8,d.22. No visual acceptance yet."
+        "V4.6 verified current exact-head regular/offline CI and PNG upload success. Artifact 16659154190, 342572 bytes; image contents not accessible through connector. Renderer source line 381 forward=(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)); terrain-mode passes feet y and saved yaw/pitch. Flag part at supplies.x+1.6,z+1.1,y+7, w4,h2.8,d.22. No visual acceptance yet.",
+        "V4.7 exact source anchors verified at existing head: city-voxel-renderer.js line 19 boxes use minimum corner plus dimensions; WebGL eye player.y+world.EYE_HEIGHT line 573; Canvas eye line 642, horizon=h*.5+pitch*focal, projected part center x+w/2,z+d/2 lines 668–685; canonical flag is non-solid at crate offset +1.6/+7/+1.1 dimensions 4/2.8/.22. Existing fixture line 77, second saved pose reset lines 138–139, paired capture lines 151–156. Initial movement fixture must stay unchanged. Candidate patch not executed."
       ],
       "checks": {
         "source": "PASS",
@@ -62,7 +60,7 @@
         "physicalAndroid": "NOT_RUN",
         "ready": "NOT_RUN"
       },
-      "next": "PATCH_TEST: implement only deterministic aim for existing paired pre-pickup captures in scripts/city-offline-browser-acceptance.mjs. Use actual renderer camera origin/eye offset and verified forward convention (yaw=atan2(dx,dz), pitch=atan2(dy,hypot(dx,dz))); use canonical flag part center after verifying part-coordinate semantics, fixture/controller feet, isolated nearby unobstructed pose and same pose/angles for both renderers. Assert loaded camera yaw/pitch/position and unclaimed pickup, retain all existing tests. Commit; next PATCH_TEST implement robust screenshot-pixel cyan-region check using actual PNG data, then CI_REVIEW and actual visual acceptance. Do not claim visual PASS from archive existence. If binary inspection unavailable, report blocker and retain gate.",
+      "next": "PATCH_TEST: exact camera fixture patch only in scripts/city-offline-browser-acceptance.mjs. In fixture evaluation after const pose=physics.snapshot(), find unique canonical flag in voxel.gateRoad.parts matching x===crate.x+1.6,z===crate.z+1.1,y===crate.y+7,w===4,h===2.8,d===.22 and cyan color [.20,.85,.95]; fail if missing. Compute dx=flag.x+flag.w/2-pose.x,dz=flag.z+flag.d/2-pose.z,dy=flag.y+flag.h/2-(pose.y+voxel.EYE_HEIGHT); aimYaw=Math.atan2(dx,dz),aimPitch=Math.atan2(dy,Math.hypot(dx,dz)); assert finite, horizontal depth>1, pitch within saved clamp. Return fixture including feetY,aimYaw,aimPitch, keep original yaw=0/pitch=0 for first movement test. In second pre-pickup reset replace saved.yaw=0;saved.pitch=0 and delete saved.vertical with saved.yaw=${fixture.aimYaw};saved.pitch=${fixture.aimPitch};saved.vertical=${fixture.feetY}; preserve x/z and key reset. Extend state() with lookYaw/lookPitch/elevation from actual status dataset, assert second loaded x/z/y/yaw/pitch and unclaimed pickup before both captures, preserve existing pickup, collision, movement and reload assertions. Validate exact replacement anchors once, commit candidate, invalidate CI/visual receipts for new head. Next CI_REVIEW for actual aim test; after passing, implement cyan pixel verification (actual screenshot bytes, target region, negative control, no fake PASS).",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -300,8 +298,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-003",
       "goal": "Prevent grounded step-up through low cave roofs during canonical slope traversal.",
-      "stage": "CI_REVIEW",
-      "step": "CI_REVIEW",
+      "stage": "READY_PR",
+      "step": "READY_PR",
       "base": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
       "branch": "automation/v4-physics-003",
       "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
@@ -310,27 +308,29 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "V4.7 configuration migration",
-        "expires_at": "2026-12-13T17:24:06.788Z"
-      },
+      "lease": null,
       "evidence": [
         "Engine QA inspected main 6d3d9a818a6536d5580b25d6be44a0af64b0bfdd moveAxis: intermediate grounded lift samples check structureBlocks/editBlocks but cave ceiling is checked only at final proposedY. Candidate regression: low cave roof crossed during step-up; establish reproducible geometry before changing runtime. Open PRs #264/#267 and other lane paths disjoint. Local NOT_RUN.",
         "{\"branch\":\"automation/v4-physics-003\",\"base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"head\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"verification\":\"identical comparison\"}",
         "{\"commit_sha\":\"0cccd13c390827030b3d831dcd1c1d3cb7bb1c24\",\"content_sha\":\"0a8b1bb2a70d36fc2abcd9a4fd1c0b705e3f42f0\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"verified\":true,\"local\":\"NOT_RUN\",\"test_bytes\":751}",
         "{\"receipt\":{\"commit_sha\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"content_sha\":\"99619bffeb54a666037b42b6c781eb4babaadcdd\",\"path\":\"city-voxel-physics.js\",\"verified\":true,\"local\":\"NOT_RUN\",\"runtime_added_bytes\":109,\"runtime_deleted_bytes\":111},\"error\":null}",
         "V4.6 independently verified branch compare: two ahead, zero behind current main 6d3d9a8; only city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs changed. No open PR for this branch in retrieved list. Candidate not tested.",
-        "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/275\"},\"error\":null}"
+        "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/275\"},\"error\":null}",
+        "V4.7 independently verified PR #275 open draft mergeable, exact head and both jobs, all steps PASS. Regular log explicitly confirms grounded step-up cannot cross a covered cave roof at capsule edge (test 858), 1275 pass, 0 fail, 3 TODO. No device test."
       ],
       "checks": {
         "source": "PASS",
         "local": "NOT_RUN",
-        "ci": "NOT_RUN",
+        "ci": "PASS",
         "release": "NOT_RUN",
         "branch": "PASS",
-        "draft_pr": "PASS"
+        "draft_pr": "PASS",
+        "regular": "PASS",
+        "offline": "PASS",
+        "cave_regression": "PASS",
+        "physicalAndroid": "NOT_RUN"
       },
-      "next": "CI_REVIEW: verify exact-head regular and offline workflow jobs and regression acceptance; repair failures before readiness.",
+      "next": "READY_PR: exact-head CI already recovered for #275, 1275 pass, 0 fail, 3 TODO, named cave-roof regression PASS. Fresh metadata and job receipt validation, claim physics lease, mark ready, verify same-head non-draft, persist ENQUEUE. Use V4.7 executable readiness sequence; do not stop at read-only report.",
       "after_branch": "SCOPE_READ: establish deterministic low cave roof step-up regression or select a verified slope traversal gap; preserve fixed-step and existing cave semantics.",
       "acceptance": "Regression proves blocked invalid lift and valid unobstructed slope traversal; exact-head regular and offline CI required.",
       "history": [
@@ -819,14 +819,32 @@
         "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
         "draft": true,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/275"
+      },
+      "ci_receipt": {
+        "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
+        "runs": [
+          {
+            "id": 49126166550,
+            "job": 151118307632,
+            "conclusion": "success"
+          },
+          {
+            "id": 49126166824,
+            "job": 151118307952,
+            "conclusion": "success"
+          }
+        ],
+        "regular": "PASS",
+        "offline": "PASS",
+        "verified": "V4.7 migration: fresh exact-head workflows and all job steps successful"
       }
     },
     "world": {
       "ticket": "MC-V4-WORLD-002",
       "goal": "Extend populated lodge interaction with a read-only keeper greeting through the existing USE action when nearby, without altering economy, saves or existing gate/supply priority.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
-      "next": "ENQUEUE: verify post-ready exact-head CI and admit PR #274 under both leases.",
+      "stage": "MERGE",
+      "step": "MERGE",
+      "next": "MERGE: #274 is first queued candidate; acquire both leases after fresh policy/main/head/CI and base/interface checks. Execute ordinary expected-head squash, record merge receipt and RELEASE_VERIFY; do not wait for another worker when queue is free. If actual blocker, persist exact reason, select independent work. Existing keeper browser acceptance mandatory and verified.",
       "branch": "automation/v4-world-002",
       "base": "b972d129f03d5baa493f087211485f1abd351b5a",
       "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
@@ -836,10 +854,7 @@
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "V4.7 configuration migration",
-        "expires_at": "2026-12-13T17:24:06.788Z"
-      },
+      "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
@@ -849,7 +864,8 @@
         "{\"receipt\":{\"commit_sha\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"content_sha\":\"e77f424b8251f6625adebeb530d2d46a3c621b20\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"added_test_bytes\":1942,\"added_test_lines\":24,\"local\":\"NOT_RUN\",\"verified\":true,\"diff\":[{\"filename\":\"scripts/city-terrain-browser-smoke.mjs\",\"status\":\"modified\",\"additions\":24,\"deletions\":0,\"changes\":24,\"previous_filename\":null}]},\"error\":null}",
         "{\"draft_pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"ci\":\"NOT_RUN\"}",
         "V4.6 verified exact-head regular/offline jobs, all steps success; job 151032151625 logs 1274 pass, 0 fail, 3 TODO and PASS rendered lodge keeper HUD near/far. Inspected exact-head browser source: real keyboard, touch TALK, expiry and unchanged durable storage assertions execute inside successful browser step. Physical Android NOT_RUN.",
-        "{\"pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"draft\":false,\"verified_at\":\"2026-12-13T16:37:12.641Z\"}"
+        "{\"pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"draft\":false,\"verified_at\":\"2026-12-13T16:37:12.641Z\"}",
+        "V4.7 reverified exact-head #274 is open non-draft mergeable and both workflows/jobs pass after promotion. Keeper-specific acceptance retained from V4.6. Queue admission committed under world and integration leases; merge still pending."
       ],
       "checks": {
         "source": "PASS",
@@ -1101,7 +1117,7 @@
         ],
         "regular": "PASS",
         "offline": "PASS",
-        "verified": "Fresh exact-head GitHub workflow and individual job/step verification in V4.6 configuration session"
+        "verified": "V4.7 migration: fresh exact-head workflows and all job steps successful"
       },
       "ready_receipt": {
         "pr": 274,
@@ -1111,22 +1127,32 @@
       }
     },
     "sandbox": {
-      "ticket": "MC-V4-SANDBOX-003",
-      "goal": "Keep workbench visible when only torch storage is temporarily unreadable; fail closed for crafting without permanently invalidating a valid bench.",
-      "stage": "NEXT_TICKET",
-      "step": "NEXT_TICKET",
-      "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
-      "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
-      "pr": 273,
-      "branch": "automation/v4-sandbox-003",
+      "ticket": "MC-V4-SANDBOX-004",
+      "goal": "Accurate, read-only crafting availability feedback for the existing workbench and torch; player-facing UI integration requires explicit world-lane handoff after current PR releases.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "base": "1de18616fd4ec4824171c8132ce0d6aecd122407",
+      "branch": "automation/v4-sandbox-004",
+      "head": null,
+      "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "V4.7 configuration migration",
-        "expires_at": "2026-12-13T17:24:06.788Z"
+      "lease": null,
+      "checks": {
+        "source": "PASS",
+        "branch": "NOT_RUN",
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN",
+        "physicalAndroid": "NOT_RUN"
       },
+      "evidence": [
+        "V4.7 verified current main controller refresh(), craftTorch() and existing tests. craftTorch currently returns false for invalid bench, distance, blocked/unknown craft storage and already crafted without reporting reason. New read-only availability interface can distinguish these cases without changing write or reward contract. Reserved paths disjoint from actual open PR #264/#267/#274/#275 filenames and other lane reservations; branch search returned none. Prior #273 release archived. This is controller scope only, not yet player-visible feedback."
+      ],
+      "next": "CREATE_BRANCH: create or recover automation/v4-sandbox-004 from fresh verified main under lane lease; check actual open PR path overlap; persist branch receipt then PATCH_SOURCE. Use V4.7 execution sequence.",
+      "after_branch": "PATCH_SOURCE: add read-only craftAvailability(position) returning frozen {available:boolean,reason:string} with stable reason codes no-bench, bench-invalidated, craft-blocked, already-crafted, invalid-position, out-of-range, storage-unavailable, occupied-record, ready. Reuse refresh state and distinguish failed craft marker read from confirmed null; validate actual bench and craft record, no writes, no save schema change, no reward or craftTorch semantic weakening. Keep final craftTorch persisted recheck and stale-tab guards intact. Commit controller and next PATCH_TEST for boundary/recovery/malformed/future/occupied/invalidated/no-write and ready/actual craft consistency. Before claiming player-visible feature, coordinate with Living World for city-terrain-mode.js reservation and actual browser/HUD feedback once #274 released. Controller-only PR may deliver separately if accurately labeled, no fake UI claim.",
+      "acceptance": "Read-only status never writes or changes rewards; valid uncrafted near bench => ready; invalid/missing/replaced/blocked/future/malformed/unreadable/occupied records and invalid/outside positions fail closed; crafted status recovers after transient craft read failure; existing craft write race protection remains; regular/offline CI and actual release required. Actual UI acceptance requires coordinated runtime path and browser test.",
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -1621,155 +1647,58 @@
       ],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
-      ],
-      "microsteps": [
-        "CREATE_BRANCH",
-        "SCOPE_READ",
-        "PATCH_SOURCE",
-        "PATCH_TEST",
-        "CI_CONFIG",
-        "OPEN_DRAFT_PR",
-        "CI_REVIEW",
-        "READY_PR",
-        "ENQUEUE",
-        "MERGE",
-        "RELEASE_VERIFY",
-        "NEXT_TICKET"
-      ],
-      "evidence": [
-        "Main source refresh() combines bench and craft reads in one try/catch; a craft-key read exception clears saved and permanently invalidates observedBench despite valid build record. Separate craft read failure from bench validation; no storage writes or schema changes. Open PRs #272 #267 #264 and other lane reservations disjoint. #272 currently reports mergeable=false; isolated sandbox work can proceed.",
-        "{\"receipt\":{\"branch\":\"automation/v4-sandbox-003\",\"base\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"head\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"verification\":\"branch metadata exact SHA\"},\"error\":null}",
-        "{\"action\":\"PATCH_SOURCE\",\"receipt\":{\"commit\":\"113f02a2b40ab4f7b427d680cfcee9e70a4063ac\",\"blob\":\"3a7b0277d6510a3ced5554601d3a2eb4f8fabf59\",\"readback\":\"PASS\",\"additions\":4,\"removals\":2,\"added_bytes\":287,\"removed_bytes\":194,\"local\":\"NOT_RUN\"},\"error\":null}",
-        "{\"commit_sha\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"content_sha\":\"78d98efbd61f150de4b87059c488cb77a095bb0c\",\"test_added_bytes\":1200,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
-        "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":273,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273\",\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"draft\":true},\"error\":null}",
-        "{\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"runs\":[{\"id\":49088688904,\"job\":151000016175,\"conclusion\":\"success\"},{\"id\":49088688893,\"job\":151000016257,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"All exact-head job steps successful; PR #273 open draft; regression, static, benchmark, World V1 and 132-biome Chromium, offline Solo.\"}",
-        "{\"action\":\"READY_PR\",\"receipt\":{\"pr\":273,\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273\"},\"error\":null}",
-        "V4.6 independently reverified exact-head regular/offline jobs and non-draft mergeable PR #273. Queue admission recorded under both leases; merge not performed, fresh merge guards still required.",
-        "{\"operation\":\"guarded merge\",\"pr\":273,\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"merged\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"error\":null,\"regular_job\":151000016175,\"offline_job\":151000016257}",
-        "{\"sha\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"screenshots\":\"NOT_RUN\",\"runs\":[{\"id\":49115050492,\"job\":151083310078,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":49115050466,\"job\":151083309844,\"conclusion\":\"success\",\"chromium\":\"success\"}]}"
-      ],
-      "checks": {
-        "source": "PASS",
-        "local": "NOT_RUN",
-        "ci": "PASS",
-        "merge": "PASS",
-        "release": "PASS",
-        "branch": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "ready": "PASS"
-      },
-      "acceptance": "Valid bench remains visible during craft-key read exception, crafted false and craftTorch false; after recovery existing torch is recognized or absent torch can be crafted once. Invalid/replaced bench still fails closed; preserve all records and seed isolation.",
-      "next": "NEXT_TICKET: reserve a nonoverlapping player-facing construction/equipment feature with focused acceptance.",
-      "after_branch": "PATCH_SOURCE: separate craft-key read exception handling in refresh() from build record validation; keep saved and observedBench intact on craft-only read error, crafted false; retain craftTorch final read guard. Then PATCH_TEST.",
-      "branch_receipt": {
-        "branch": "automation/v4-sandbox-003",
-        "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
-        "head": "44356b90145cd8d6c61203e8712b60618a7054e5",
-        "verification": "branch metadata exact SHA"
-      },
-      "source_receipt": {
-        "commit": "113f02a2b40ab4f7b427d680cfcee9e70a4063ac",
-        "blob": "3a7b0277d6510a3ced5554601d3a2eb4f8fabf59",
-        "readback": "PASS",
-        "additions": 4,
-        "removals": 2,
-        "added_bytes": 287,
-        "removed_bytes": 194,
-        "local": "NOT_RUN"
-      },
-      "test_receipt": {
-        "commit_sha": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
-        "content_sha": "78d98efbd61f150de4b87059c488cb77a095bb0c",
-        "test_added_bytes": 1200,
-        "local": "NOT_RUN",
-        "readback": "PASS"
-      },
-      "pr_receipt": {
-        "number": 273,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273",
-        "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
-        "draft": true
-      },
-      "ci_receipt": {
-        "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
-        "runs": [
-          {
-            "id": 49088688904,
-            "job": 151000016175,
-            "conclusion": "success"
-          },
-          {
-            "id": 49088688893,
-            "job": 151000016257,
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS",
-        "verified": "Fresh exact-head GitHub workflow and individual job/step verification in V4.6 configuration session"
-      },
-      "last_task": "Engine QA",
-      "ready_receipt": {
-        "pr": 273,
-        "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
-        "draft": false,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273"
-      },
-      "merge_sha": "1de18616fd4ec4824171c8132ce0d6aecd122407",
-      "release_receipt": {
-        "sha": "1de18616fd4ec4824171c8132ce0d6aecd122407",
-        "pages": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN",
-        "runs": [
-          {
-            "id": 49115050492,
-            "job": 151083310078,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
-          },
-          {
-            "id": 49115050466,
-            "job": 151083309844,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ]
-      },
-      "release": {
-        "sha": "1de18616fd4ec4824171c8132ce0d6aecd122407",
-        "pages": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN",
-        "runs": [
-          {
-            "id": 49115050492,
-            "job": 151083310078,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
-          },
-          {
-            "id": 49115050466,
-            "job": 151083309844,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ]
-      }
+      ]
     }
   },
   "integration": {
-    "lease": {
-      "owner": "V4.7 configuration migration",
-      "expires_at": "2026-12-13T17:24:06.788Z"
-    },
+    "lease": null,
     "active": null,
-    "queue": [],
+    "queue": [
+      {
+        "lane": "world",
+        "ticket": "MC-V4-WORLD-002",
+        "pr": 274,
+        "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
+        "paths": [
+          "city-terrain-mode.js",
+          "scripts/city-lodge-trader-route.test.mjs",
+          "scripts/city-terrain-browser-smoke.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "ci": "PASS",
+          "release": "NOT_RUN",
+          "physicalAndroid": "NOT_RUN",
+          "screenshots": "NOT_RUN",
+          "branch": "PASS",
+          "local": "NOT_RUN",
+          "test_source": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "cue_browser": "PASS",
+          "ready": "PASS"
+        },
+        "ci_receipt": {
+          "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
+          "runs": [
+            {
+              "id": 49098870118,
+              "job": 151032151625,
+              "conclusion": "success"
+            },
+            {
+              "id": 49098870142,
+              "job": 151032152523,
+              "conclusion": "success"
+            }
+          ],
+          "regular": "PASS",
+          "offline": "PASS",
+          "verified": "V4.7 migration: fresh exact-head workflows and all job steps successful"
+        },
+        "step": "MERGE"
+      }
+    ],
     "deferred": [
       {
         "pr": 264,
@@ -2224,7 +2153,12 @@
     },
     "last_audit_code": {
       "added_line_bytes": 22870,
-      "scope": "Cumulative measured V4.1–V4.5 additions including tests and replacements, excludes merge double count. V4.5 interval 9410 B, 159 added/9 removed lines, 2095 runtime bytes and 7315 test/CI bytes. Not unique repository size."
+      "scope": "Cumulative measured V4.1–V4.5 additions including tests and replacements, excludes merge double count. V4.5 interval 9410 B, 159 added/9 removed lines, 2095 runtime bytes and 7315 test/CI bytes. Not unique repository size.",
+      "latest_interval_added_bytes": 0,
+      "latest_interval_runtime_bytes": 0,
+      "latest_interval_test_bytes": 0,
+      "latest_interval_engineering_commits": 0,
+      "latest_interval_production_merges": 1
     }
   },
   "rules": {
@@ -2237,7 +2171,7 @@
     "priority": "Eligible integration/release first, then READY_PR/ENQUEUE, completed CI_REVIEW, draft PR creation, scoped patch. Blocked merge cannot starve independent work; persist blocker once and select another executable action.",
     "policy": "Read fresh ordinary branch metadata and repository rulesets. If explicit unprotected/disabled/off and empty required checks/rulesets, no contradictory evidence, use normal guarded merge with expected_head_sha after mandatory project checks and compatibility; administrative endpoint 403 alone is not a blocker. If protected, unknown, contradictory or merge rejected, hold and record actual requirement; do not bypass.",
     "reconciliation": "Use fresh main SHA for global base, preserve each lane's actual branch base. On verified release, idempotently archive unique PR+merge SHA, count verified unique merged/accepted tickets, advance lane to next scoped branch. Reconcile actual receipts rather than trusting counters; no double-counting code or merge. Keep all prior history.",
-    "execution": "Prepare exact small operation before claiming lease. Scope and patch may execute consecutively when safe; no repeated read-only scope if verified. Prioritize runtime vertical slices after mandatory delivery; no arbitrary code quota. Separate capture infrastructure from visual acceptance. Persist each completed microstep; record concrete failure rather than repeat known investigation.",
+    "execution": "Use executable step sequences in prompts; conditional claim/action/handoff with fresh evidence and CAS. Separate read-only, coordination, engineering writes, PR transitions and merged releases. Track actual successful operations and latest scheduled-run outcomes; never infer attempted writes from completion. Avoid repeated unchanged investigations; no arbitrary quotas.",
     "receipt_recovery": "Recover exact-head CI/PR/artifact receipts and persist next stage without replaying known investigations. Invalidate affected receipts upon head or acceptance changes. Update release reconciliation details and counters together. After safe delivery, plan coherent runtime feature slices plus focused acceptance, not arbitrary quotas."
   },
   "legacy_v3": {
