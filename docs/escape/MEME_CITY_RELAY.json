@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.6 — RECEIPT RECOVERY + FEATURE DELIVERY",
-  "revision": 227,
+  "revision": 228,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.6 configuration update",
   "next": "First eligible #273 guarded merge; world #274 READY_PR; physics draft; graphics deterministic aim then actual cyan-pixel verification. Preserve all acceptance gates and history.",
@@ -1098,7 +1098,10 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Sandbox Combat",
+        "expires_at": "2026-12-13T13:55:14.415Z"
+      },
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -1534,7 +1537,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "Sandbox Combat",
+      "expires_at": "2026-12-13T13:55:14.415Z"
+    },
     "active": {
       "lane": "sandbox",
       "ticket": "MC-V4-SANDBOX-003",
