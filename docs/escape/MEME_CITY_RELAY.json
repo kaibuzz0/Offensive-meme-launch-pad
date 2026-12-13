@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 189,
+  "revision": 190,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -753,26 +753,24 @@
     "world": {
       "ticket": "MC-V4-WORLD-002",
       "goal": "Extend populated lodge interaction with a read-only keeper greeting through the existing USE action when nearby, without altering economy, saves or existing gate/supply priority.",
-      "stage": "PATCH_SOURCE",
-      "step": "PATCH_SOURCE",
-      "next": "PATCH_SOURCE: implement first bounded interactive lodge keeper greeting in city-terrain-mode.js. Reuse cityLodgeKeeperCue's canonical identity and proximity limits; derive same valid first-person/above-ground state from existing runtime, not a new world. Extend interactRoad (line ~353) and mobileInteract disabled/text state (~585) to allow TALK only after existing unclaimed seal/supplies priorities; keyboard E shares handler (~654). Show short deterministic greeting in existing HUD/status for bounded time (e.g. 4 seconds), clear outside eligible proximity; no reward, save, wallet, network or controls changes. Verify actual source and all interaction guards, commit runtime slice; next PATCH_TEST unit and existing browser harness for near/far, gate/supply priority, keyboard E and mobile USE, expiry and unchanged persistence.",
+      "stage": "PATCH_TEST",
+      "step": "PATCH_TEST",
+      "next": "PATCH_TEST: add focused keeper greeting regression and browser acceptance for E/mobile TALK, proximity, expiry, gate/supply priority and unchanged persistence.",
       "branch": "automation/v4-world-002",
       "base": "b972d129f03d5baa493f087211485f1abd351b5a",
-      "head": "b972d129f03d5baa493f087211485f1abd351b5a",
+      "head": "4bd8df016be0f9b1d2fe19ec259e33ffefa18fa0",
       "pr": null,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World",
-        "expires_at": "2026-12-13T02:35:28.712Z"
-      },
+      "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
-        "V4.5 source inspected: cityLodgeKeeperCue at line 6 uses canonical normalized seed and range; interactRoad at 353 selects gate or supplies; mobile USE setup at 399–403 and gating at 584–586; HUD status at 608–610; desktop E at 652–655. Preserve existing guards and use current actual runtime; this is a scoped implementation assignment, not proof of behavior."
+        "V4.5 source inspected: cityLodgeKeeperCue at line 6 uses canonical normalized seed and range; interactRoad at 353 selects gate or supplies; mobile USE setup at 399–403 and gating at 584–586; HUD status at 608–610; desktop E at 652–655. Preserve existing guards and use current actual runtime; this is a scoped implementation assignment, not proof of behavior.",
+        "{\"receipt\":{\"commit_sha\":\"4bd8df016be0f9b1d2fe19ec259e33ffefa18fa0\",\"content_sha\":\"ed25c6d0d1539e1a6da6b294a732afb51373b47a\",\"path\":\"city-terrain-mode.js\",\"net_runtime_bytes\":879,\"local\":\"NOT_RUN\",\"verified\":true},\"error\":null}"
       ],
       "checks": {
         "source": "PASS",
@@ -780,7 +778,8 @@
         "release": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
         "screenshots": "NOT_RUN",
-        "branch": "PASS"
+        "branch": "PASS",
+        "local": "NOT_RUN"
       },
       "acceptance": "Existing keeper proximity and vertical/subterranean guard; gate and supply actions retain priority; greeting available through keyboard E and mobile USE, no persistence or economy mutation; actual browser acceptance near/far and offline required.",
       "after_branch": "SCOPE_READ: inspect interactRoad, mobile USE state and existing keeper cue; define greeting lifetime and regression/browser acceptance without modifying shared APIs.",
@@ -962,6 +961,14 @@
         "base": "b972d129f03d5baa493f087211485f1abd351b5a",
         "head": "b972d129f03d5baa493f087211485f1abd351b5a",
         "verification": "branch metadata exact SHA"
+      },
+      "source_receipt": {
+        "commit_sha": "4bd8df016be0f9b1d2fe19ec259e33ffefa18fa0",
+        "content_sha": "ed25c6d0d1539e1a6da6b294a732afb51373b47a",
+        "path": "city-terrain-mode.js",
+        "net_runtime_bytes": 879,
+        "local": "NOT_RUN",
+        "verified": true
       }
     },
     "sandbox": {
