@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 193,
+  "revision": 194,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -755,25 +755,23 @@
       "goal": "Extend populated lodge interaction with a read-only keeper greeting through the existing USE action when nearby, without altering economy, saves or existing gate/supply priority.",
       "stage": "PATCH_TEST",
       "step": "PATCH_TEST",
-      "next": "PATCH_TEST: add focused keeper greeting regression and browser acceptance for E/mobile TALK, proximity, expiry, gate/supply priority and unchanged persistence.",
+      "next": "PATCH_TEST: add actual browser acceptance for keeper greeting via E/mobile TALK, expiry, proximity and unchanged persistence.",
       "branch": "automation/v4-world-002",
       "base": "b972d129f03d5baa493f087211485f1abd351b5a",
-      "head": "4bd8df016be0f9b1d2fe19ec259e33ffefa18fa0",
+      "head": "5904c2468fd21fea8ff56d0f8147c34d8873714f",
       "pr": null,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World",
-        "expires_at": "2026-12-13T03:40:43.693Z"
-      },
+      "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
         "V4.5 source inspected: cityLodgeKeeperCue at line 6 uses canonical normalized seed and range; interactRoad at 353 selects gate or supplies; mobile USE setup at 399–403 and gating at 584–586; HUD status at 608–610; desktop E at 652–655. Preserve existing guards and use current actual runtime; this is a scoped implementation assignment, not proof of behavior.",
-        "{\"receipt\":{\"commit_sha\":\"4bd8df016be0f9b1d2fe19ec259e33ffefa18fa0\",\"content_sha\":\"ed25c6d0d1539e1a6da6b294a732afb51373b47a\",\"path\":\"city-terrain-mode.js\",\"net_runtime_bytes\":879,\"local\":\"NOT_RUN\",\"verified\":true},\"error\":null}"
+        "{\"receipt\":{\"commit_sha\":\"4bd8df016be0f9b1d2fe19ec259e33ffefa18fa0\",\"content_sha\":\"ed25c6d0d1539e1a6da6b294a732afb51373b47a\",\"path\":\"city-terrain-mode.js\",\"net_runtime_bytes\":879,\"local\":\"NOT_RUN\",\"verified\":true},\"error\":null}",
+        "{\"receipt\":{\"commit_sha\":\"5904c2468fd21fea8ff56d0f8147c34d8873714f\",\"content_sha\":\"690a31c2d2745098face0762b2d66bc49d8745ea\",\"path\":\"scripts/city-lodge-trader-route.test.mjs\",\"added_test_bytes\":1739,\"verified\":true,\"local\":\"NOT_RUN\"},\"error\":null}"
       ],
       "checks": {
         "source": "PASS",
@@ -782,7 +780,8 @@
         "physicalAndroid": "NOT_RUN",
         "screenshots": "NOT_RUN",
         "branch": "PASS",
-        "local": "NOT_RUN"
+        "local": "NOT_RUN",
+        "test_source": "PASS"
       },
       "acceptance": "Existing keeper proximity and vertical/subterranean guard; gate and supply actions retain priority; greeting available through keyboard E and mobile USE, no persistence or economy mutation; actual browser acceptance near/far and offline required.",
       "after_branch": "SCOPE_READ: inspect interactRoad, mobile USE state and existing keeper cue; define greeting lifetime and regression/browser acceptance without modifying shared APIs.",
@@ -972,6 +971,14 @@
         "net_runtime_bytes": 879,
         "local": "NOT_RUN",
         "verified": true
+      },
+      "test_receipt": {
+        "commit_sha": "5904c2468fd21fea8ff56d0f8147c34d8873714f",
+        "content_sha": "690a31c2d2745098face0762b2d66bc49d8745ea",
+        "path": "scripts/city-lodge-trader-route.test.mjs",
+        "added_test_bytes": 1739,
+        "verified": true,
+        "local": "NOT_RUN"
       }
     },
     "sandbox": {
