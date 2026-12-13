@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 192,
+  "revision": 193,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -765,7 +765,10 @@
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Living World",
+        "expires_at": "2026-12-13T03:40:43.693Z"
+      },
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
