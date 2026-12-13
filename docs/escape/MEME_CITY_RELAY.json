@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 181,
+  "revision": 182,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -976,7 +976,10 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Engine QA",
+        "expires_at": "2026-12-13T00:31:32.222Z"
+      },
       "evidence": [
         "Prior ticket #268 verified merged and deployed at 0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622. Current source shows refresh() sets saved=null on malformed or unreadable records, canPlace() then may return true, place() rejects non-null stored key or read exception. Source-verified mismatch; candidate correction not tested.",
         "{\"sha\":\"0d38dc81f6ecfbcc24d7d4dfe064fa87ca0e9622\",\"branch\":\"automation/v4-sandbox-002\",\"result\":{\"branch\":\"automation/v4-sandbox-002\"}}",
@@ -1246,7 +1249,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "Engine QA",
+      "expires_at": "2026-12-13T00:31:32.222Z"
+    },
     "active": null,
     "queue": [
       {
