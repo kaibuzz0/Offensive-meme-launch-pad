@@ -147,6 +147,16 @@ try{
  await evaluate("document.querySelector('#start-button').click();true");
  await rendererReady('webgl');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'identical pickup pose');
+ // Capture the disposable pre-pickup pose in both backends before interaction.
+ await capturePng('webgl-pre-pickup.png');
+ await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+ await rendererReady('canvas');
+ assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'Canvas pre-pickup pose');
+ assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),null,'capture before pickup');
+ await capturePng('canvas-pre-pickup.png');
+ await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+ await rendererReady('webgl');
+ assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'WebGL pickup pose after capture');
  await evaluate("document.querySelector('#city-road-supplies').click();true");
  await until(()=>evaluate('localStorage.getItem('+JSON.stringify(key)+')==="1"'),'WebGL durable pickup');
  assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\/8/);
