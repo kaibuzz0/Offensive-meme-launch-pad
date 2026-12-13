@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.6 — RECEIPT RECOVERY + FEATURE DELIVERY",
-  "revision": 226,
+  "revision": 227,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.6 configuration update",
   "next": "First eligible #273 guarded merge; world #274 READY_PR; physics draft; graphics deterministic aim then actual cyan-pixel verification. Preserve all acceptance gates and history.",
@@ -1088,8 +1088,8 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-003",
       "goal": "Keep workbench visible when only torch storage is temporarily unreadable; fail closed for crafting without permanently invalidating a valid bench.",
-      "stage": "MERGE",
-      "step": "MERGE",
+      "stage": "RELEASE_VERIFY",
+      "step": "RELEASE_VERIFY",
       "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
       "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
       "pr": 273,
@@ -1098,10 +1098,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA",
-        "expires_at": "2026-12-13T13:27:02.536Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -1462,13 +1459,14 @@
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":273,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273\",\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"draft\":true},\"error\":null}",
         "{\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"runs\":[{\"id\":49088688904,\"job\":151000016175,\"conclusion\":\"success\"},{\"id\":49088688893,\"job\":151000016257,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"All exact-head job steps successful; PR #273 open draft; regression, static, benchmark, World V1 and 132-biome Chromium, offline Solo.\"}",
         "{\"action\":\"READY_PR\",\"receipt\":{\"pr\":273,\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273\"},\"error\":null}",
-        "V4.6 independently reverified exact-head regular/offline jobs and non-draft mergeable PR #273. Queue admission recorded under both leases; merge not performed, fresh merge guards still required."
+        "V4.6 independently reverified exact-head regular/offline jobs and non-draft mergeable PR #273. Queue admission recorded under both leases; merge not performed, fresh merge guards still required.",
+        "{\"operation\":\"guarded merge\",\"pr\":273,\"head\":\"4e45c70c7a553cb372f6f9de075ff26ccd7bc09d\",\"base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"merged\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"error\":null,\"regular_job\":151000016175,\"offline_job\":151000016257}"
       ],
       "checks": {
         "source": "PASS",
         "local": "NOT_RUN",
         "ci": "PASS",
-        "merge": "NOT_RUN",
+        "merge": "PASS",
         "release": "NOT_RUN",
         "branch": "PASS",
         "regular": "PASS",
@@ -1476,7 +1474,7 @@
         "ready": "PASS"
       },
       "acceptance": "Valid bench remains visible during craft-key read exception, crafted false and craftTorch false; after recovery existing torch is recognized or absent torch can be crafted once. Invalid/replaced bench still fails closed; preserve all records and seed isolation.",
-      "next": "MERGE: #273 is first queue item, no active release or lease after migration. Verify fresh exact head, non-draft, normal policy, current main and actual base/interface compatibility, all mandatory acceptance; acquire both leases then execute ordinary expected-head guarded squash and persist RELEASE_VERIFY. If guard fails record exact blocker; do not bypass.",
+      "next": "RELEASE_VERIFY: verify exact merge SHA 1de18616fd4ec4824171c8132ce0d6aecd122407 Pages and standalone offline push jobs before another merge.",
       "after_branch": "PATCH_SOURCE: separate craft-key read exception handling in refresh() from build record validation; keep saved and observedBench intact on craft-only read error, crafted false; retain craftTorch final read guard. Then PATCH_TEST.",
       "branch_receipt": {
         "branch": "automation/v4-sandbox-003",
@@ -1531,15 +1529,20 @@
         "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
         "draft": false,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/273"
-      }
+      },
+      "merge_sha": "1de18616fd4ec4824171c8132ce0d6aecd122407"
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine QA",
-      "expires_at": "2026-12-13T13:27:02.536Z"
+    "lease": null,
+    "active": {
+      "lane": "sandbox",
+      "ticket": "MC-V4-SANDBOX-003",
+      "pr": 273,
+      "head": "4e45c70c7a553cb372f6f9de075ff26ccd7bc09d",
+      "merge_sha": "1de18616fd4ec4824171c8132ce0d6aecd122407",
+      "step": "RELEASE_VERIFY"
     },
-    "active": null,
     "queue": [
       {
         "lane": "sandbox",
@@ -1579,7 +1582,7 @@
           "offline": "PASS",
           "verified": "Fresh exact-head GitHub workflow and individual job/step verification in V4.6 configuration session"
         },
-        "step": "MERGE"
+        "step": "RELEASE_VERIFY"
       }
     ],
     "deferred": [
