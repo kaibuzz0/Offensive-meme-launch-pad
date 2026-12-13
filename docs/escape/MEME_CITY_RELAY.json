@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 240,
+  "revision": 241,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1130,31 +1130,29 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-004",
       "goal": "Accurate, read-only crafting availability feedback for the existing workbench and torch; player-facing UI integration requires explicit world-lane handoff after current PR releases.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
+      "stage": "PATCH_SOURCE",
+      "step": "PATCH_SOURCE",
       "base": "1de18616fd4ec4824171c8132ce0d6aecd122407",
       "branch": "automation/v4-sandbox-004",
-      "head": null,
+      "head": "1de18616fd4ec4824171c8132ce0d6aecd122407",
       "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat 2026-12-13T21:50Z",
-        "expires_at": "2026-12-13T21:53:46.156Z"
-      },
+      "lease": null,
       "checks": {
         "source": "PASS",
-        "branch": "NOT_RUN",
+        "branch": "PASS",
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
         "physicalAndroid": "NOT_RUN"
       },
       "evidence": [
-        "V4.7 verified current main controller refresh(), craftTorch() and existing tests. craftTorch currently returns false for invalid bench, distance, blocked/unknown craft storage and already crafted without reporting reason. New read-only availability interface can distinguish these cases without changing write or reward contract. Reserved paths disjoint from actual open PR #264/#267/#274/#275 filenames and other lane reservations; branch search returned none. Prior #273 release archived. This is controller scope only, not yet player-visible feedback."
+        "V4.7 verified current main controller refresh(), craftTorch() and existing tests. craftTorch currently returns false for invalid bench, distance, blocked/unknown craft storage and already crafted without reporting reason. New read-only availability interface can distinguish these cases without changing write or reward contract. Reserved paths disjoint from actual open PR #264/#267/#274/#275 filenames and other lane reservations; branch search returned none. Prior #273 release archived. This is controller scope only, not yet player-visible feedback.",
+        "{\"branch\":\"automation/v4-sandbox-004\",\"base\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"head\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"verification\":\"compare identical, zero ahead/behind\"}"
       ],
-      "next": "CREATE_BRANCH: create or recover automation/v4-sandbox-004 from fresh verified main under lane lease; check actual open PR path overlap; persist branch receipt then PATCH_SOURCE. Use V4.7 execution sequence.",
+      "next": "PATCH_SOURCE: add read-only craftAvailability(position) returning frozen {available:boolean,reason:string} with stable reason codes no-bench, bench-invalidated, craft-blocked, already-crafted, invalid-position, out-of-range, storage-unavailable, occupied-record, ready. Reuse refresh state and distinguish failed craft marker read from confirmed null; validate actual bench and craft record, no writes, no save schema change, no reward or craftTorch semantic weakening. Keep final craftTorch persisted recheck and stale-tab guards intact. Commit controller and next PATCH_TEST for boundary/recovery/malformed/future/occupied/invalidated/no-write and ready/actual craft consistency. Before claiming player-visible feature, coordinate with Living World for city-terrain-mode.js reservation and actual browser/HUD feedback once #274 released. Controller-only PR may deliver separately if accurately labeled, no fake UI claim.",
       "after_branch": "PATCH_SOURCE: add read-only craftAvailability(position) returning frozen {available:boolean,reason:string} with stable reason codes no-bench, bench-invalidated, craft-blocked, already-crafted, invalid-position, out-of-range, storage-unavailable, occupied-record, ready. Reuse refresh state and distinguish failed craft marker read from confirmed null; validate actual bench and craft record, no writes, no save schema change, no reward or craftTorch semantic weakening. Keep final craftTorch persisted recheck and stale-tab guards intact. Commit controller and next PATCH_TEST for boundary/recovery/malformed/future/occupied/invalidated/no-write and ready/actual craft consistency. Before claiming player-visible feature, coordinate with Living World for city-terrain-mode.js reservation and actual browser/HUD feedback once #274 released. Controller-only PR may deliver separately if accurately labeled, no fake UI claim.",
       "acceptance": "Read-only status never writes or changes rewards; valid uncrafted near bench => ready; invalid/missing/replaced/blocked/future/malformed/unreadable/occupied records and invalid/outside positions fail closed; crafted status recovers after transient craft read failure; existing craft write race protection remains; regular/offline CI and actual release required. Actual UI acceptance requires coordinated runtime path and browser test.",
       "history": [
@@ -1651,7 +1649,13 @@
       ],
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
-      ]
+      ],
+      "branch_receipt": {
+        "branch": "automation/v4-sandbox-004",
+        "base": "1de18616fd4ec4824171c8132ce0d6aecd122407",
+        "head": "1de18616fd4ec4824171c8132ce0d6aecd122407",
+        "verification": "compare identical, zero ahead/behind"
+      }
     }
   },
   "integration": {
