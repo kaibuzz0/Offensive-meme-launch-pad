@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 201,
+  "revision": 202,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -372,8 +372,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-002",
       "goal": "Verify and improve callback-only gate support during downward traversal without changing geometric gate collision or fixed-step semantics.",
-      "stage": "MERGE",
-      "step": "MERGE",
+      "stage": "RELEASE_VERIFY",
+      "step": "RELEASE_VERIFY",
       "base": "46113eda4f19446967c5055123920a4ee7a089d3",
       "branch": "automation/v4-physics-002",
       "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
@@ -382,10 +382,7 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA",
-        "expires_at": "2026-12-13T06:31:10.241Z"
-      },
+      "lease": null,
       "evidence": [
         "Reserved after checking open PRs #264 #267 #270 #271 changed filenames and all other lane reservations; no overlap. Main source inspected: vertical sweep checks callback-only gate obstruction on ascent but not descent; candidate regression target is falling onto callback-only solid support, not yet reproduced. Preserve existing geometric gate landing and fixed-step rollback.",
         "{\"branch\":\"automation/v4-physics-002\",\"base\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"head\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"verification\":\"identical comparison\"}",
@@ -395,13 +392,14 @@
         "{\"number\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272\"}",
         "Physics Combat: exact-head regular regression, static, benchmark, World V1 and terrain Chromium steps PASS; offline Solo Chromium PASS; PR 272 open draft mergeable true. Physical Android NOT_RUN.",
         "{\"number\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272\"}",
-        "{\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"runs\":[{\"id\":49008946712,\"job\":150743150435,\"conclusion\":\"success\"},{\"id\":49008946725,\"job\":150743150410,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Post-ready PR open non-draft mergeable; all exact-head job steps successful.\"}"
+        "{\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"runs\":[{\"id\":49008946712,\"job\":150743150435,\"conclusion\":\"success\"},{\"id\":49008946725,\"job\":150743150410,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Post-ready PR open non-draft mergeable; all exact-head job steps successful.\"}",
+        "{\"worker\":\"Engine QA\",\"receipt\":{\"sha\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"pr\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"base\":\"44356b90145cd8d6c61203e8712b60618a7054e5\"},\"error\":null,\"ci\":[49008946712,49008946725]}"
       ],
       "checks": {
         "source": "NOT_RUN",
         "local": "NOT_RUN",
         "ci": "PASS",
-        "merge": "NOT_RUN",
+        "merge": "PASS",
         "release": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
         "branch": "PASS",
@@ -409,7 +407,7 @@
         "offline": "PASS",
         "ready": "PASS"
       },
-      "next": "MERGE: verify current-main interface compatibility, queue priority, branch policy and exact-head checks before guarded squash merge.",
+      "next": "RELEASE_VERIFY: verify exact merge-SHA Pages and standalone offline acceptance.",
       "acceptance": "Deterministic descent regression with unobstructed control and callback-only support; verify no penetration, stable landing and resumed gravity after support removal; preserve existing geometric gate and fixed-step tests.",
       "history": [
         {
@@ -753,6 +751,12 @@
         "regular": "PASS",
         "offline": "PASS",
         "verified": "Post-ready PR open non-draft mergeable; all exact-head job steps successful."
+      },
+      "merge_receipt": {
+        "sha": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
+        "pr": 272,
+        "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
+        "base": "44356b90145cd8d6c61203e8712b60618a7054e5"
       }
     },
     "world": {
@@ -1387,11 +1391,49 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine QA",
-      "expires_at": "2026-12-13T06:31:10.241Z"
+    "lease": null,
+    "active": {
+      "lane": "physics",
+      "ticket": "MC-V4-PHYS-002",
+      "pr": 272,
+      "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
+      "paths": [
+        "city-voxel-physics.js",
+        "scripts/city-voxel-physics-input.test.mjs"
+      ],
+      "checks": {
+        "source": "NOT_RUN",
+        "local": "NOT_RUN",
+        "ci": "PASS",
+        "merge": "NOT_RUN",
+        "release": "NOT_RUN",
+        "physicalAndroid": "NOT_RUN",
+        "branch": "PASS",
+        "regular": "PASS",
+        "offline": "PASS",
+        "ready": "PASS"
+      },
+      "ci_receipt": {
+        "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
+        "runs": [
+          {
+            "id": 49008946712,
+            "job": 150743150435,
+            "conclusion": "success"
+          },
+          {
+            "id": 49008946725,
+            "job": 150743150410,
+            "conclusion": "success"
+          }
+        ],
+        "regular": "PASS",
+        "offline": "PASS",
+        "verified": "Post-ready PR open non-draft mergeable; all exact-head job steps successful."
+      },
+      "step": "RELEASE_VERIFY",
+      "merge_sha": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd"
     },
-    "active": null,
     "queue": [
       {
         "lane": "physics",
@@ -1432,7 +1474,7 @@
           "offline": "PASS",
           "verified": "Post-ready PR open non-draft mergeable; all exact-head job steps successful."
         },
-        "step": "MERGE"
+        "step": "RELEASE_VERIFY"
       }
     ],
     "deferred": [
