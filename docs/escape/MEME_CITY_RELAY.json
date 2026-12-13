@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 191,
+  "revision": 192,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -974,20 +974,17 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-003",
       "goal": "Keep workbench visible when only torch storage is temporarily unreadable; fail closed for crafting without permanently invalidating a valid bench.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
-      "base": null,
-      "head": null,
+      "stage": "PATCH_SOURCE",
+      "step": "PATCH_SOURCE",
+      "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
+      "head": "44356b90145cd8d6c61203e8712b60618a7054e5",
       "pr": null,
       "branch": "automation/v4-sandbox-003",
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat",
-        "expires_at": "2026-12-13T02:50:56.398Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -1341,18 +1338,26 @@
         "NEXT_TICKET"
       ],
       "evidence": [
-        "Main source refresh() combines bench and craft reads in one try/catch; a craft-key read exception clears saved and permanently invalidates observedBench despite valid build record. Separate craft read failure from bench validation; no storage writes or schema changes. Open PRs #272 #267 #264 and other lane reservations disjoint. #272 currently reports mergeable=false; isolated sandbox work can proceed."
+        "Main source refresh() combines bench and craft reads in one try/catch; a craft-key read exception clears saved and permanently invalidates observedBench despite valid build record. Separate craft read failure from bench validation; no storage writes or schema changes. Open PRs #272 #267 #264 and other lane reservations disjoint. #272 currently reports mergeable=false; isolated sandbox work can proceed.",
+        "{\"receipt\":{\"branch\":\"automation/v4-sandbox-003\",\"base\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"head\":\"44356b90145cd8d6c61203e8712b60618a7054e5\",\"verification\":\"branch metadata exact SHA\"},\"error\":null}"
       ],
       "checks": {
         "source": "PASS",
         "local": "NOT_RUN",
         "ci": "NOT_RUN",
         "merge": "NOT_RUN",
-        "release": "NOT_RUN"
+        "release": "NOT_RUN",
+        "branch": "PASS"
       },
       "acceptance": "Valid bench remains visible during craft-key read exception, crafted false and craftTorch false; after recovery existing torch is recognized or absent torch can be crafted once. Invalid/replaced bench still fails closed; preserve all records and seed isolation.",
-      "next": "CREATE_BRANCH: create isolated branch from fresh main after checking reservations.",
-      "after_branch": "PATCH_SOURCE: separate craft-key read exception handling in refresh() from build record validation; keep saved and observedBench intact on craft-only read error, crafted false; retain craftTorch final read guard. Then PATCH_TEST."
+      "next": "PATCH_SOURCE: separate craft-key read exception handling in refresh() from build record validation; keep saved and observedBench intact on craft-only read error, crafted false; retain craftTorch final read guard. Then PATCH_TEST.",
+      "after_branch": "PATCH_SOURCE: separate craft-key read exception handling in refresh() from build record validation; keep saved and observedBench intact on craft-only read error, crafted false; retain craftTorch final read guard. Then PATCH_TEST.",
+      "branch_receipt": {
+        "branch": "automation/v4-sandbox-003",
+        "base": "44356b90145cd8d6c61203e8712b60618a7054e5",
+        "head": "44356b90145cd8d6c61203e8712b60618a7054e5",
+        "verification": "branch metadata exact SHA"
+      }
     }
   },
   "integration": {
