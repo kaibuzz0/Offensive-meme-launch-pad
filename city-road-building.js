@@ -35,8 +35,10 @@
      Math.abs(record.z)<1000000?Object.freeze({...record}):null;
     if(observedBench!==null&&(!saved||`${saved.x},${saved.z}`!==observedBench))benchInvalidated=true;
     if(saved&&observedBench===null)observedBench=`${saved.x},${saved.z}`;
-    crafted=!!saved&&!benchInvalidated&&saved.craftBlocked!==true&&storage.getItem(CRAFT_KEY+seed)==='torch-1';
-   }catch{if(observedBench!==null)benchInvalidated=true;saved=null;crafted=false;}
+   }catch{if(observedBench!==null)benchInvalidated=true;saved=null;}
+   // A craft-only read failure must not invalidate an otherwise valid bench.
+   crafted=false;
+   try{crafted=!!saved&&!benchInvalidated&&saved.craftBlocked!==true&&storage.getItem(CRAFT_KEY+seed)==='torch-1';}catch{}
   }
   refresh();
   return Object.freeze({
