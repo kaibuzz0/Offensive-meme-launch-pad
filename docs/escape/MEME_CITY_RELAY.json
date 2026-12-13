@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 184,
+  "revision": 185,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -11,11 +11,11 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "PATCH_TEST",
-      "step": "PATCH_TEST",
+      "stage": "CI_CONFIG",
+      "step": "CI_CONFIG",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
-      "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
+      "head": "140ccebe8950e7a0db88722468412d6719b46df5",
       "pr": 267,
       "paths": [
         "city-voxel-world.js",
@@ -23,10 +23,7 @@
         "scripts/city-offline-browser-acceptance.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "Graphics Integration",
-        "expires_at": "2026-12-13T01:04:16.108Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -42,23 +39,24 @@
         "V4.2 migration: verified actual PR #267 open, non-draft, head 3cfad2cd1226541f0f04da819679e30552e5b05a; branch identical to recorded head; Engine QA lease expired 03:27:44.826Z, before Sandbox completed at 03:49:32.558Z. Cleared stale lease; visual acceptance remains NOT_RUN and mandatory.",
         "V4.3: scripts/AGENTS.md optional lookup 404 is not a blocker; root AGENTS.md available. Split screenshot work into one capture/verification microstep, then artifact retention, then exact-head visual review.",
         "V4.4 splits screenshot implementation into Canvas capture, matching WebGL capture/cyan verification, CI artifact retention and actual visual review. Existing harness uses send('Page.captureScreenshot',...) capability to be verified, existing evaluate, fixture, rendererReady; no capture evidence yet. Do not assume yaw or pitch convention.",
-        "V4.5 inspected existing script: import mkdtemp,readFile,rm line 6; send/evaluate and until defined; rendererReady('canvas') near line 114 is an already exercised readiness anchor. First deliver capture plumbing independently of camera orientation. Current head 3cfad2cd1226541f0f04da819679e30552e5b05a; no capture implemented or run."
+        "V4.5 inspected existing script: import mkdtemp,readFile,rm line 6; send/evaluate and until defined; rendererReady('canvas') near line 114 is an already exercised readiness anchor. First deliver capture plumbing independently of camera orientation. Current head 3cfad2cd1226541f0f04da819679e30552e5b05a; no capture implemented or run.",
+        "{\"baseline_capture\":{\"commit_sha\":\"140ccebe8950e7a0db88722468412d6719b46df5\",\"content_sha\":\"0d9f1591162c4a457df5991061d2922f3439d9b1\"},\"error\":null,\"local\":\"NOT_RUN\",\"test_added_bytes\":616}"
       ],
       "checks": {
         "source": "PASS",
         "patch": "PASS",
-        "ci": "PASS",
+        "ci": "NOT_RUN",
         "local": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
         "coordination": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
+        "regular": "NOT_RUN",
+        "offline": "NOT_RUN",
         "visual": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
-        "ready": "PASS"
+        "ready": "NOT_RUN"
       },
-      "next": "PATCH_TEST: first commit reusable PNG capture helper ONLY to scripts/city-offline-browser-acceptance.mjs. Extend node:fs/promises import with mkdir,writeFile; use existing send('Page.captureScreenshot',{format:'png',fromSurface:true}), decode result.data with Buffer.from(...,'base64'), assert PNG signature and nonzero IHDR dimensions, write to a dedicated CI artifact directory using fixed filenames (no production saves). Call helper once at existing verified Canvas readiness after reload (baseline smoke capture, NOT flag acceptance). Preserve every existing assertion. Next CI_CONFIG: retain PNG artifacts on PR without deploy; then PATCH_TEST for deterministic pre-pickup flag pose, matched Canvas/WebGL capture and cyan visibility; finally actual visual review. Do not block this first capture on unverified flag camera angles. Baseline capture is not visual acceptance.",
+      "next": "CI_CONFIG: retain artifacts/city-offline-browser/*.png in offline browser acceptance PR workflow; then implement matched pre-pickup Canvas/WebGL flag captures and cyan cue verification.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
