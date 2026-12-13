@@ -350,7 +350,22 @@ function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
   supplyButton.hidden=suppliesClaimed||!atSupplies();
   updateHud();
  });
- function interactRoad(){if(atGate()&&!sealClaimed)claimSeal();else claimSupplies();}
+ let keeperGreetingUntil=0;
+ function canTalkKeeper(){
+  if(!running||paused||!firstPerson||atlas||!physics||!voxel)return false;
+  const cameraY=physics.snapshot().y;
+  const ground=voxel.surfaceAt(Math.floor(player.x),Math.floor(player.y));
+  if(!ground)return false;
+  const gallery=voxel.caveRoomAt?.(Math.floor(player.x),Math.floor(player.y));
+  const subterranean=!!gallery&&!gallery.exposed&&cameraY+voxel.EYE_HEIGHT<ground.height+1;
+  return !!cityLodgeKeeperCue(voxel,player.x,player.y,cameraY,subterranean);
+ }
+ function interactRoad(){
+  if(!running||paused||!firstPerson||atlas)return;
+  if(atGate()&&!sealClaimed)claimSeal();
+  else if(atSupplies()&&!suppliesClaimed)claimSupplies();
+  else if(canTalkKeeper())keeperGreetingUntil=performance.now()+4000;
+ }
  // Right-hand look control uses its own pointer capture independently of
  // the left movement thumbstick, including simultaneous multi-touch input.
  const lookPad=document.createElement('div');
@@ -397,7 +412,7 @@ function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
  const mobileInteract=document.createElement('button');
  mobileInteract.id='city-mobile-interact';mobileInteract.type='button';
  mobileInteract.textContent='USE';mobileInteract.disabled=true;mobileInteract.hidden=true;
- mobileInteract.setAttribute('aria-label','Interact with nearby road supplies or gate seal');
+ mobileInteract.setAttribute('aria-label','Interact with nearby road supplies, gate seal or lodge keeper');
  lookPad.insertAdjacentElement('afterend',mobileInteract);
  mobileInteract.addEventListener('click',interactRoad);
  const keys=new Set(),held=new Set();
@@ -581,8 +596,10 @@ function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
    gateButton.hidden=!firstPerson||atlas||!atGate();
    supplyButton.hidden=!firstPerson||atlas||suppliesClaimed||!atSupplies();
    const canSeal=!sealClaimed&&atGate(),canSupplies=!suppliesClaimed&&atSupplies();
-   mobileInteract.disabled=!firstPerson||atlas||(!canSeal&&!canSupplies);
-   mobileInteract.textContent=canSeal?'SEAL':canSupplies?'PICK UP':'USE';
+   const canTalk=canTalkKeeper();
+   if(!canTalk)keeperGreetingUntil=0;
+   mobileInteract.disabled=!firstPerson||atlas||(!canSeal&&!canSupplies&&!canTalk);
+   mobileInteract.textContent=canSeal?'SEAL':canSupplies?'PICK UP':canTalk?'TALK':'USE';
    gateButton.disabled=sealClaimed;
    if(sealClaimed)gateButton.textContent='Gate seal collected';
    const size=resize();
@@ -605,7 +622,7 @@ function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
       }
       const gallery=voxel.caveRoomAt?.(Math.floor(player.x),Math.floor(player.y));
       const subterranean=!!gallery&&!gallery.exposed&&cameraY+voxel.EYE_HEIGHT<voxel.surfaceAt(Math.floor(player.x),Math.floor(player.y)).height+1;
-      status.textContent=(perspective.software?'3D · compatibility · ':'3D · ')+metrics.loaded+'/'+metrics.wanted+' chunks · '+(metrics.vertices/1000).toFixed(0)+'k vertices · '+(voxel.VOXEL_METERS*100)+'cm blocks · elevation '+Math.round(cameraY*voxel.VOXEL_METERS)+'m'+(subterranean?' · CAVERN':'')+' · ~'+Math.round(1000/Math.max(1,metrics.frameAverage))+' fps'+' · '+Math.round(metrics.renderScale*100)+'% render'+' · supplies '+(suppliesClaimed?'8':'0')+'/8'+cityLodgeKeeperCue(voxel,player.x,player.y,cameraY,subterranean);
+      status.textContent=(perspective.software?'3D · compatibility · ':'3D · ')+metrics.loaded+'/'+metrics.wanted+' chunks · '+(metrics.vertices/1000).toFixed(0)+'k vertices · '+(voxel.VOXEL_METERS*100)+'cm blocks · elevation '+Math.round(cameraY*voxel.VOXEL_METERS)+'m'+(subterranean?' · CAVERN':'')+' · ~'+Math.round(1000/Math.max(1,metrics.frameAverage))+' fps'+' · '+Math.round(metrics.renderScale*100)+'% render'+' · supplies '+(suppliesClaimed?'8':'0')+'/8'+cityLodgeKeeperCue(voxel,player.x,player.y,cameraY,subterranean)+(canTalk&&performance.now()<keeperGreetingUntil?' · Keeper: Welcome, traveler.':'');
       status.dataset.renderScale=String(metrics.renderScale);
       status.dataset.viewRadius=String(metrics.viewRadius);
       status.dataset.cavern=String(subterranean);
