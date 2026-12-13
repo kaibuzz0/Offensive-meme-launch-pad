@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 204,
+  "revision": 205,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -370,46 +370,31 @@
       }
     },
     "physics": {
-      "ticket": "MC-V4-PHYS-002",
-      "goal": "Verify and improve callback-only gate support during downward traversal without changing geometric gate collision or fixed-step semantics.",
-      "stage": "NEXT_TICKET",
-      "step": "NEXT_TICKET",
-      "base": "46113eda4f19446967c5055123920a4ee7a089d3",
-      "branch": "automation/v4-physics-002",
-      "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
-      "pr": 272,
+      "ticket": "MC-V4-PHYS-003",
+      "goal": "Prevent grounded step-up through low cave roofs during canonical slope traversal.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "base": null,
+      "branch": "automation/v4-physics-003",
+      "head": null,
+      "pr": null,
       "paths": [
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
       "lease": null,
       "evidence": [
-        "Reserved after checking open PRs #264 #267 #270 #271 changed filenames and all other lane reservations; no overlap. Main source inspected: vertical sweep checks callback-only gate obstruction on ascent but not descent; candidate regression target is falling onto callback-only solid support, not yet reproduced. Preserve existing geometric gate landing and fixed-step rollback.",
-        "{\"branch\":\"automation/v4-physics-002\",\"base\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"head\":\"46113eda4f19446967c5055123920a4ee7a089d3\",\"verification\":\"identical comparison\"}",
-        "SCOPE_READ: city-voxel-physics.js tick lines 262–289 restricts callback-only gateClear to ascent at line 273; stationary support line 338 omits gateClear. Existing input test lines 46–57 covers ascent only. Regression-first: use unobstructed jump control, enable callback support after ascent, assert descending landing above threshold, stable grounded pose and resumed gravity after removal. Runtime defect not yet reproduced; local NOT_RUN.",
-        "{\"commit_sha\":\"30e3bc36c6a42f52df8102f3e0a819249e557252\",\"content_sha\":\"2ec5e5a7fefd33334794d02bc55b6128c009e5fd\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"added\":39,\"deleted\":0,\"local\":\"NOT_RUN\",\"verification\":\"exact readback\"}",
-        "{\"commit_sha\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"content_sha\":\"e8563ceffb513088ef946d3bcc92daa830a36705\",\"path\":\"city-voxel-physics.js\",\"added\":2,\"deleted\":2,\"local\":\"NOT_RUN\",\"verification\":\"exact readback\"}",
-        "{\"number\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272\"}",
-        "Physics Combat: exact-head regular regression, static, benchmark, World V1 and terrain Chromium steps PASS; offline Solo Chromium PASS; PR 272 open draft mergeable true. Physical Android NOT_RUN.",
-        "{\"number\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272\"}",
-        "{\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"runs\":[{\"id\":49008946712,\"job\":150743150435,\"conclusion\":\"success\"},{\"id\":49008946725,\"job\":150743150410,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Post-ready PR open non-draft mergeable; all exact-head job steps successful.\"}",
-        "{\"worker\":\"Engine QA\",\"receipt\":{\"sha\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"pr\":272,\"head\":\"c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726\",\"base\":\"44356b90145cd8d6c61203e8712b60618a7054e5\"},\"error\":null,\"ci\":[49008946712,49008946725]}",
-        "Exact merge SHA push Pages deploy and offline Chromium jobs passed: 150962564667, 150962564656."
+        "Engine QA inspected main 6d3d9a818a6536d5580b25d6be44a0af64b0bfdd moveAxis: intermediate grounded lift samples check structureBlocks/editBlocks but cave ceiling is checked only at final proposedY. Candidate regression: low cave roof crossed during step-up; establish reproducible geometry before changing runtime. Open PRs #264/#267 and other lane paths disjoint. Local NOT_RUN."
       ],
       "checks": {
         "source": "NOT_RUN",
         "local": "NOT_RUN",
-        "ci": "PASS",
-        "merge": "PASS",
-        "release": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "branch": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "ready": "PASS"
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN"
       },
-      "next": "NEXT_TICKET: reserve a coherent nonoverlapping doorway/slope traversal or touch input reliability slice after inspecting current main.",
-      "acceptance": "Deterministic descent regression with unobstructed control and callback-only support; verify no penetration, stable landing and resumed gravity after support removal; preserve existing geometric gate and fixed-step tests.",
+      "next": "CREATE_BRANCH: create reserved branch from freshly verified main after overlap checks.",
+      "after_branch": "SCOPE_READ: establish deterministic low cave roof step-up regression or select a verified slope traversal gap; preserve fixed-step and existing cave semantics.",
+      "acceptance": "Regression proves blocked invalid lift and valid unobstructed slope traversal; exact-head regular and offline CI required.",
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -863,89 +848,7 @@
         "RELEASE_VERIFY",
         "NEXT_TICKET"
       ],
-      "after_branch": "SCOPE_READ: inspect vertical descent and stationary support logic; establish deterministic regression before runtime patch.",
-      "last_task": "Physics Combat",
-      "last_receipt": {
-        "number": 272,
-        "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
-        "draft": true,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272"
-      },
-      "branch_receipt": {
-        "branch": "automation/v4-physics-002",
-        "base": "46113eda4f19446967c5055123920a4ee7a089d3",
-        "head": "46113eda4f19446967c5055123920a4ee7a089d3",
-        "verification": "identical comparison"
-      },
-      "pr_receipt": {
-        "number": 272,
-        "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
-        "draft": false,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/272"
-      },
-      "ci_receipt": {
-        "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
-        "runs": [
-          {
-            "id": 49008946725,
-            "job_id": 150743150410,
-            "conclusion": "success"
-          },
-          {
-            "id": 49008946712,
-            "job_id": 150743150435,
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS"
-      },
-      "post_ready_ci": {
-        "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
-        "runs": [
-          {
-            "id": 49008946712,
-            "job": 150743150435,
-            "conclusion": "success"
-          },
-          {
-            "id": 49008946725,
-            "job": 150743150410,
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS",
-        "verified": "Post-ready PR open non-draft mergeable; all exact-head job steps successful."
-      },
-      "merge_receipt": {
-        "sha": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
-        "pr": 272,
-        "head": "c44c5b02afdbdf70c1fd6c4b78d14b742a5c7726",
-        "base": "44356b90145cd8d6c61203e8712b60618a7054e5"
-      },
-      "release_receipt": {
-        "sha": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
-        "pages": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN",
-        "runs": [
-          {
-            "id": 49076795387,
-            "job": 150962564667,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
-          },
-          {
-            "id": 49076795362,
-            "job": 150962564656,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ]
-      }
+      "last_task": "Engine QA"
     },
     "world": {
       "ticket": "MC-V4-WORLD-002",
