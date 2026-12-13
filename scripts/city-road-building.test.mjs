@@ -200,3 +200,32 @@ test('unreadable build storage blocks placement until absence is confirmed',()=>
  assert.equal(b.place(true,player,site),true);
  assert.equal(writes,1);
 });
+
+test('craft-only read failures preserve bench visibility and recover without duplicate rewards',()=>{
+ const a=api(),store=storage();
+ for(const alreadyCrafted of [false,true]){
+  const seed='craft-read-recovery-'+alreadyCrafted,key=a.KEY+seed,craft=a.CRAFT_KEY+seed;
+  let blocked=false,writes=0;
+  const b=a.create(seed,{
+   getItem(k){if(blocked&&k===craft)throw Error('read denied');return store.getItem(k);},
+   setItem(k,v){writes++;store.setItem(k,v);}
+  });
+  assert.equal(b.place(true,player,site),true);
+  if(alreadyCrafted)assert.equal(b.craftTorch(player,site),true);
+  const original=store.getItem(key),before=writes;
+  blocked=true;
+  assert.equal(b.placed.kind,'workbench');
+  assert.equal(b.crafted,false);
+  assert.equal(b.craftTorch(player,site),false);
+  assert.equal(writes,before);
+  assert.equal(store.getItem(key),original);
+  blocked=false;
+  assert.equal(b.crafted,alreadyCrafted);
+  assert.equal(b.craftTorch(player,site),!alreadyCrafted);
+  assert.equal(b.crafted,true);
+  assert.equal(b.craftTorch(player,site),false);
+  assert.equal(writes,before+(alreadyCrafted?0:1));
+  assert.equal(store.getItem(craft),'torch-1');
+  assert.equal(store.getItem(key),original);
+ }
+});
