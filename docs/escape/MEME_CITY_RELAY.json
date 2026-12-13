@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.5 — RUNTIME DELIVERY + BOUNDED EXECUTION",
-  "revision": 220,
+  "revision": 221,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.5 ESCAPE engineering update",
   "next": "Execute live lane.next; sandbox #271 first eligible integration, physics #272 readiness, world runtime greeting, graphics capture plumbing. QA prioritizes eligible release/merge, then readiness, then actionable runtime/test writes. No new code or merge performed by configuration.",
@@ -372,24 +372,22 @@
     "physics": {
       "ticket": "MC-V4-PHYS-003",
       "goal": "Prevent grounded step-up through low cave roofs during canonical slope traversal.",
-      "stage": "PATCH_SOURCE",
-      "step": "PATCH_SOURCE",
+      "stage": "OPEN_DRAFT_PR",
+      "step": "OPEN_DRAFT_PR",
       "base": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
       "branch": "automation/v4-physics-003",
-      "head": "0cccd13c390827030b3d831dcd1c1d3cb7bb1c24",
+      "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
       "pr": null,
       "paths": [
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "Physics Combat",
-        "expires_at": "2026-12-13T11:16:32.055Z"
-      },
+      "lease": null,
       "evidence": [
         "Engine QA inspected main 6d3d9a818a6536d5580b25d6be44a0af64b0bfdd moveAxis: intermediate grounded lift samples check structureBlocks/editBlocks but cave ceiling is checked only at final proposedY. Candidate regression: low cave roof crossed during step-up; establish reproducible geometry before changing runtime. Open PRs #264/#267 and other lane paths disjoint. Local NOT_RUN.",
         "{\"branch\":\"automation/v4-physics-003\",\"base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"head\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"verification\":\"identical comparison\"}",
-        "{\"commit_sha\":\"0cccd13c390827030b3d831dcd1c1d3cb7bb1c24\",\"content_sha\":\"0a8b1bb2a70d36fc2abcd9a4fd1c0b705e3f42f0\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"verified\":true,\"local\":\"NOT_RUN\",\"test_bytes\":751}"
+        "{\"commit_sha\":\"0cccd13c390827030b3d831dcd1c1d3cb7bb1c24\",\"content_sha\":\"0a8b1bb2a70d36fc2abcd9a4fd1c0b705e3f42f0\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"verified\":true,\"local\":\"NOT_RUN\",\"test_bytes\":751}",
+        "{\"receipt\":{\"commit_sha\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"content_sha\":\"99619bffeb54a666037b42b6c781eb4babaadcdd\",\"path\":\"city-voxel-physics.js\",\"verified\":true,\"local\":\"NOT_RUN\",\"runtime_added_bytes\":109,\"runtime_deleted_bytes\":111},\"error\":null}"
       ],
       "checks": {
         "source": "NOT_RUN",
@@ -398,7 +396,7 @@
         "release": "NOT_RUN",
         "branch": "PASS"
       },
-      "next": "PATCH_SOURCE: prevent covered cave roof crossing during grounded lift; verify fixture geometry and preserve open slope control.",
+      "next": "OPEN_DRAFT_PR: open scoped draft and run exact-head regular and offline CI; validate cave fixture and open slope control.",
       "after_branch": "SCOPE_READ: establish deterministic low cave roof step-up regression or select a verified slope traversal gap; preserve fixed-step and existing cave semantics.",
       "acceptance": "Regression proves blocked invalid lift and valid unobstructed slope traversal; exact-head regular and offline CI required.",
       "history": [
@@ -862,12 +860,25 @@
         "verification": "identical comparison"
       },
       "last_receipt": {
-        "commit_sha": "0cccd13c390827030b3d831dcd1c1d3cb7bb1c24",
-        "content_sha": "0a8b1bb2a70d36fc2abcd9a4fd1c0b705e3f42f0",
-        "path": "scripts/city-voxel-physics-input.test.mjs",
+        "receipt": {
+          "commit_sha": "24757464baf0e1980dac17c578c2afecf3b05ef0",
+          "content_sha": "99619bffeb54a666037b42b6c781eb4babaadcdd",
+          "path": "city-voxel-physics.js",
+          "verified": true,
+          "local": "NOT_RUN",
+          "runtime_added_bytes": 109,
+          "runtime_deleted_bytes": 111
+        },
+        "error": null
+      },
+      "source_receipt": {
+        "commit_sha": "24757464baf0e1980dac17c578c2afecf3b05ef0",
+        "content_sha": "99619bffeb54a666037b42b6c781eb4babaadcdd",
+        "path": "city-voxel-physics.js",
         "verified": true,
         "local": "NOT_RUN",
-        "test_bytes": 751
+        "runtime_added_bytes": 109,
+        "runtime_deleted_bytes": 111
       }
     },
     "world": {
