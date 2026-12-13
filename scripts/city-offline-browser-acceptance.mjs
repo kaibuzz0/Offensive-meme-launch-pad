@@ -3,7 +3,7 @@
 // not physical Android evidence.
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
-import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,rm,mkdir,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -22,6 +22,17 @@ function send(method,params={}){
   pending.set(id,{resolve:v=>{clearTimeout(timer);resolve(v);},reject:e=>{clearTimeout(timer);reject(e);}});
   ws.send(JSON.stringify({id,method,params}));
  });
+}
+async function capturePng(filename){
+ const {data}=await send('Page.captureScreenshot',{format:'png',fromSurface:true});
+ const png=Buffer.from(data,'base64');
+ assert.ok(png.length>=33,'PNG header present');
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ assert.equal(png.toString('ascii',12,16),'IHDR');
+ assert.ok(png.readUInt32BE(16)>0&&png.readUInt32BE(20)>0,'nonzero PNG dimensions');
+ const dir=path.resolve('artifacts/city-offline-browser');
+ await mkdir(dir,{recursive:true});
+ await writeFile(path.join(dir,filename),png);
 }
 async function evaluate(expression){
  const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
@@ -112,6 +123,7 @@ try{
  // SwiftShader enables WebGL in headless CI; this is not hardware GPU proof.
  const rendererReady=renderer=>until(()=>evaluate(`(()=>{const s=document.querySelector('#city-voxel-status');return s?.dataset.renderer===${JSON.stringify(renderer)}&&s.dataset.physicsUnavailable==='false'&&/chunks/.test(s.textContent)&&Number(s.textContent.match(/(\\d+)\\/\\d+ chunks/)?.[1])>0})()`),'visible '+renderer+' terrain',60000);
  await rendererReady('canvas');
+ await capturePng('canvas-baseline.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('webgl');
  const accelerated=await state();
