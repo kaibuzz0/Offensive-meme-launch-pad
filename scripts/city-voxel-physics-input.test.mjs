@@ -94,3 +94,22 @@ test('callback-only gate supports descent and releases the player when removed',
  assert.equal(pose.y,floor,'removing support resumes gravity to terrain');
  assert.equal(pose.grounded,true);
 });
+
+test('grounded step-up cannot cross a covered cave roof at the capsule edge',()=>{
+ const slope={
+  ...world,
+  surfaceAt:x=>({height:x>=1?12:10,water:false}),
+  caveRoomAt:(x,z)=>x===1&&z===0?{floor:10,ceiling:12,exposed:false}:null
+ };
+ const start={x:.5,z:.9};
+ const blocked=root.CityVoxelPhysics.createController(slope,start);
+ const open=root.CityVoxelPhysics.createController({...slope,caveRoomAt:()=>null},start);
+ for(let i=0;i<4;i++){
+  blocked.tick({right:1},1/60);
+  open.tick({right:1},1/60);
+ }
+ assert.ok(open.snapshot().x>=1,'unobstructed slope remains traversable');
+ assert.equal(open.snapshot().y,13);
+ assert.ok(blocked.snapshot().x<.73,'covered roof blocks the capsule before entry');
+ assert.equal(blocked.snapshot().y,11);
+});
