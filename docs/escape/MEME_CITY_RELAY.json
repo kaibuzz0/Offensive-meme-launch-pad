@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.6 — RECEIPT RECOVERY + FEATURE DELIVERY",
-  "revision": 232,
+  "revision": 233,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.6 configuration update",
   "next": "First eligible #273 guarded merge; world #274 READY_PR; physics draft; graphics deterministic aim then actual cyan-pixel verification. Preserve all acceptance gates and history.",
@@ -818,9 +818,9 @@
     "world": {
       "ticket": "MC-V4-WORLD-002",
       "goal": "Extend populated lodge interaction with a read-only keeper greeting through the existing USE action when nearby, without altering economy, saves or existing gate/supply priority.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
-      "next": "READY_PR: fresh PR #274 exact-head metadata and CI receipt check; acquire lane lease, mark draft ready, confirm non-draft receipt, then ENQUEUE (or CI_REVIEW if required checks rerun). Browser keeper greeting near/far, keyboard E, touchscreen TALK, expiry and durable-storage assertions already passed on recorded head; no repeated source investigation.",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
+      "next": "ENQUEUE: verify post-ready exact-head CI and admit PR #274 under both leases.",
       "branch": "automation/v4-world-002",
       "base": "b972d129f03d5baa493f087211485f1abd351b5a",
       "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
@@ -830,10 +830,7 @@
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World",
-        "expires_at": "2026-12-13T16:40:07.923Z"
-      },
+      "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
@@ -842,7 +839,8 @@
         "{\"receipt\":{\"commit_sha\":\"5904c2468fd21fea8ff56d0f8147c34d8873714f\",\"content_sha\":\"690a31c2d2745098face0762b2d66bc49d8745ea\",\"path\":\"scripts/city-lodge-trader-route.test.mjs\",\"added_test_bytes\":1739,\"verified\":true,\"local\":\"NOT_RUN\"},\"error\":null}",
         "{\"receipt\":{\"commit_sha\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"content_sha\":\"e77f424b8251f6625adebeb530d2d46a3c621b20\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"added_test_bytes\":1942,\"added_test_lines\":24,\"local\":\"NOT_RUN\",\"verified\":true,\"diff\":[{\"filename\":\"scripts/city-terrain-browser-smoke.mjs\",\"status\":\"modified\",\"additions\":24,\"deletions\":0,\"changes\":24,\"previous_filename\":null}]},\"error\":null}",
         "{\"draft_pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"ci\":\"NOT_RUN\"}",
-        "V4.6 verified exact-head regular/offline jobs, all steps success; job 151032151625 logs 1274 pass, 0 fail, 3 TODO and PASS rendered lodge keeper HUD near/far. Inspected exact-head browser source: real keyboard, touch TALK, expiry and unchanged durable storage assertions execute inside successful browser step. Physical Android NOT_RUN."
+        "V4.6 verified exact-head regular/offline jobs, all steps success; job 151032151625 logs 1274 pass, 0 fail, 3 TODO and PASS rendered lodge keeper HUD near/far. Inspected exact-head browser source: real keyboard, touch TALK, expiry and unchanged durable storage assertions execute inside successful browser step. Physical Android NOT_RUN.",
+        "{\"pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"draft\":false,\"verified_at\":\"2026-12-13T16:37:12.641Z\"}"
       ],
       "checks": {
         "source": "PASS",
@@ -855,7 +853,8 @@
         "test_source": "PASS",
         "regular": "PASS",
         "offline": "PASS",
-        "cue_browser": "PASS"
+        "cue_browser": "PASS",
+        "ready": "PASS"
       },
       "acceptance": "Existing keeper proximity and vertical/subterranean guard; gate and supply actions retain priority; greeting available through keyboard E and mobile USE, no persistence or economy mutation; actual browser acceptance near/far and offline required.",
       "after_branch": "SCOPE_READ: inspect interactRoad, mobile USE state and existing keeper cue; define greeting lifetime and regression/browser acceptance without modifying shared APIs.",
@@ -1094,6 +1093,12 @@
         "regular": "PASS",
         "offline": "PASS",
         "verified": "Fresh exact-head GitHub workflow and individual job/step verification in V4.6 configuration session"
+      },
+      "ready_receipt": {
+        "pr": 274,
+        "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
+        "draft": false,
+        "verified_at": "2026-12-13T16:37:12.641Z"
       }
     },
     "sandbox": {
