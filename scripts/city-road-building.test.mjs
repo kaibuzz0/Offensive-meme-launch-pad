@@ -171,3 +171,32 @@ test('crafting rejects a workbench blocked between refresh and persisted validat
  assert.equal(store.getItem(a.CRAFT_KEY+seed),null);
  assert.equal(b.crafted,false);
 });
+
+test('placement eligibility fails closed for malformed and future build records',()=>{
+ const a=api(),seed='blocked-placement',key=a.KEY+seed;
+ for(const raw of ['{invalid',JSON.stringify({version:2,seed,kind:'workbench',x:15,z:24})]){
+  const store=storage();store.setItem(key,raw);
+  let writes=0;
+  const b=a.create(seed,{getItem:k=>store.getItem(k),setItem:(k,v)=>{writes++;store.setItem(k,v);}});
+  assert.equal(b.canPlace(true,player,site),false);
+  assert.equal(b.place(true,player,site),false);
+  assert.equal(writes,0);
+  assert.equal(store.getItem(key),raw);
+ }
+});
+test('unreadable build storage blocks placement until absence is confirmed',()=>{
+ const a=api(),seed='unreadable-placement',key=a.KEY+seed,store=storage();
+ let blocked=true,writes=0;
+ const b=a.create(seed,{
+  getItem(k){if(blocked&&k===key)throw Error('read denied');return store.getItem(k);},
+  setItem(k,v){writes++;store.setItem(k,v);}
+ });
+ assert.equal(b.canPlace(true,player,site),false);
+ assert.equal(b.place(true,player,site),false);
+ assert.equal(writes,0);
+ blocked=false;
+ assert.equal(store.getItem(key),null);
+ assert.equal(b.canPlace(true,player,site),true);
+ assert.equal(b.place(true,player,site),true);
+ assert.equal(writes,1);
+});

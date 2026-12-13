@@ -64,6 +64,8 @@
    get placed(){refresh();return saved;},
    canPlace(suppliesClaimed,position,site){
     refresh();
+    // Only a confirmed absent record permits placement; corrupt or unreadable saves are occupied.
+    try{if(storage.getItem(key)!==null)return false;}catch{return false;}
     return !saved&&!!suppliesClaimed&&!!position&&validSite(site)&&
      Number.isFinite(position.x)&&Number.isFinite(position.z)&&
      Math.hypot(position.x-site.x,position.z-site.z)<10;
