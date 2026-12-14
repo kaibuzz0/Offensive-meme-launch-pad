@@ -33,11 +33,41 @@ async function capturePng(filename){
  const dir=path.resolve('artifacts/city-offline-browser');
  await mkdir(dir,{recursive:true});
  await writeFile(path.join(dir,filename),png);
+ return data;
 }
 async function evaluate(expression){
  const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
  if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);
  return result.result.value;
+}
+// Decode the actual compositor PNG in Chromium, not the renderer's internal buffer.
+async function cyanPixels(data){
+ return evaluate(`(async()=>{
+  const img=new Image();img.src='data:image/png;base64,'+${JSON.stringify(data)};
+  await img.decode();
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+  const x=Math.floor(c.width*.2),y=Math.floor(c.height*.15);
+  const w=Math.floor(c.width*.6),h=Math.floor(c.height*.7);
+  const pixels=ctx.getImageData(x,y,w,h).data;
+  let count=0;
+  for(let i=0;i<pixels.length;i+=4){
+   const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+   if(pixels[i+3]>240&&g>85&&b>100&&g-r>40&&b-r>50&&Math.abs(g-b)<85)count++;
+  }
+  return count;
+ })()`);
+}
+async function assertCyanCapture(filename){
+ const data=await capturePng(filename);
+ const count=await cyanPixels(data);
+ // Negative control: same PNG decoder and classifier, neutral gray image.
+ const neutral=await evaluate(`(()=>{const c=document.createElement('canvas');
+ c.width=891;c.height=411;const ctx=c.getContext('2d');ctx.fillStyle='#888';
+ ctx.fillRect(0,0,c.width,c.height);return c.toDataURL('image/png').split(',')[1]})()`);
+ assert.equal(await cyanPixels(neutral),0,'neutral negative control');
+ assert.ok(count>=32,filename+' must contain visible cyan pixels; found '+count);
+ console.log(JSON.stringify({filename,cyanPixels:count,negativeControl:0}));
 }
 async function until(fn,label,ms=30000){
  let last;const deadline=Date.now()+ms;
@@ -159,13 +189,13 @@ try{
  }
  await assertAim();
  // Capture the disposable pre-pickup pose in both backends before interaction.
- await capturePng('webgl-pre-pickup.png');
+ await assertCyanCapture('webgl-pre-pickup.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('canvas');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'Canvas pre-pickup pose');
  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),null,'capture before pickup');
  await assertAim();
- await capturePng('canvas-pre-pickup.png');
+ await assertCyanCapture('canvas-pre-pickup.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('webgl');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'WebGL pickup pose after capture');
