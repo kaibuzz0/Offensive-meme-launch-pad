@@ -164,3 +164,32 @@ test('lodge keeper HUD cue respects seeded proximity and underground boundaries'
   assert.equal(w.caveCacheSize(),caves);
  }
 });
+
+test('keeper greeting dispatch preserves road action priority and is transient',()=>{
+ const source=readFileSync(new URL('../city-terrain-mode.js',import.meta.url),'utf8');
+ const handler=source.match(/ function interactRoad\(\)\{[\s\S]*?\n \}/)?.[0];
+ assert.ok(handler,'canonical interaction handler must exist');
+ const calls=[];
+ const state={running:true,paused:false,firstPerson:true,atlas:false,sealClaimed:false,suppliesClaimed:false,keeperGreetingUntil:0,gate:true,supplies:true,talk:true,performance:{now:()=>100},claimSeal:()=>calls.push('seal'),claimSupplies:()=>calls.push('supplies')};
+ state.atGate=()=>state.gate;state.atSupplies=()=>state.supplies;state.canTalkKeeper=()=>state.talk;
+ vm.createContext(state);
+ vm.runInContext(handler,state);
+ state.interactRoad();
+ assert.deepEqual(calls,['seal']);
+ assert.equal(state.keeperGreetingUntil,0);
+ state.sealClaimed=true;state.interactRoad();
+ assert.deepEqual(calls,['seal','supplies']);
+ assert.equal(state.keeperGreetingUntil,0);
+ state.suppliesClaimed=true;state.interactRoad();
+ assert.equal(state.keeperGreetingUntil,4100);
+ assert.deepEqual(calls,['seal','supplies']);
+ for(const [key,value] of [['running',false],['paused',true],['firstPerson',false],['atlas',true],['talk',false]]){
+  const previous=state[key];state[key]=value;state.keeperGreetingUntil=0;
+  state.interactRoad();assert.equal(state.keeperGreetingUntil,0,key);
+  state[key]=previous;
+ }
+ assert.ok(source.includes("mobileInteract.addEventListener('click',interactRoad)"));
+ assert.ok(source.includes("if(e.key.toLowerCase()==='e')interactRoad()"));
+ assert.ok(source.includes('if(!canTalk)keeperGreetingUntil=0'));
+ assert.ok(source.includes('canTalk&&performance.now()<keeperGreetingUntil'));
+});

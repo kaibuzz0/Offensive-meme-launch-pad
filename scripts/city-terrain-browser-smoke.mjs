@@ -264,6 +264,30 @@ try{
    const hud=await evalPage('(()=>{const e=document.getElementById("city-voxel-status");return {x:Number(e.dataset.worldX),z:Number(e.dataset.worldZ),text:e.textContent};})()');
    assert.ok(Math.hypot(hud.x-pose.x,hud.z-pose.y)<2,'saved keeper fixture pose must actually load');
    assert.equal(hud.text.includes("Lodge keeper nearby"),near,'rendered keeper cue must match proximity');
+   const greeting=()=>evalPage('document.getElementById("city-voxel-status").textContent.includes("Keeper: Welcome, traveler.")');
+   const durable=()=>evalPage('JSON.stringify(Object.keys(localStorage).sort().filter(k=>!k.startsWith("meme-city-terrain-position-v1:")).map(k=>[k,localStorage.getItem(k)]))');
+   const before=await durable();
+   assert.equal(await greeting(),false,'greeting must not appear before interaction');
+   await request('Input.dispatchKeyEvent',{type:'keyDown',key:'e',code:'KeyE',windowsVirtualKeyCode:69});
+   await request('Input.dispatchKeyEvent',{type:'keyUp',key:'e',code:'KeyE',windowsVirtualKeyCode:69});
+   if(near){
+    await waitFor(greeting,'keeper keyboard greeting',3000);
+    await waitFor(async()=>!(await greeting()),'keeper greeting expires',8000);
+    await request('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+    try{
+     const button=await evalPage('(()=>{const e=document.getElementById("city-mobile-interact"),r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,enabled:!e.disabled&&!e.hidden,label:e.textContent,visible:r.width>0&&r.height>0};})()');
+     assert.ok(button.enabled&&button.visible&&button.label==='TALK','nearby keeper exposes mobile TALK');
+     await request('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:button.x,y:button.y}]});
+     await request('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+     await waitFor(greeting,'keeper touchscreen greeting',3000);
+     await waitFor(async()=>!(await greeting()),'touchscreen greeting expires',8000);
+    }finally{await request('Emulation.setTouchEmulationEnabled',{enabled:false});}
+   }else{
+    await new Promise(resolve=>setTimeout(resolve,350));
+    assert.equal(await greeting(),false,'distant keyboard interaction must not greet');
+   }
+   assert.equal(await durable(),before,'keeper interaction must not change durable non-position storage');
+
   }
   console.log('PASS: rendered lodge keeper HUD near/far acceptance');
  }finally{
