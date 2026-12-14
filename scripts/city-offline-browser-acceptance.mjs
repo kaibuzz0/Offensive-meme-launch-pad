@@ -81,9 +81,14 @@ try{
   const crate=voxel.gateRoad.supplies;
   const physics=CityVoxelPhysics.createController(voxel,{x:crate.x,z:crate.z});
   const pose=physics.snapshot();
+  const flags=voxel.gateRoad.parts.filter(p=>p.x===crate.x+1.6&&p.z===crate.z+1.1&&p.y===crate.y+7&&p.w===4&&p.h===2.8&&p.d===.22&&p.color?.join(',')==='0.2,0.85,0.95');
+  if(flags.length!==1)throw Error('unique cyan supply flag required');
+  const flag=flags[0],dx=flag.x+flag.w/2-pose.x,dz=flag.z+flag.d/2-pose.z,dy=flag.y+flag.h/2-(pose.y+voxel.EYE_HEIGHT);
+  const aimYaw=Math.atan2(dx,dz),aimPitch=Math.atan2(dy,Math.hypot(dx,dz));
+  if(!Number.isFinite(aimYaw)||!Number.isFinite(aimPitch)||Math.hypot(dx,dz)<=1||Math.abs(aimPitch)>1)throw Error('invalid supply camera aim');
   localStorage.setItem('meme-city-terrain-seed-v1',seed);
   localStorage.setItem('meme-city-terrain-position-v1:'+seed,JSON.stringify({version:atlas.version,seed,x:pose.x,y:pose.z,vertical:pose.y,yaw:0,pitch:0}));
-  return {seed,x:pose.x,z:pose.z};
+  return {seed,x:pose.x,z:pose.z,feetY:pose.y,aimYaw,aimPitch};
  })()`);
  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await navigate(base+'index.html');
@@ -95,7 +100,7 @@ try{
  await evaluate("document.querySelector('#start-button').click();true");
  await until(()=>evaluate("document.querySelector('#city-voxel-status')?.dataset.playerMode==='first-person'"),'offline first person');
  await until(()=>evaluate("document.querySelector('#city-voxel-status')?.dataset.physicsUnavailable==='false'"),'working shared physics');
- const state=()=>evaluate("(()=>{const d=document.querySelector('#city-voxel-status').dataset;return {x:Number(d.worldX),z:Number(d.worldZ),renderer:d.renderer}})()");
+ const state=()=>evaluate("(()=>{const d=document.querySelector('#city-voxel-status').dataset;return {x:Number(d.worldX),z:Number(d.worldZ),renderer:d.renderer,lookYaw:Number(d.lookYaw),lookPitch:Number(d.lookPitch),elevation:Number(d.elevation)}})()");
  const before=await state();
  assert.ok(Math.hypot(before.x-fixture.x,before.z-fixture.z)<.1,'restored fixture pose');
  // Use the actual game interaction, not an inventory write by the harness.
@@ -135,8 +140,7 @@ try{
  const pickupPos='meme-city-terrain-position-v1:'+fixture.seed;
  await evaluate(`(()=>{
   const saved=JSON.parse(localStorage.getItem(${JSON.stringify(pickupPos)}));
-  saved.x=${fixture.x};saved.y=${fixture.z};saved.yaw=0;saved.pitch=0;
-  delete saved.vertical;
+  saved.x=${fixture.x};saved.y=${fixture.z};saved.yaw=${fixture.aimYaw};saved.pitch=${fixture.aimPitch};saved.vertical=${fixture.feetY};
   localStorage.setItem(${JSON.stringify(pickupPos)},JSON.stringify(saved));
   localStorage.removeItem(${JSON.stringify(key)});
   return true;
@@ -147,12 +151,20 @@ try{
  await evaluate("document.querySelector('#start-button').click();true");
  await rendererReady('webgl');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'identical pickup pose');
+ async function assertAim(){
+  const p=await state();
+  assert.ok(Math.hypot(p.x-fixture.x,p.z-fixture.z)<.1&&Math.abs(p.elevation-fixture.feetY)<.1,'matching camera position');
+  assert.ok(Math.abs(Math.atan2(Math.sin(p.lookYaw-fixture.aimYaw),Math.cos(p.lookYaw-fixture.aimYaw)))<.03&&Math.abs(p.lookPitch-fixture.aimPitch)<.03,'matching camera direction');
+  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),null,'capture before pickup');
+ }
+ await assertAim();
  // Capture the disposable pre-pickup pose in both backends before interaction.
  await capturePng('webgl-pre-pickup.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('canvas');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'Canvas pre-pickup pose');
  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),null,'capture before pickup');
+ await assertAim();
  await capturePng('canvas-pre-pickup.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('webgl');
