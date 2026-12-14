@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 260,
+  "revision": 261,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -300,8 +300,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-003",
       "goal": "Prevent grounded step-up through low cave roofs during canonical slope traversal.",
-      "stage": "MERGE",
-      "step": "MERGE",
+      "stage": "RELEASE_VERIFY",
+      "step": "RELEASE_VERIFY",
       "base": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
       "branch": "automation/v4-physics-003",
       "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
@@ -310,10 +310,7 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA 2026-12-14T16:26:18Z",
-        "expires_at": "2026-12-14T16:29:51.470Z"
-      },
+      "lease": null,
       "evidence": [
         "Engine QA inspected main 6d3d9a818a6536d5580b25d6be44a0af64b0bfdd moveAxis: intermediate grounded lift samples check structureBlocks/editBlocks but cave ceiling is checked only at final proposedY. Candidate regression: low cave roof crossed during step-up; establish reproducible geometry before changing runtime. Open PRs #264/#267 and other lane paths disjoint. Local NOT_RUN.",
         "{\"branch\":\"automation/v4-physics-003\",\"base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"head\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"verification\":\"identical comparison\"}",
@@ -323,7 +320,8 @@
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/275\"},\"error\":null}",
         "V4.7 independently verified PR #275 open draft mergeable, exact head and both jobs, all steps PASS. Regular log explicitly confirms grounded step-up cannot cross a covered cave roof at capsule edge (test 858), 1275 pass, 0 fail, 3 TODO. No device test.",
         "{\"worker\":\"engine-qa-20261214T131908Z\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":false,\"runs\":[{\"id\":49126166824,\"status\":\"completed\",\"conclusion\":\"success\"},{\"id\":49126166550,\"status\":\"completed\",\"conclusion\":\"success\"}],\"jobs\":[151118307632,151118307952]}",
-        "{\"operation\":\"ENQUEUE\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"runs\":[49126166550,49126166824],\"jobs\":[151118307632,151118307952],\"result\":\"PASS\",\"worker\":\"Engine QA enqueue 2026-12-14T15:20:46Z\"}"
+        "{\"operation\":\"ENQUEUE\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"runs\":[49126166550,49126166824],\"jobs\":[151118307632,151118307952],\"result\":\"PASS\",\"worker\":\"Engine QA enqueue 2026-12-14T15:20:46Z\"}",
+        "{\"lane\":\"physics\",\"ticket\":\"MC-V4-PHYS-003\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"merge_sha\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"base\":\"4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539\",\"step\":\"RELEASE_VERIFY\",\"worker\":\"Engine QA 2026-12-14T16:26:18Z\",\"runs\":[49126166550,49126166824],\"jobs\":[151118307632,151118307952]}"
       ],
       "checks": {
         "source": "PASS",
@@ -336,9 +334,10 @@
         "offline": "PASS",
         "cave_regression": "PASS",
         "physicalAndroid": "NOT_RUN",
-        "ready": "PASS"
+        "ready": "PASS",
+        "merge": "PASS"
       },
-      "next": "MERGE: verify current main compatibility, policy and exact-head CI under dual lease.",
+      "next": "RELEASE_VERIFY: verify exact merge SHA Pages and offline push jobs.",
       "after_branch": "SCOPE_READ: establish deterministic low cave roof step-up regression or select a verified slope traversal gap; preserve fixed-step and existing cave semantics.",
       "acceptance": "Regression proves blocked invalid lift and valid unobstructed slope traversal; exact-head regular and offline CI required.",
       "history": [
@@ -845,6 +844,16 @@
         "regular": "PASS",
         "offline": "PASS",
         "verified": "V4.7 migration: fresh exact-head workflows and all job steps successful"
+      },
+      "merge_sha": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
+      "merge_receipt": {
+        "lane": "physics",
+        "ticket": "MC-V4-PHYS-003",
+        "pr": 275,
+        "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
+        "merge_sha": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
+        "base": "4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539",
+        "step": "RELEASE_VERIFY"
       }
     },
     "world": {
@@ -1917,11 +1926,16 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine QA 2026-12-14T16:26:18Z",
-      "expires_at": "2026-12-14T16:29:51.470Z"
+    "lease": null,
+    "active": {
+      "lane": "physics",
+      "ticket": "MC-V4-PHYS-003",
+      "pr": 275,
+      "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
+      "merge_sha": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
+      "base": "4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539",
+      "step": "RELEASE_VERIFY"
     },
-    "active": null,
     "queue": [
       {
         "lane": "physics",
