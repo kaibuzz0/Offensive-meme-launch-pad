@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 267,
+  "revision": 268,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -94,49 +94,19 @@
       }
     },
     "physics": {
-      "ticket": "MC-V4-PHYS-003",
-      "goal": "Prevent grounded step-up through low cave roofs during canonical slope traversal.",
-      "stage": "NEXT_TICKET",
-      "step": "NEXT_TICKET",
-      "base": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
-      "branch": "automation/v4-physics-003",
-      "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
-      "pr": 275,
+      "ticket": "MC-V4-PHYS-004",
+      "goal": "Make teleport reject unavailable edit collision queries atomically rather than throw during save restore or fast travel.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "base": null,
+      "head": null,
+      "branch": "automation/v4-physics-004",
+      "pr": null,
       "paths": [
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
       "lease": null,
-      "evidence": [
-        "Engine QA inspected main 6d3d9a818a6536d5580b25d6be44a0af64b0bfdd moveAxis: intermediate grounded lift samples check structureBlocks/editBlocks but cave ceiling is checked only at final proposedY. Candidate regression: low cave roof crossed during step-up; establish reproducible geometry before changing runtime. Open PRs #264/#267 and other lane paths disjoint. Local NOT_RUN.",
-        "{\"branch\":\"automation/v4-physics-003\",\"base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"head\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"verification\":\"identical comparison\"}",
-        "{\"commit_sha\":\"0cccd13c390827030b3d831dcd1c1d3cb7bb1c24\",\"content_sha\":\"0a8b1bb2a70d36fc2abcd9a4fd1c0b705e3f42f0\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"verified\":true,\"local\":\"NOT_RUN\",\"test_bytes\":751}",
-        "{\"receipt\":{\"commit_sha\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"content_sha\":\"99619bffeb54a666037b42b6c781eb4babaadcdd\",\"path\":\"city-voxel-physics.js\",\"verified\":true,\"local\":\"NOT_RUN\",\"runtime_added_bytes\":109,\"runtime_deleted_bytes\":111},\"error\":null}",
-        "V4.6 independently verified branch compare: two ahead, zero behind current main 6d3d9a8; only city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs changed. No open PR for this branch in retrieved list. Candidate not tested.",
-        "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/275\"},\"error\":null}",
-        "V4.7 independently verified PR #275 open draft mergeable, exact head and both jobs, all steps PASS. Regular log explicitly confirms grounded step-up cannot cross a covered cave roof at capsule edge (test 858), 1275 pass, 0 fail, 3 TODO. No device test.",
-        "{\"worker\":\"engine-qa-20261214T131908Z\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":false,\"runs\":[{\"id\":49126166824,\"status\":\"completed\",\"conclusion\":\"success\"},{\"id\":49126166550,\"status\":\"completed\",\"conclusion\":\"success\"}],\"jobs\":[151118307632,151118307952]}",
-        "{\"operation\":\"ENQUEUE\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"runs\":[49126166550,49126166824],\"jobs\":[151118307632,151118307952],\"result\":\"PASS\",\"worker\":\"Engine QA enqueue 2026-12-14T15:20:46Z\"}",
-        "{\"lane\":\"physics\",\"ticket\":\"MC-V4-PHYS-003\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"merge_sha\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"base\":\"4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539\",\"step\":\"RELEASE_VERIFY\",\"worker\":\"Engine QA 2026-12-14T16:26:18Z\",\"runs\":[49126166550,49126166824],\"jobs\":[151118307632,151118307952]}",
-        "{\"sha\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"screenshots\":\"NOT_RUN\",\"runs\":[{\"id\":49334863614,\"job\":151813757966,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":49334863992,\"job\":151813759649,\"conclusion\":\"success\",\"chromium\":\"success\"}]}"
-      ],
-      "checks": {
-        "source": "PASS",
-        "local": "NOT_RUN",
-        "ci": "PASS",
-        "release": "PASS",
-        "branch": "PASS",
-        "draft_pr": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "cave_regression": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "ready": "PASS",
-        "merge": "PASS"
-      },
-      "next": "NEXT_TICKET: inspect current main physics for a meaningful deterministic traversal or input improvement; reserve disjoint scope before branch creation.",
-      "after_branch": "SCOPE_READ: establish deterministic low cave roof step-up regression or select a verified slope traversal gap; preserve fixed-step and existing cave semantics.",
-      "acceptance": "Regression proves blocked invalid lift and valid unobstructed slope traversal; exact-head regular and offline CI required.",
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -758,90 +728,18 @@
         "RELEASE_VERIFY",
         "NEXT_TICKET"
       ],
-      "last_task": "Physics Combat",
-      "branch_receipt": {
-        "branch": "automation/v4-physics-003",
-        "base": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
-        "head": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
-        "verification": "identical comparison"
-      },
-      "last_receipt": {
-        "receipt": {
-          "commit_sha": "24757464baf0e1980dac17c578c2afecf3b05ef0",
-          "content_sha": "99619bffeb54a666037b42b6c781eb4babaadcdd",
-          "path": "city-voxel-physics.js",
-          "verified": true,
-          "local": "NOT_RUN",
-          "runtime_added_bytes": 109,
-          "runtime_deleted_bytes": 111
-        },
-        "error": null
-      },
-      "source_receipt": {
-        "commit_sha": "24757464baf0e1980dac17c578c2afecf3b05ef0",
-        "content_sha": "99619bffeb54a666037b42b6c781eb4babaadcdd",
-        "path": "city-voxel-physics.js",
-        "verified": true,
+      "checks": {
+        "source": "NOT_RUN",
         "local": "NOT_RUN",
-        "runtime_added_bytes": 109,
-        "runtime_deleted_bytes": 111
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN"
       },
-      "pr_receipt": {
-        "number": 275,
-        "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
-        "draft": true,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/275"
-      },
-      "ci_receipt": {
-        "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
-        "runs": [
-          {
-            "id": 49126166550,
-            "job": 151118307632,
-            "conclusion": "success"
-          },
-          {
-            "id": 49126166824,
-            "job": 151118307952,
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS",
-        "verified": "V4.7 migration: fresh exact-head workflows and all job steps successful"
-      },
-      "merge_sha": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
-      "merge_receipt": {
-        "lane": "physics",
-        "ticket": "MC-V4-PHYS-003",
-        "pr": 275,
-        "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
-        "merge_sha": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
-        "base": "4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539",
-        "step": "RELEASE_VERIFY"
-      },
-      "release_receipt": {
-        "sha": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
-        "pages": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "screenshots": "NOT_RUN",
-        "runs": [
-          {
-            "id": 49334863614,
-            "job": 151813757966,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
-          },
-          {
-            "id": 49334863992,
-            "job": 151813759649,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ]
-      }
+      "evidence": [
+        "Current main teleport catches floorAt and collisionUnavailable from structureBlocks but editBlocks is outside catch; invalid or throwing edit adapter can escape teleport instead of returning false. Candidate regression: failed teleport preserves pose and partial fixed-step accumulator; valid teleport still succeeds. Open PRs 264,267,276 filenames and other lane reservations disjoint. Defect not executed yet."
+      ],
+      "next": "CREATE_BRANCH: create isolated physics-004 branch from fresh main after scope checks.",
+      "after_branch": "PATCH_TEST: add deterministic teleport rejection regression for throwing and nonboolean edit adapters, preserving pose and successful teleport control.",
+      "acceptance": "Unavailable edit collision must reject teleport without mutation or exception; valid teleport remains functional; exact-head regular and offline CI required."
     },
     "world": {
       "ticket": "MC-V4-WORLD-002",
