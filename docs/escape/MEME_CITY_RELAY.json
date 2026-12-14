@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 264,
+  "revision": 265,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,11 +11,11 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "PATCH_TEST",
-      "step": "PATCH_TEST",
+      "stage": "CI_REVIEW",
+      "step": "CI_REVIEW",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
-      "head": "365dd13a0a20432fa22ff341732c53a78cf24265",
+      "head": "92222847bb126c200e363189959db7bd00a86374",
       "pr": 267,
       "paths": [
         "city-voxel-world.js",
@@ -23,10 +23,7 @@
         "scripts/city-offline-browser-acceptance.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "Graphics Integration pixel gate 11",
-        "expires_at": "2026-12-14T19:00:10.565Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -49,23 +46,24 @@
         "V4.6 verified current exact-head regular/offline CI and PNG upload success. Artifact 16659154190, 342572 bytes; image contents not accessible through connector. Renderer source line 381 forward=(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)); terrain-mode passes feet y and saved yaw/pitch. Flag part at supplies.x+1.6,z+1.1,y+7, w4,h2.8,d.22. No visual acceptance yet.",
         "V4.7 exact source anchors verified at existing head: city-voxel-renderer.js line 19 boxes use minimum corner plus dimensions; WebGL eye player.y+world.EYE_HEIGHT line 573; Canvas eye line 642, horizon=h*.5+pitch*focal, projected part center x+w/2,z+d/2 lines 668–685; canonical flag is non-solid at crate offset +1.6/+7/+1.1 dimensions 4/2.8/.22. Existing fixture line 77, second saved pose reset lines 138–139, paired capture lines 151–156. Initial movement fixture must stay unchanged. Candidate patch not executed.",
         "{\"camera_patch\":{\"commit_sha\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"content_sha\":\"461f87bb0a65583fd013092c568fa8e2c071080c\"},\"readback\":\"PASS\",\"test_added_bytes\":1250,\"local\":\"NOT_RUN\"}",
-        "{\"head\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"runs\":[{\"id\":49249167745,\"job\":151514583186,\"conclusion\":\"success\"},{\"id\":49249167753,\"job\":151514583859,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Exact-head workflow and job steps checked; PNG retention passed; pixel content not verified\"}"
+        "{\"head\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"runs\":[{\"id\":49249167745,\"job\":151514583186,\"conclusion\":\"success\"},{\"id\":49249167753,\"job\":151514583859,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Exact-head workflow and job steps checked; PNG retention passed; pixel content not verified\"}",
+        "{\"pixel_patch\":{\"commit_sha\":\"92222847bb126c200e363189959db7bd00a86374\",\"content_sha\":\"30817e2649e6f4baae3fb617c794f7ad66984471\"},\"readback\":\"PASS\",\"test_added_bytes\":1469,\"local\":\"NOT_RUN\",\"limitation\":\"neutral negative control validates classifier, not flag identity\"}"
       ],
       "checks": {
         "source": "PASS",
         "patch": "PASS",
-        "ci": "PASS",
+        "ci": "NOT_RUN",
         "local": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
         "coordination": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
+        "regular": "NOT_RUN",
+        "offline": "NOT_RUN",
         "visual": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
         "ready": "NOT_RUN"
       },
-      "next": "PATCH_TEST: implement actual screenshot cyan pixel detection for both pre-pickup captures with negative control; retain camera and gameplay assertions; then CI_REVIEW.",
+      "next": "CI_REVIEW: verify exact-head regular and offline CI, cyan counts and negative control; establish flag-specific visual evidence before readiness.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -93,211 +91,6 @@
       "patch_receipt": {
         "commit_sha": "29c1129a6d1c3b0d2c9140eba7c1ec81cf34999d",
         "content_sha": "40447d9554c9642dd93b9d1561783661faa26275"
-      },
-      "ci_receipt": {
-        "head": "365dd13a0a20432fa22ff341732c53a78cf24265",
-        "runs": [
-          {
-            "id": 49249167745,
-            "job": 151514583186,
-            "conclusion": "success"
-          },
-          {
-            "id": 49249167753,
-            "job": 151514583859,
-            "conclusion": "success"
-          }
-        ],
-        "regular": "PASS",
-        "offline": "PASS",
-        "verified": "Exact-head workflow and job steps checked; PNG retention passed; pixel content not verified"
-      },
-      "ready_receipt": {
-        "number": 267,
-        "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
-        "draft": false,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/267"
-      },
-      "post_ready_ci": {
-        "head": "3cfad2cd1226541f0f04da819679e30552e5b05a",
-        "runs": [
-          {
-            "run": {
-              "id": 48599378054,
-              "name": "Offline Solo browser acceptance",
-              "status": "completed",
-              "conclusion": "success",
-              "run_number": 8,
-              "jobs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378054/jobs",
-              "logs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378054/logs",
-              "workflow_id": 445904850
-            },
-            "result": {
-              "jobs": [
-                {
-                  "id": 149341003561,
-                  "name": "offline-solo",
-                  "status": "completed",
-                  "conclusion": "success",
-                  "run_id": 48599378054,
-                  "logs_url": null,
-                  "steps": [
-                    {
-                      "name": "Set up job",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 1
-                    },
-                    {
-                      "name": "Run actions/checkout@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 2
-                    },
-                    {
-                      "name": "Run actions/setup-node@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 3
-                    },
-                    {
-                      "name": "Real Chromium offline Solo acceptance",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 4
-                    },
-                    {
-                      "name": "Post Run actions/setup-node@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 7
-                    },
-                    {
-                      "name": "Post Run actions/checkout@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 8
-                    },
-                    {
-                      "name": "Complete job",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 9
-                    }
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "run": {
-              "id": 48599378032,
-              "name": "Meme City validation",
-              "status": "completed",
-              "conclusion": "success",
-              "run_number": 1691,
-              "jobs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378032/jobs",
-              "logs_url": "https://api.github.com/repos/kaibuzz0/Offensive-meme-launch-pad/actions/runs/48599378032/logs",
-              "workflow_id": 402872860
-            },
-            "result": {
-              "jobs": [
-                {
-                  "id": 149341002074,
-                  "name": "Node 22 test and static validation",
-                  "status": "completed",
-                  "conclusion": "success",
-                  "run_id": 48599378032,
-                  "logs_url": null,
-                  "steps": [
-                    {
-                      "name": "Set up job",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 1
-                    },
-                    {
-                      "name": "Run actions/checkout@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 2
-                    },
-                    {
-                      "name": "Run actions/setup-node@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 3
-                    },
-                    {
-                      "name": "Verify patch whitespace",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 4
-                    },
-                    {
-                      "name": "Run all game and server regression tests",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 5
-                    },
-                    {
-                      "name": "Validate static files and deployment references",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 6
-                    },
-                    {
-                      "name": "Run deterministic room benchmark",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 7
-                    },
-                    {
-                      "name": "Verify original World V1 graphics and mobile entry in real Chromium",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 8
-                    },
-                    {
-                      "name": "Verify terrain-only 132-biome entry and persistence in real Chromium",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 9
-                    },
-                    {
-                      "name": "Post Run actions/setup-node@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 17
-                    },
-                    {
-                      "name": "Post Run actions/checkout@v4",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 18
-                    },
-                    {
-                      "name": "Complete job",
-                      "status": "completed",
-                      "conclusion": "success",
-                      "number": 19
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ],
-        "error": null
-      },
-      "capture_receipt": {
-        "run": 49074690162,
-        "artifact": 16659154190,
-        "bytes": 342572,
-        "head": "7be1f492360db79a8e2a35fecb9fac7db5279bea",
-        "upload": "PASS",
-        "image_contents": "NOT_RUN",
-        "cyan_visibility": "NOT_RUN"
       }
     },
     "physics": {
