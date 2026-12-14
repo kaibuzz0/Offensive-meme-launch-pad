@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 254,
+  "revision": 255,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,8 +11,8 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "CI_REVIEW",
-      "step": "CI_REVIEW",
+      "stage": "PATCH_TEST",
+      "step": "PATCH_TEST",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
       "head": "365dd13a0a20432fa22ff341732c53a78cf24265",
@@ -23,10 +23,7 @@
         "scripts/city-offline-browser-acceptance.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "Graphics Integration-20261214T110251Z",
-        "expires_at": "2026-12-14T11:06:10.160Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -48,23 +45,24 @@
         "{\"pre_pickup_capture\":{\"commit_sha\":\"7be1f492360db79a8e2a35fecb9fac7db5279bea\",\"content_sha\":\"389fd57090b8eaca2616bc13cba0239420cb52a1\"},\"error\":null,\"local\":\"NOT_RUN\",\"test_added_bytes\":738}",
         "V4.6 verified current exact-head regular/offline CI and PNG upload success. Artifact 16659154190, 342572 bytes; image contents not accessible through connector. Renderer source line 381 forward=(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)); terrain-mode passes feet y and saved yaw/pitch. Flag part at supplies.x+1.6,z+1.1,y+7, w4,h2.8,d.22. No visual acceptance yet.",
         "V4.7 exact source anchors verified at existing head: city-voxel-renderer.js line 19 boxes use minimum corner plus dimensions; WebGL eye player.y+world.EYE_HEIGHT line 573; Canvas eye line 642, horizon=h*.5+pitch*focal, projected part center x+w/2,z+d/2 lines 668–685; canonical flag is non-solid at crate offset +1.6/+7/+1.1 dimensions 4/2.8/.22. Existing fixture line 77, second saved pose reset lines 138–139, paired capture lines 151–156. Initial movement fixture must stay unchanged. Candidate patch not executed.",
-        "{\"camera_patch\":{\"commit_sha\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"content_sha\":\"461f87bb0a65583fd013092c568fa8e2c071080c\"},\"readback\":\"PASS\",\"test_added_bytes\":1250,\"local\":\"NOT_RUN\"}"
+        "{\"camera_patch\":{\"commit_sha\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"content_sha\":\"461f87bb0a65583fd013092c568fa8e2c071080c\"},\"readback\":\"PASS\",\"test_added_bytes\":1250,\"local\":\"NOT_RUN\"}",
+        "{\"head\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"runs\":[{\"id\":49249167745,\"job\":151514583186,\"conclusion\":\"success\"},{\"id\":49249167753,\"job\":151514583859,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Exact-head workflow and job steps checked; PNG retention passed; pixel content not verified\"}"
       ],
       "checks": {
         "source": "PASS",
         "patch": "PASS",
-        "ci": "NOT_RUN",
+        "ci": "PASS",
         "local": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
         "coordination": "PASS",
-        "regular": "NOT_RUN",
-        "offline": "NOT_RUN",
+        "regular": "PASS",
+        "offline": "PASS",
         "visual": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
         "ready": "NOT_RUN"
       },
-      "next": "CI_REVIEW: verify exact-head regular and offline camera assertions; then implement cyan pixel verification.",
+      "next": "PATCH_TEST: implement actual screenshot cyan pixel detection for both pre-pickup captures with negative control; retain camera and gameplay assertions; then CI_REVIEW.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -94,22 +92,22 @@
         "content_sha": "40447d9554c9642dd93b9d1561783661faa26275"
       },
       "ci_receipt": {
-        "head": "7be1f492360db79a8e2a35fecb9fac7db5279bea",
+        "head": "365dd13a0a20432fa22ff341732c53a78cf24265",
         "runs": [
           {
-            "id": 49074690178,
-            "job": 150955866156,
+            "id": 49249167745,
+            "job": 151514583186,
             "conclusion": "success"
           },
           {
-            "id": 49074690162,
-            "job": 150955866735,
+            "id": 49249167753,
+            "job": 151514583859,
             "conclusion": "success"
           }
         ],
         "regular": "PASS",
         "offline": "PASS",
-        "verified": "Fresh exact-head GitHub workflow and individual job/step verification in V4.6 configuration session"
+        "verified": "Exact-head workflow and job steps checked; PNG retention passed; pixel content not verified"
       },
       "ready_receipt": {
         "number": 267,
