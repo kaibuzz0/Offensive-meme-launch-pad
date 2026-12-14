@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 244,
+  "revision": 245,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -842,9 +842,9 @@
     "world": {
       "ticket": "MC-V4-WORLD-002",
       "goal": "Extend populated lodge interaction with a read-only keeper greeting through the existing USE action when nearby, without altering economy, saves or existing gate/supply priority.",
-      "stage": "MERGE",
-      "step": "MERGE",
-      "next": "MERGE: #274 is first queued candidate; acquire both leases after fresh policy/main/head/CI and base/interface checks. Execute ordinary expected-head squash, record merge receipt and RELEASE_VERIFY; do not wait for another worker when queue is free. If actual blocker, persist exact reason, select independent work. Existing keeper browser acceptance mandatory and verified.",
+      "stage": "RELEASE_VERIFY",
+      "step": "RELEASE_VERIFY",
+      "next": "RELEASE_VERIFY: verify exact merge SHA Pages and standalone offline jobs.",
       "branch": "automation/v4-world-002",
       "base": "b972d129f03d5baa493f087211485f1abd351b5a",
       "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
@@ -854,10 +854,7 @@
         "scripts/city-lodge-trader-route.test.mjs",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World 1797226857347",
-        "expires_at": "2026-12-14T05:43:57.347Z"
-      },
+      "lease": null,
       "evidence": [
         "Previous world ticket #270 archived with release PASS. Main inspected: interactRoad at line 353 only handles seal/supplies; mobile USE at lines 584–585 has no keeper action. Open PRs #271, #267, #264 paths disjoint; other lane reservations checked.",
         "{\"branch\":\"automation/v4-world-002\",\"base\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"head\":\"b972d129f03d5baa493f087211485f1abd351b5a\",\"verification\":\"branch metadata exact SHA\"}",
@@ -869,7 +866,8 @@
         "V4.6 verified exact-head regular/offline jobs, all steps success; job 151032151625 logs 1274 pass, 0 fail, 3 TODO and PASS rendered lodge keeper HUD near/far. Inspected exact-head browser source: real keyboard, touch TALK, expiry and unchanged durable storage assertions execute inside successful browser step. Physical Android NOT_RUN.",
         "{\"pr\":274,\"head\":\"0230082175ceb36e661cd950b65c0461ff04dcf4\",\"draft\":false,\"verified_at\":\"2026-12-13T16:37:12.641Z\"}",
         "V4.7 reverified exact-head #274 is open non-draft mergeable and both workflows/jobs pass after promotion. Keeper-specific acceptance retained from V4.6. Queue admission committed under world and integration leases; merge still pending.",
-        "{\"blocker\":\"Error: fresh merge guard failed\"}"
+        "{\"blocker\":\"Error: fresh merge guard failed\"}",
+        "{\"merge\":{\"sha\":\"4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539\",\"merged\":true,\"message\":\"Pull Request successfully merged\"},\"error\":null,\"main\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"pr_base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\"}"
       ],
       "checks": {
         "source": "PASS",
@@ -883,7 +881,8 @@
         "regular": "PASS",
         "offline": "PASS",
         "cue_browser": "PASS",
-        "ready": "PASS"
+        "ready": "PASS",
+        "merge": "PASS"
       },
       "acceptance": "Existing keeper proximity and vertical/subterranean guard; gate and supply actions retain priority; greeting available through keyboard E and mobile USE, no persistence or economy mutation; actual browser acceptance near/far and offline required.",
       "after_branch": "SCOPE_READ: inspect interactRoad, mobile USE state and existing keeper cue; define greeting lifetime and regression/browser acceptance without modifying shared APIs.",
@@ -1128,7 +1127,8 @@
         "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
         "draft": false,
         "verified_at": "2026-12-13T16:37:12.641Z"
-      }
+      },
+      "merge_sha": "4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539"
     },
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-004",
@@ -1670,11 +1670,15 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Living World 1797226857347",
-      "expires_at": "2026-12-14T05:43:57.347Z"
+    "lease": null,
+    "active": {
+      "lane": "world",
+      "ticket": "MC-V4-WORLD-002",
+      "pr": 274,
+      "head": "0230082175ceb36e661cd950b65c0461ff04dcf4",
+      "merge_sha": "4bc95b368fdbe3d76fae7d61fbe19c8bf7c3f539",
+      "step": "RELEASE_VERIFY"
     },
-    "active": null,
     "queue": [
       {
         "lane": "world",
