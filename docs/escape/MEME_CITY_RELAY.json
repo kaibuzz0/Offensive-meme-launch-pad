@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 256,
+  "revision": 257,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -300,8 +300,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-003",
       "goal": "Prevent grounded step-up through low cave roofs during canonical slope traversal.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
       "base": "6d3d9a818a6536d5580b25d6be44a0af64b0bfdd",
       "branch": "automation/v4-physics-003",
       "head": "24757464baf0e1980dac17c578c2afecf3b05ef0",
@@ -310,10 +310,7 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "engine-qa-20261214T131908Z",
-        "expires_at": "2026-12-14T13:22:26.338Z"
-      },
+      "lease": null,
       "evidence": [
         "Engine QA inspected main 6d3d9a818a6536d5580b25d6be44a0af64b0bfdd moveAxis: intermediate grounded lift samples check structureBlocks/editBlocks but cave ceiling is checked only at final proposedY. Candidate regression: low cave roof crossed during step-up; establish reproducible geometry before changing runtime. Open PRs #264/#267 and other lane paths disjoint. Local NOT_RUN.",
         "{\"branch\":\"automation/v4-physics-003\",\"base\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"head\":\"6d3d9a818a6536d5580b25d6be44a0af64b0bfdd\",\"verification\":\"identical comparison\"}",
@@ -321,7 +318,8 @@
         "{\"receipt\":{\"commit_sha\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"content_sha\":\"99619bffeb54a666037b42b6c781eb4babaadcdd\",\"path\":\"city-voxel-physics.js\",\"verified\":true,\"local\":\"NOT_RUN\",\"runtime_added_bytes\":109,\"runtime_deleted_bytes\":111},\"error\":null}",
         "V4.6 independently verified branch compare: two ahead, zero behind current main 6d3d9a8; only city-voxel-physics.js and scripts/city-voxel-physics-input.test.mjs changed. No open PR for this branch in retrieved list. Candidate not tested.",
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/275\"},\"error\":null}",
-        "V4.7 independently verified PR #275 open draft mergeable, exact head and both jobs, all steps PASS. Regular log explicitly confirms grounded step-up cannot cross a covered cave roof at capsule edge (test 858), 1275 pass, 0 fail, 3 TODO. No device test."
+        "V4.7 independently verified PR #275 open draft mergeable, exact head and both jobs, all steps PASS. Regular log explicitly confirms grounded step-up cannot cross a covered cave roof at capsule edge (test 858), 1275 pass, 0 fail, 3 TODO. No device test.",
+        "{\"worker\":\"engine-qa-20261214T131908Z\",\"pr\":275,\"head\":\"24757464baf0e1980dac17c578c2afecf3b05ef0\",\"draft\":false,\"runs\":[{\"id\":49126166824,\"status\":\"completed\",\"conclusion\":\"success\"},{\"id\":49126166550,\"status\":\"completed\",\"conclusion\":\"success\"}],\"jobs\":[151118307632,151118307952]}"
       ],
       "checks": {
         "source": "PASS",
@@ -333,9 +331,10 @@
         "regular": "PASS",
         "offline": "PASS",
         "cave_regression": "PASS",
-        "physicalAndroid": "NOT_RUN"
+        "physicalAndroid": "NOT_RUN",
+        "ready": "PASS"
       },
-      "next": "READY_PR: exact-head CI already recovered for #275, 1275 pass, 0 fail, 3 TODO, named cave-roof regression PASS. Fresh metadata and job receipt validation, claim physics lease, mark ready, verify same-head non-draft, persist ENQUEUE. Use V4.7 executable readiness sequence; do not stop at read-only report.",
+      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
       "after_branch": "SCOPE_READ: establish deterministic low cave roof step-up regression or select a verified slope traversal gap; preserve fixed-step and existing cave semantics.",
       "acceptance": "Regression proves blocked invalid lift and valid unobstructed slope traversal; exact-head regular and offline CI required.",
       "history": [
