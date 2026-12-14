@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 250,
+  "revision": 251,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1369,10 +1369,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat draft 20261214-074339",
-        "expires_at": "2026-12-14T07:47:20.451Z"
-      },
+      "lease": null,
       "checks": {
         "source": "PASS",
         "branch": "PASS",
@@ -1387,7 +1384,8 @@
         "V4.7 verified current main controller refresh(), craftTorch() and existing tests. craftTorch currently returns false for invalid bench, distance, blocked/unknown craft storage and already crafted without reporting reason. New read-only availability interface can distinguish these cases without changing write or reward contract. Reserved paths disjoint from actual open PR #264/#267/#274/#275 filenames and other lane reservations; branch search returned none. Prior #273 release archived. This is controller scope only, not yet player-visible feedback.",
         "{\"branch\":\"automation/v4-sandbox-004\",\"base\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"head\":\"1de18616fd4ec4824171c8132ce0d6aecd122407\",\"verification\":\"compare identical, zero ahead/behind\"}",
         "{\"commit\":\"20cd90d8a8ec59abb7639a85203e2ed5e0609805\",\"blob\":\"e3ddb796c54ac2548a096d9a5b9ca492fe7a2b56\",\"added_bytes\":843,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
-        "{\"commit\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"blob\":\"6a409ae54dafe59400d8ddef2294235017bcfa7b\",\"added_bytes\":3216,\"additions\":75,\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}"
+        "{\"commit\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"blob\":\"6a409ae54dafe59400d8ddef2294235017bcfa7b\",\"added_bytes\":3216,\"additions\":75,\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}",
+        "{\"action\":\"draft cleanup\",\"receipt\":{\"number\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\"}}"
       ],
       "next": "OPEN_DRAFT_PR: create scoped controller-only draft and verify exact-head regular and offline CI.",
       "after_branch": "PATCH_SOURCE: add read-only craftAvailability(position) returning frozen {available:boolean,reason:string} with stable reason codes no-bench, bench-invalidated, craft-blocked, already-crafted, invalid-position, out-of-range, storage-unavailable, occupied-record, ready. Reuse refresh state and distinguish failed craft marker read from confirmed null; validate actual bench and craft record, no writes, no save schema change, no reward or craftTorch semantic weakening. Keep final craftTorch persisted recheck and stale-tab guards intact. Commit controller and next PATCH_TEST for boundary/recovery/malformed/future/occupied/invalidated/no-write and ready/actual craft consistency. Before claiming player-visible feature, coordinate with Living World for city-terrain-mode.js reservation and actual browser/HUD feedback once #274 released. Controller-only PR may deliver separately if accurately labeled, no fake UI claim.",
