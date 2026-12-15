@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 287,
+  "revision": 288,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1193,7 +1193,10 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Living World release 276 287",
+        "expires_at": "2026-12-15T18:43:49.518Z"
+      },
       "checks": {
         "source": "PASS",
         "branch": "PASS",
@@ -1783,7 +1786,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "Living World release 276 287",
+      "expires_at": "2026-12-15T18:43:49.518Z"
+    },
     "active": {
       "lane": "sandbox",
       "ticket": "MC-V4-SANDBOX-004",
