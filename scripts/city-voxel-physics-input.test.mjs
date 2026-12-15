@@ -113,3 +113,24 @@ test('grounded step-up cannot cross a covered cave roof at the capsule edge',()=
  assert.ok(blocked.snapshot().x<.73,'covered roof blocks the capsule before entry');
  assert.equal(blocked.snapshot().y,11);
 });
+
+test('teleport rejects unavailable edit collision without changing pose or partial step',()=>{
+ for(const invalid of [()=>{throw new Error('edit query unavailable');},()=>null]){
+  const edited={...world,editObstructs:()=>false};
+  const player=root.CityVoxelPhysics.createController(edited,{x:0,z:0});
+  const control=root.CityVoxelPhysics.createController(world,{x:0,z:0});
+  const input={right:1};
+  player.tick(input,1/120);
+  control.tick(input,1/120);
+  const before=player.snapshot();
+  edited.editObstructs=invalid;
+  assert.equal(player.teleport(8,8),false);
+  assert.deepEqual(player.snapshot(),before);
+  edited.editObstructs=()=>false;
+  assert.deepEqual(player.tick(input,1/120),control.tick(input,1/120));
+  assert.ok(player.snapshot().x>before.x,'partial step must survive rejection');
+  assert.equal(player.teleport(8,8),true);
+  assert.equal(player.snapshot().x,8);
+  assert.equal(player.snapshot().z,8);
+ }
+});
