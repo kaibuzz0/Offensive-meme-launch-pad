@@ -112,7 +112,7 @@
    const floor=base===null?null:Math.max(base,Number.isFinite(referenceY)?roofSupportAt(x,referenceY,z):-Infinity);
    if(floor===null||!Number.isFinite(floor))return false;
    try{if(structureBlocks(x,floor,z))return false;}catch(error){if(error.collisionUnavailable)return false;throw error;}
-   if(editBlocks(x,floor,z))return false;
+   try { if(editBlocks(x,floor,z))return false; } catch { return false; }
    for(const [ox,oz] of [[0,0],[RADIUS,RADIUS],[-RADIUS,RADIUS],[RADIUS,-RADIUS],[-RADIUS,-RADIUS]]){
     const gallery=world.caveRoomAt?.(Math.floor(x+ox),Math.floor(z+oz));
     if(gallery&&!gallery.exposed&&floor<gallery.ceiling
