@@ -20,6 +20,8 @@
       Math.abs(raw.x)<1000000&&Math.abs(raw.z)<1000000)saved=Object.freeze({...raw});
   }catch{}
   let crafted=false;
+  let craftRecord;
+  let craftReadable=false;
   // A loaded controller must not silently retarget a replaced workbench.
   let observedBench=saved?`${saved.x},${saved.z}`:null;
   let benchInvalidated=false;
@@ -38,11 +40,27 @@
    }catch{if(observedBench!==null)benchInvalidated=true;saved=null;}
    // A craft-only read failure must not invalidate an otherwise valid bench.
    crafted=false;
-   try{crafted=!!saved&&!benchInvalidated&&saved.craftBlocked!==true&&storage.getItem(CRAFT_KEY+seed)==='torch-1';}catch{}
+   craftReadable=false;craftRecord=undefined;
+   if(saved&&!benchInvalidated&&saved.craftBlocked!==true){
+    try{craftRecord=storage.getItem(CRAFT_KEY+seed);craftReadable=true;crafted=craftRecord==='torch-1';}catch{}
+   }
   }
   refresh();
   return Object.freeze({
    get crafted(){refresh();return crafted;},
+   craftAvailability(position){
+    refresh();
+    const status=reason=>Object.freeze({available:reason==='ready',reason});
+    if(benchInvalidated)return status('bench-invalidated');
+    if(!saved)return status('no-bench');
+    if(saved.craftBlocked===true)return status('craft-blocked');
+    if(crafted)return status('already-crafted');
+    if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.z))return status('invalid-position');
+    if(Math.hypot(position.x-saved.x,position.z-saved.z)>=10)return status('out-of-range');
+    if(!craftReadable)return status('storage-unavailable');
+    if(craftRecord!==null)return status('occupied-record');
+    return status('ready');
+   },
    craftTorch(position,site){
     // Crafting happens at the actual saved workbench, not the supply cache.
     // This matters when the cache and workbench are several voxels apart.

@@ -229,3 +229,78 @@ test('craft-only read failures preserve bench visibility and recover without dup
   assert.equal(store.getItem(key),original);
  }
 });
+
+test('craft availability is frozen, read-only and agrees with crafting at the bench boundary',()=>{
+ const a=api(),store=storage(),seed='availability',craft=a.CRAFT_KEY+seed;
+ let writes=0,blocked=false;
+ const b=a.create(seed,{
+  getItem(k){if(blocked&&k===craft)throw Error('read denied');return store.getItem(k);},
+  setItem(k,v){writes++;store.setItem(k,v);}
+ });
+ function check(position,reason){
+  const before=writes,status=b.craftAvailability(position);
+  assert.equal(status.reason,reason);
+  assert.equal(status.available,reason==='ready');
+  assert.equal(Object.isFrozen(status),true);
+  assert.equal(writes,before);
+ }
+ check(player,'no-bench');
+ assert.equal(b.place(true,player,site),true);
+ const original=store.getItem(a.KEY+seed);
+ for(const p of [null,{}, {x:NaN,z:24},{x:15,z:Infinity}])check(p,'invalid-position');
+ check({x:25,z:24},'out-of-range');
+ assert.equal(b.craftTorch({x:25,z:24},site),false);
+ check({x:24.999,z:24},'ready');
+ blocked=true;
+ check(player,'storage-unavailable');
+ assert.equal(b.craftTorch(player,site),false);
+ blocked=false;
+ for(const raw of ['','future-marker','{invalid']){
+  store.setItem(craft,raw);
+  check(player,'occupied-record');
+  assert.equal(b.craftTorch(player,site),false);
+  assert.equal(store.getItem(craft),raw);
+ }
+ const clean=storage();
+ clean.setItem(a.KEY+seed,original);
+ const c=a.create(seed,clean);
+ assert.equal(c.craftAvailability(player).reason,'ready');
+ assert.equal(c.craftTorch(player,site),true);
+ assert.equal(c.craftAvailability(player).reason,'already-crafted');
+ assert.equal(c.craftTorch(player,site),false);
+ store.setItem(craft,'torch-1');
+ check(player,'already-crafted');
+ blocked=true;
+ check(player,'storage-unavailable');
+ blocked=false;
+ check(player,'already-crafted');
+ assert.equal(writes,1);
+ assert.equal(store.getItem(a.KEY+seed),original);
+});
+
+test('craft availability rejects blocked, malformed, future and replaced workbenches',()=>{
+ const a=api(),seed='availability-invalid',key=a.KEY+seed,store=storage();
+ const record={version:1,seed,kind:'workbench',x:15,z:24};
+ let writes=0;
+ const wrapped={getItem:k=>store.getItem(k),setItem:(k,v)=>{writes++;store.setItem(k,v);}};
+ for(const raw of ['{invalid',JSON.stringify({...record,version:2}),JSON.stringify({...record,seed:'other'})]){
+  store.setItem(key,raw);
+  const b=a.create(seed,wrapped);
+  assert.equal(b.craftAvailability(player).reason,'no-bench');
+  assert.equal(b.craftTorch(player,site),false);
+  assert.equal(store.getItem(key),raw);
+ }
+ store.setItem(key,JSON.stringify({...record,craftBlocked:true}));
+ const blocked=a.create(seed,wrapped);
+ assert.equal(blocked.craftAvailability(player).reason,'craft-blocked');
+ assert.equal(blocked.craftTorch(player,site),false);
+ store.setItem(key,JSON.stringify(record));
+ const stale=a.create(seed,wrapped);
+ assert.equal(stale.craftAvailability(player).reason,'ready');
+ store.setItem(key,JSON.stringify({...record,x:16}));
+ assert.equal(stale.craftAvailability(player).reason,'bench-invalidated');
+ store.setItem(key,JSON.stringify(record));
+ assert.equal(stale.craftAvailability(player).reason,'bench-invalidated');
+ assert.equal(stale.craftTorch(player,site),false);
+ assert.equal(writes,0);
+});
