@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 278,
+  "revision": 279,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1154,8 +1154,8 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-004",
       "goal": "Accurate, read-only crafting availability feedback for the existing workbench and torch; player-facing UI integration requires explicit world-lane handoff after current PR releases.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
+      "stage": "MERGE",
+      "step": "MERGE",
       "base": "1de18616fd4ec4824171c8132ce0d6aecd122407",
       "branch": "automation/v4-sandbox-004",
       "head": "5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c",
@@ -1164,10 +1164,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat-20261215T054423Z",
-        "expires_at": "2026-12-15T05:47:38.393Z"
-      },
+      "lease": null,
       "checks": {
         "source": "PASS",
         "branch": "PASS",
@@ -1187,9 +1184,10 @@
         "{\"action\":\"draft cleanup\",\"receipt\":{\"number\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\"}}",
         "{\"action\":\"recover existing PR\",\"receipt\":{\"number\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\",\"mergeable\":true}}",
         "{\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"regular\":{\"run\":49237788135,\"job\":151476741794,\"result\":\"success\"},\"offline\":{\"run\":49237788371,\"job\":151476742733,\"result\":\"success\"},\"controller\":\"Committed craft availability regressions inspected; all game and server regression tests passed\",\"hud\":\"NOT_RUN\",\"physical_android\":\"NOT_RUN\"}",
-        "{\"action\":\"READY_PR\",\"receipt\":{\"pr\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\"},\"regular_job\":151476741794,\"offline_job\":151476742733}"
+        "{\"action\":\"READY_PR\",\"receipt\":{\"pr\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\"},\"regular_job\":151476741794,\"offline_job\":151476742733}",
+        "{\"action\":\"ENQUEUE\",\"pr\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"regular_job\":151476741794,\"offline_job\":151476742733,\"steps_passed\":19,\"hud\":\"NOT_RUN\"}"
       ],
-      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
+      "next": "MERGE: verify current main, exact-head CI, branch policy and interface compatibility before guarded squash.",
       "after_branch": "PATCH_SOURCE: add read-only craftAvailability(position) returning frozen {available:boolean,reason:string} with stable reason codes no-bench, bench-invalidated, craft-blocked, already-crafted, invalid-position, out-of-range, storage-unavailable, occupied-record, ready. Reuse refresh state and distinguish failed craft marker read from confirmed null; validate actual bench and craft record, no writes, no save schema change, no reward or craftTorch semantic weakening. Keep final craftTorch persisted recheck and stale-tab guards intact. Commit controller and next PATCH_TEST for boundary/recovery/malformed/future/occupied/invalidated/no-write and ready/actual craft consistency. Before claiming player-visible feature, coordinate with Living World for city-terrain-mode.js reservation and actual browser/HUD feedback once #274 released. Controller-only PR may deliver separately if accurately labeled, no fake UI claim.",
       "acceptance": "Read-only status never writes or changes rewards; valid uncrafted near bench => ready; invalid/missing/replaced/blocked/future/malformed/unreadable/occupied records and invalid/outside positions fail closed; crafted status recovers after transient craft read failure; existing craft write race protection remains; regular/offline CI and actual release required. Actual UI acceptance requires coordinated runtime path and browser test.",
       "history": [
@@ -1729,7 +1727,20 @@
         },
         "controller": "Committed craft availability regressions inspected; all game and server regression tests passed",
         "hud": "NOT_RUN",
-        "physical_android": "NOT_RUN"
+        "physical_android": "NOT_RUN",
+        "post_ready_verified": true,
+        "runs": [
+          {
+            "id": 49237788135,
+            "job": 151476741794,
+            "conclusion": "success"
+          },
+          {
+            "id": 49237788371,
+            "job": 151476742733,
+            "conclusion": "success"
+          }
+        ]
       },
       "ready_receipt": {
         "pr": 276,
@@ -1740,12 +1751,61 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Sandbox Combat-20261215T054423Z",
-      "expires_at": "2026-12-15T05:47:38.393Z"
-    },
+    "lease": null,
     "active": null,
-    "queue": [],
+    "queue": [
+      {
+        "lane": "sandbox",
+        "ticket": "MC-V4-SANDBOX-004",
+        "pr": 276,
+        "head": "5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c",
+        "paths": [
+          "city-road-building.js",
+          "scripts/city-road-building.test.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "branch": "PASS",
+          "ci": "PASS",
+          "release": "NOT_RUN",
+          "physicalAndroid": "NOT_RUN",
+          "regular": "PASS",
+          "offline": "PASS",
+          "ready": "PASS",
+          "controller": "PASS"
+        },
+        "ci_receipt": {
+          "head": "5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c",
+          "regular": {
+            "run": 49237788135,
+            "job": 151476741794,
+            "result": "success"
+          },
+          "offline": {
+            "run": 49237788371,
+            "job": 151476742733,
+            "result": "success"
+          },
+          "controller": "Committed craft availability regressions inspected; all game and server regression tests passed",
+          "hud": "NOT_RUN",
+          "physical_android": "NOT_RUN",
+          "post_ready_verified": true,
+          "runs": [
+            {
+              "id": 49237788135,
+              "job": 151476741794,
+              "conclusion": "success"
+            },
+            {
+              "id": 49237788371,
+              "job": 151476742733,
+              "conclusion": "success"
+            }
+          ]
+        },
+        "step": "MERGE"
+      }
+    ],
     "deferred": [
       {
         "pr": 264,
