@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 272,
+  "revision": 273,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1146,8 +1146,8 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-004",
       "goal": "Accurate, read-only crafting availability feedback for the existing workbench and torch; player-facing UI integration requires explicit world-lane handoff after current PR releases.",
-      "stage": "CI_REVIEW",
-      "step": "CI_REVIEW",
+      "stage": "READY_PR",
+      "step": "READY_PR",
       "base": "1de18616fd4ec4824171c8132ce0d6aecd122407",
       "branch": "automation/v4-sandbox-004",
       "head": "5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c",
@@ -1156,19 +1156,17 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine-QA-20261215T042751Z",
-        "expires_at": "2026-12-15T04:31:05.416Z"
-      },
+      "lease": null,
       "checks": {
         "source": "PASS",
         "branch": "PASS",
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
-        "regular": "NOT_RUN",
-        "offline": "NOT_RUN",
-        "ready": "NOT_RUN"
+        "regular": "PASS",
+        "offline": "PASS",
+        "ready": "NOT_RUN",
+        "controller": "PASS"
       },
       "evidence": [
         "V4.7 verified current main controller refresh(), craftTorch() and existing tests. craftTorch currently returns false for invalid bench, distance, blocked/unknown craft storage and already crafted without reporting reason. New read-only availability interface can distinguish these cases without changing write or reward contract. Reserved paths disjoint from actual open PR #264/#267/#274/#275 filenames and other lane reservations; branch search returned none. Prior #273 release archived. This is controller scope only, not yet player-visible feedback.",
@@ -1176,9 +1174,10 @@
         "{\"commit\":\"20cd90d8a8ec59abb7639a85203e2ed5e0609805\",\"blob\":\"e3ddb796c54ac2548a096d9a5b9ca492fe7a2b56\",\"added_bytes\":843,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
         "{\"commit\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"blob\":\"6a409ae54dafe59400d8ddef2294235017bcfa7b\",\"added_bytes\":3216,\"additions\":75,\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}",
         "{\"action\":\"draft cleanup\",\"receipt\":{\"number\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\"}}",
-        "{\"action\":\"recover existing PR\",\"receipt\":{\"number\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\",\"mergeable\":true}}"
+        "{\"action\":\"recover existing PR\",\"receipt\":{\"number\":276,\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276\",\"mergeable\":true}}",
+        "{\"head\":\"5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c\",\"regular\":{\"run\":49237788135,\"job\":151476741794,\"result\":\"success\"},\"offline\":{\"run\":49237788371,\"job\":151476742733,\"result\":\"success\"},\"controller\":\"Committed craft availability regressions inspected; all game and server regression tests passed\",\"hud\":\"NOT_RUN\",\"physical_android\":\"NOT_RUN\"}"
       ],
-      "next": "CI_REVIEW: verify exact-head regular and offline jobs and controller acceptance.",
+      "next": "READY_PR: verify actual PR and exact-head CI, mark ready for review and persist receipt.",
       "after_branch": "PATCH_SOURCE: add read-only craftAvailability(position) returning frozen {available:boolean,reason:string} with stable reason codes no-bench, bench-invalidated, craft-blocked, already-crafted, invalid-position, out-of-range, storage-unavailable, occupied-record, ready. Reuse refresh state and distinguish failed craft marker read from confirmed null; validate actual bench and craft record, no writes, no save schema change, no reward or craftTorch semantic weakening. Keep final craftTorch persisted recheck and stale-tab guards intact. Commit controller and next PATCH_TEST for boundary/recovery/malformed/future/occupied/invalidated/no-write and ready/actual craft consistency. Before claiming player-visible feature, coordinate with Living World for city-terrain-mode.js reservation and actual browser/HUD feedback once #274 released. Controller-only PR may deliver separately if accurately labeled, no fake UI claim.",
       "acceptance": "Read-only status never writes or changes rewards; valid uncrafted near bench => ready; invalid/missing/replaced/blocked/future/malformed/unreadable/occupied records and invalid/outside positions fail closed; crafted status recovers after transient craft read failure; existing craft write race protection remains; regular/offline CI and actual release required. Actual UI acceptance requires coordinated runtime path and browser test.",
       "history": [
@@ -1703,6 +1702,22 @@
         "draft": true,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/276",
         "mergeable": true
+      },
+      "ci_receipt": {
+        "head": "5150c2c8764f9b14a9abb16f2bc5a2e80c3c672c",
+        "regular": {
+          "run": 49237788135,
+          "job": 151476741794,
+          "result": "success"
+        },
+        "offline": {
+          "run": 49237788371,
+          "job": 151476742733,
+          "result": "success"
+        },
+        "controller": "Committed craft availability regressions inspected; all game and server regression tests passed",
+        "hud": "NOT_RUN",
+        "physical_android": "NOT_RUN"
       }
     }
   },
