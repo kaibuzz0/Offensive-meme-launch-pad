@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 282,
+  "revision": 283,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -112,20 +112,17 @@
     "physics": {
       "ticket": "MC-V4-PHYS-004",
       "goal": "Make teleport reject unavailable edit collision queries atomically rather than throw during save restore or fast travel.",
-      "stage": "PATCH_SOURCE",
-      "step": "PATCH_SOURCE",
+      "stage": "OPEN_DRAFT_PR",
+      "step": "OPEN_DRAFT_PR",
       "base": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
-      "head": "4d2be66ba0fc666aa4000e17846900780a02db4d",
+      "head": "56ac8d093d1b76acb905d53289257133e890f725",
       "branch": "automation/v4-physics-004",
       "pr": null,
       "paths": [
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "physics-combat-20261215T100829Z",
-        "expires_at": "2026-12-15T10:11:47.092Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -748,7 +745,7 @@
         "NEXT_TICKET"
       ],
       "checks": {
-        "source": "NOT_RUN",
+        "source": "PASS",
         "local": "NOT_RUN",
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
@@ -760,9 +757,10 @@
       "evidence": [
         "Current main teleport catches floorAt and collisionUnavailable from structureBlocks but editBlocks is outside catch; invalid or throwing edit adapter can escape teleport instead of returning false. Candidate regression: failed teleport preserves pose and partial fixed-step accumulator; valid teleport still succeeds. Open PRs 264,267,276 filenames and other lane reservations disjoint. Defect not executed yet.",
         "{\"branch\":\"automation/v4-physics-004\",\"base\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"head\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"verification\":\"identical comparison\"}",
-        "{\"commit_sha\":\"4d2be66ba0fc666aa4000e17846900780a02db4d\",\"content_sha\":\"f87d63b890e14ca811c9241c2066c05174c75757\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"local\":\"NOT_RUN\",\"added_lines\":21,\"verified\":true}"
+        "{\"commit_sha\":\"4d2be66ba0fc666aa4000e17846900780a02db4d\",\"content_sha\":\"f87d63b890e14ca811c9241c2066c05174c75757\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"local\":\"NOT_RUN\",\"added_lines\":21,\"verified\":true}",
+        "{\"commit_sha\":\"56ac8d093d1b76acb905d53289257133e890f725\",\"content_sha\":\"0f91e043a97abc6b19991d557b0ab98d1bd2301c\",\"path\":\"city-voxel-physics.js\",\"added_lines\":1,\"deleted_lines\":1,\"local\":\"NOT_RUN\",\"verified\":true}"
       ],
-      "next": "PATCH_SOURCE: reject throwing and nonboolean edit collision queries in teleport without mutating pose or accumulator.",
+      "next": "OPEN_DRAFT_PR: verify scoped branch diff and create draft for exact-head regular and offline CI.",
       "after_branch": "PATCH_TEST: add deterministic teleport rejection regression for throwing and nonboolean edit adapters, preserving pose and successful teleport control.",
       "acceptance": "Unavailable edit collision must reject teleport without mutation or exception; valid teleport remains functional; exact-head regular and offline CI required.",
       "branch_receipt": {
@@ -772,11 +770,21 @@
         "verification": "identical comparison"
       },
       "last_receipt": {
-        "commit_sha": "4d2be66ba0fc666aa4000e17846900780a02db4d",
-        "content_sha": "f87d63b890e14ca811c9241c2066c05174c75757",
-        "path": "scripts/city-voxel-physics-input.test.mjs",
+        "commit_sha": "56ac8d093d1b76acb905d53289257133e890f725",
+        "content_sha": "0f91e043a97abc6b19991d557b0ab98d1bd2301c",
+        "path": "city-voxel-physics.js",
+        "added_lines": 1,
+        "deleted_lines": 1,
         "local": "NOT_RUN",
-        "added_lines": 21,
+        "verified": true
+      },
+      "source_receipt": {
+        "commit_sha": "56ac8d093d1b76acb905d53289257133e890f725",
+        "content_sha": "0f91e043a97abc6b19991d557b0ab98d1bd2301c",
+        "path": "city-voxel-physics.js",
+        "added_lines": 1,
+        "deleted_lines": 1,
+        "local": "NOT_RUN",
         "verified": true
       }
     },
