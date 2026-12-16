@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 310,
+  "revision": 311,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -99,8 +99,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-004",
       "goal": "Make teleport reject unavailable edit collision queries atomically rather than throw during save restore or fast travel.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
+      "stage": "MERGE",
+      "step": "MERGE",
       "base": "90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a",
       "head": "9e802ea8e190a6c2be95b26c6aca94a524d4b645",
       "branch": "automation/v4-physics-004",
@@ -110,10 +110,7 @@
         "scripts/city-voxel-physics-input.test.mjs",
         "scripts/physics-committed-edits-parity.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine-QA-enqueue-277-1797441566161",
-        "expires_at": "2026-12-16T17:22:26.400Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -754,9 +751,10 @@
         "{\"number\":277,\"head\":\"56ac8d093d1b76acb905d53289257133e890f725\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/277\"}",
         "{\"commit_sha\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"content_sha\":\"469e35069ea3c0927bcc0bf85fe8cdf73182e7ac\",\"path\":\"scripts/physics-committed-edits-parity.test.mjs\",\"added_lines\":1,\"deleted_lines\":1,\"local\":\"NOT_RUN\",\"verified\":true}",
         "{\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"pr\":277,\"regular_run\":49772699093,\"regular_job\":153335253877,\"offline_run\":49772698972,\"offline_job\":153335254780,\"regular\":\"PASS\",\"offline\":\"PASS\",\"regressions\":[\"teleport rejects low cave roof across capsule footprint without mutating state\",\"teleport rejects unavailable edit collision without changing pose or partial step\"],\"verified_at\":\"2026-12-16T12:23:41.234Z\"}",
-        "{\"pr\":277,\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"draft\":false,\"state\":\"open\",\"verified_at\":\"2026-12-16T16:26:45.468Z\"}"
+        "{\"pr\":277,\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"draft\":false,\"state\":\"open\",\"verified_at\":\"2026-12-16T16:26:45.468Z\"}",
+        "{\"operation\":\"ENQUEUE\",\"pr\":277,\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"regular_run\":49772699093,\"regular_job\":153335253877,\"offline_run\":49772698972,\"offline_job\":153335254780,\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified_at\":\"2026-12-16T17:19:29.216Z\"}"
       ],
-      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
+      "next": "MERGE: verify branch policy, current main compatibility, exact-head CI and queue head under dual lease.",
       "after_branch": "PATCH_TEST: add deterministic teleport rejection regression for throwing and nonboolean edit adapters, preserving pose and successful teleport control.",
       "acceptance": "Unavailable edit collision must reject teleport without mutation or exception; valid teleport remains functional; exact-head regular and offline CI required.",
       "branch_receipt": {
@@ -805,7 +803,16 @@
         ],
         "verified_at": "2026-12-16T12:23:41.234Z"
       },
-      "post_ready_ci": null
+      "post_ready_ci": {
+        "head": "9e802ea8e190a6c2be95b26c6aca94a524d4b645",
+        "regular_run": 49772699093,
+        "regular_job": 153335253877,
+        "offline_run": 49772698972,
+        "offline_job": 153335254780,
+        "regular": "PASS",
+        "offline": "PASS",
+        "verified_at": "2026-12-16T17:19:29.216Z"
+      }
     },
     "world": {
       "ticket": "MC-V4-WORLD-003",
@@ -1914,12 +1921,48 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine-QA-enqueue-277-1797441566161",
-      "expires_at": "2026-12-16T17:22:26.400Z"
-    },
+    "lease": null,
     "active": null,
-    "queue": [],
+    "queue": [
+      {
+        "lane": "physics",
+        "ticket": "MC-V4-PHYS-004",
+        "pr": 277,
+        "head": "9e802ea8e190a6c2be95b26c6aca94a524d4b645",
+        "paths": [
+          "city-voxel-physics.js",
+          "scripts/city-voxel-physics-input.test.mjs",
+          "scripts/physics-committed-edits-parity.test.mjs"
+        ],
+        "checks": {
+          "source": "PASS",
+          "local": "NOT_RUN",
+          "ci": "PASS",
+          "release": "NOT_RUN",
+          "branch": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "ready": "PASS",
+          "draft_pr": "PASS"
+        },
+        "ci_receipt": {
+          "head": "9e802ea8e190a6c2be95b26c6aca94a524d4b645",
+          "pr": 277,
+          "regular_run": 49772699093,
+          "regular_job": 153335253877,
+          "offline_run": 49772698972,
+          "offline_job": 153335254780,
+          "regular": "PASS",
+          "offline": "PASS",
+          "regressions": [
+            "teleport rejects low cave roof across capsule footprint without mutating state",
+            "teleport rejects unavailable edit collision without changing pose or partial step"
+          ],
+          "verified_at": "2026-12-16T12:23:41.234Z"
+        },
+        "step": "MERGE"
+      }
+    ],
     "deferred": [
       {
         "pr": 264,
