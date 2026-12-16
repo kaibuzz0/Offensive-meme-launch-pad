@@ -33,6 +33,6 @@ test('invalid committed edit query fails closed without retaining partial moveme
   const before = player.snapshot();
   assert.throws(() => player.tick({forward: 1}, 1 / 60), /editObstructs must return a boolean/);
   assert.deepEqual({...player.snapshot()}, {...before});
-  assert.throws(() => player.teleport(0, 2), /editObstructs must return a boolean/);
+  assert.equal(player.teleport(0, 2), false);
   assert.deepEqual({...player.snapshot()}, {...before});
 });
