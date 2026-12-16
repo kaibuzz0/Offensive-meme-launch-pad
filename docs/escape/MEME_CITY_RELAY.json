@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 313,
+  "revision": 314,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -110,7 +110,10 @@
         "scripts/city-voxel-physics-input.test.mjs",
         "scripts/physics-committed-edits-parity.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "engine-qa-release-277-20261216T202024Z",
+        "expires_at": "2026-12-16T20:23:46.428Z"
+      },
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -1922,7 +1925,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "engine-qa-release-277-20261216T202024Z",
+      "expires_at": "2026-12-16T20:23:46.428Z"
+    },
     "active": {
       "lane": "physics",
       "ticket": "MC-V4-PHYS-004",
