@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 314,
+  "revision": 315,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -110,10 +110,7 @@
         "scripts/city-voxel-physics-input.test.mjs",
         "scripts/physics-committed-edits-parity.test.mjs"
       ],
-      "lease": {
-        "owner": "engine-qa-release-277-20261216T202024Z",
-        "expires_at": "2026-12-16T20:23:46.428Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -739,7 +736,7 @@
         "source": "PASS",
         "local": "NOT_RUN",
         "ci": "PASS",
-        "release": "NOT_RUN",
+        "release": "FAIL",
         "branch": "PASS",
         "regular": "PASS",
         "offline": "PASS",
@@ -756,9 +753,10 @@
         "{\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"pr\":277,\"regular_run\":49772699093,\"regular_job\":153335253877,\"offline_run\":49772698972,\"offline_job\":153335254780,\"regular\":\"PASS\",\"offline\":\"PASS\",\"regressions\":[\"teleport rejects low cave roof across capsule footprint without mutating state\",\"teleport rejects unavailable edit collision without changing pose or partial step\"],\"verified_at\":\"2026-12-16T12:23:41.234Z\"}",
         "{\"pr\":277,\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"draft\":false,\"state\":\"open\",\"verified_at\":\"2026-12-16T16:26:45.468Z\"}",
         "{\"operation\":\"ENQUEUE\",\"pr\":277,\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"regular_run\":49772699093,\"regular_job\":153335253877,\"offline_run\":49772698972,\"offline_job\":153335254780,\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified_at\":\"2026-12-16T17:19:29.216Z\"}",
-        "{\"pr\":277,\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"merge_sha\":\"a043014a1d4c4af9e1810fe07825a55b9bb95b93\",\"verified\":true,\"main_before\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"regular_run\":49772699093,\"offline_run\":49772698972}"
+        "{\"pr\":277,\"head\":\"9e802ea8e190a6c2be95b26c6aca94a524d4b645\",\"merge_sha\":\"a043014a1d4c4af9e1810fe07825a55b9bb95b93\",\"verified\":true,\"main_before\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"regular_run\":49772699093,\"offline_run\":49772698972}",
+        "{\"sha\":\"a043014a1d4c4af9e1810fe07825a55b9bb95b93\",\"pages\":\"FAIL\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"pages_run\":49883128983,\"pages_job\":153723831308,\"offline_run\":49883128968,\"offline_job\":153723832974,\"error\":\"Fetching artifact metadata failed; No artifacts named \\\"github-pages\\\" were found for this workflow run.\",\"retry\":{\"result\":{\"success\":true}},\"verified_at\":\"2026-12-16T20:20:50.493Z\"}"
       ],
-      "next": "RELEASE_VERIFY: verify exact merge-SHA Pages and offline acceptance before archiving.",
+      "next": "RELEASE_VERIFY: recheck exact merge-SHA Pages retry; offline passed; freeze further merges until deployment passes.",
       "after_branch": "PATCH_TEST: add deterministic teleport rejection regression for throwing and nonboolean edit adapters, preserving pose and successful teleport control.",
       "acceptance": "Unavailable edit collision must reject teleport without mutation or exception; valid teleport remains functional; exact-head regular and offline CI required.",
       "branch_receipt": {
@@ -1925,10 +1923,7 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "engine-qa-release-277-20261216T202024Z",
-      "expires_at": "2026-12-16T20:23:46.428Z"
-    },
+    "lease": null,
     "active": {
       "lane": "physics",
       "ticket": "MC-V4-PHYS-004",
@@ -1985,26 +1980,21 @@
       }
     ],
     "release": {
-      "sha": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
-      "pages": "PASS",
+      "sha": "a043014a1d4c4af9e1810fe07825a55b9bb95b93",
+      "pages": "FAIL",
       "offline": "PASS",
       "physicalAndroid": "NOT_RUN",
-      "screenshots": "NOT_RUN",
-      "runs": [
-        {
-          "id": 49603599975,
-          "job": 152753304866,
-          "conclusion": "success",
-          "deploy": "success",
-          "chromium": "success"
-        },
-        {
-          "id": 49603600072,
-          "job": 152753305650,
-          "conclusion": "success",
-          "chromium": "success"
+      "pages_run": 49883128983,
+      "pages_job": 153723831308,
+      "offline_run": 49883128968,
+      "offline_job": 153723832974,
+      "error": "Fetching artifact metadata failed; No artifacts named \"github-pages\" were found for this workflow run.",
+      "retry": {
+        "result": {
+          "success": true
         }
-      ]
+      },
+      "verified_at": "2026-12-16T20:20:50.493Z"
     },
     "history": [
       {
