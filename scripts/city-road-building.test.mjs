@@ -304,3 +304,39 @@ test('craft availability rejects blocked, malformed, future and replaced workben
  assert.equal(stale.craftTorch(player,site),false);
  assert.equal(writes,0);
 });
+
+test('placement fails closed on unreadable craft storage and recovers without overwriting orphan markers',()=>{
+ const a=api();
+ for(const marker of [null,'torch-1','future-marker']){
+  const seed='placement-craft-read-'+String(marker),store=storage();
+  const key=a.KEY+seed,craft=a.CRAFT_KEY+seed;
+  if(marker!==null)store.setItem(craft,marker);
+  let blocked=true;
+  const writes=[];
+  const b=a.create(seed,{
+   getItem(k){if(blocked&&k===craft)throw Error('read denied');return store.getItem(k);},
+   setItem(k,v){writes.push(k);store.setItem(k,v);}
+  });
+  assert.equal(b.canPlace(true,player,site),false);
+  assert.equal(b.place(true,player,site),false);
+  assert.equal(b.placed,null);
+  assert.deepEqual(writes,[]);
+  assert.equal(store.getItem(key),null);
+  assert.equal(store.getItem(craft),marker);
+  blocked=false;
+  assert.equal(b.canPlace(true,player,site),true);
+  assert.deepEqual(writes,[]);
+  assert.equal(b.place(true,player,site),true);
+  assert.deepEqual(writes,[key]);
+  assert.equal(store.getItem(craft),marker);
+  const reloaded=a.create(seed,store);
+  assert.equal(reloaded.placed.kind,'workbench');
+  assert.equal(reloaded.crafted,false);
+  assert.equal(reloaded.craftAvailability(player).reason,marker===null?'ready':'craft-blocked');
+  if(marker!==null){
+   assert.equal(b.craftTorch(player,site),false);
+   assert.equal(store.getItem(craft),marker);
+   assert.deepEqual(writes,[key]);
+  }
+ }
+});
