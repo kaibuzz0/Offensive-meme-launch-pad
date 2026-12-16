@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 304,
+  "revision": 305,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,11 +11,11 @@
     "graphics": {
       "ticket": "MC-RELAY-004",
       "goal": "Improve canonical starter-route visual wayfinding with one bounded renderer-parity change; preserve progression and physics.",
-      "stage": "PATCH_TEST",
-      "step": "PATCH_TEST",
+      "stage": "CI_REVIEW",
+      "step": "CI_REVIEW",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
-      "head": "92222847bb126c200e363189959db7bd00a86374",
+      "head": "1951ae2c8af740d39dc79a1de36fa56eda975742",
       "pr": 267,
       "paths": [
         "city-voxel-world.js",
@@ -23,10 +23,7 @@
         "scripts/city-offline-browser-acceptance.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "graphics-differential-1797429337343",
-        "expires_at": "2026-12-16T13:58:38.408Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -51,23 +48,24 @@
         "{\"camera_patch\":{\"commit_sha\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"content_sha\":\"461f87bb0a65583fd013092c568fa8e2c071080c\"},\"readback\":\"PASS\",\"test_added_bytes\":1250,\"local\":\"NOT_RUN\"}",
         "{\"head\":\"365dd13a0a20432fa22ff341732c53a78cf24265\",\"runs\":[{\"id\":49249167745,\"job\":151514583186,\"conclusion\":\"success\"},{\"id\":49249167753,\"job\":151514583859,\"conclusion\":\"success\"}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified\":\"Exact-head workflow and job steps checked; PNG retention passed; pixel content not verified\"}",
         "{\"pixel_patch\":{\"commit_sha\":\"92222847bb126c200e363189959db7bd00a86374\",\"content_sha\":\"30817e2649e6f4baae3fb617c794f7ad66984471\"},\"readback\":\"PASS\",\"test_added_bytes\":1469,\"local\":\"NOT_RUN\",\"limitation\":\"neutral negative control validates classifier, not flag identity\"}",
-        "{\"head\":\"92222847bb126c200e363189959db7bd00a86374\",\"cyanLogLines\":[\"2026-12-14T18:57:50.7673892Z {\\\"filename\\\":\\\"webgl-pre-pickup.png\\\",\\\"cyanPixels\\\":1869,\\\"negativeControl\\\":0}\",\"2026-12-14T18:57:51.3982322Z {\\\"filename\\\":\\\"canvas-pre-pickup.png\\\",\\\"cyanPixels\\\":90206,\\\"negativeControl\\\":0}\"],\"limitation\":\"Color classifier does not isolate flag; visual gate remains NOT_RUN.\"}"
+        "{\"head\":\"92222847bb126c200e363189959db7bd00a86374\",\"cyanLogLines\":[\"2026-12-14T18:57:50.7673892Z {\\\"filename\\\":\\\"webgl-pre-pickup.png\\\",\\\"cyanPixels\\\":1869,\\\"negativeControl\\\":0}\",\"2026-12-14T18:57:51.3982322Z {\\\"filename\\\":\\\"canvas-pre-pickup.png\\\",\\\"cyanPixels\\\":90206,\\\"negativeControl\\\":0}\"],\"limitation\":\"Color classifier does not isolate flag; visual gate remains NOT_RUN.\"}",
+        "{\"differential_patch\":{\"commit_sha\":\"1951ae2c8af740d39dc79a1de36fa56eda975742\",\"content_sha\":\"9dd846e0bc71a69dcff7863870281e60b8e38e37\"},\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\"}"
       ],
       "checks": {
         "source": "PASS",
         "patch": "PASS",
-        "ci": "PASS",
+        "ci": "NOT_RUN",
         "local": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
         "coordination": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
+        "regular": "NOT_RUN",
+        "offline": "NOT_RUN",
         "visual": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
         "ready": "NOT_RUN"
       },
-      "next": "PATCH_TEST: add flag-specific differential visual control to existing paired browser captures; preserve all regression assertions and rerun exact-head CI.",
+      "next": "CI_REVIEW: verify exact-head regular/offline jobs and flag differential screenshots; inspect failures and actual image content.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
@@ -96,21 +94,7 @@
         "commit_sha": "29c1129a6d1c3b0d2c9140eba7c1ec81cf34999d",
         "content_sha": "40447d9554c9642dd93b9d1561783661faa26275"
       },
-      "ci_receipt": {
-        "head": "92222847bb126c200e363189959db7bd00a86374",
-        "runs": [
-          {
-            "id": 49366515465,
-            "job": 151927558963,
-            "conclusion": "success"
-          },
-          {
-            "id": 49366514836,
-            "job": 151927556916,
-            "conclusion": "success"
-          }
-        ]
-      }
+      "ci_receipt": null
     },
     "physics": {
       "ticket": "MC-V4-PHYS-004",
