@@ -68,6 +68,7 @@ async function assertCyanCapture(filename){
  assert.equal(await cyanPixels(neutral),0,'neutral negative control');
  assert.ok(count>=32,filename+' must contain visible cyan pixels; found '+count);
  console.log(JSON.stringify({filename,cyanPixels:count,negativeControl:0}));
+ return data;
 }
 async function until(fn,label,ms=30000){
  let last;const deadline=Date.now()+ms;
@@ -189,13 +190,13 @@ try{
  }
  await assertAim();
  // Capture the disposable pre-pickup pose in both backends before interaction.
- await assertCyanCapture('webgl-pre-pickup.png');
+ const webglCyan=await assertCyanCapture('webgl-pre-pickup.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('canvas');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'Canvas pre-pickup pose');
  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),null,'capture before pickup');
  await assertAim();
- await assertCyanCapture('canvas-pre-pickup.png');
+ const canvasCyan=await assertCyanCapture('canvas-pre-pickup.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('webgl');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'WebGL pickup pose after capture');
@@ -203,6 +204,73 @@ try{
  await until(()=>evaluate('localStorage.getItem('+JSON.stringify(key)+')==="1"'),'WebGL durable pickup');
  assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\/8/);
  const webglPickupPersisted=true;
+ // Change only the flag material in the disposable offline cache, then
+ // reload the same seed and pose. Restore the exact original response.
+ await navigate(base+'index.html');
+ const flagUrl=base+'city-voxel-world.js';
+ const originalWorld=await evaluate(`(async()=>{
+  const c=await caches.open(${JSON.stringify(cache.name)});
+  const r=await c.match(${JSON.stringify(flagUrl)});
+  if(!r)throw Error('cached voxel source missing');
+  return {body:await r.text(),headers:[...r.headers]};
+ })()`);
+ const cyanFlag='w:4,h:2.8,d:.22,color:[.20,.85,.95],solid:false';
+ assert.equal(originalWorld.body.split(cyanFlag).length,2,'unique flag material anchor');
+ async function cacheWorld(body){
+  await evaluate(`(async()=>{
+   const c=await caches.open(${JSON.stringify(cache.name)});
+   const headers=new Headers(${JSON.stringify(originalWorld.headers)});
+   headers.delete('content-length');headers.delete('content-encoding');
+   await c.put(${JSON.stringify(flagUrl)},new Response(${JSON.stringify(body)},{headers}));
+   return true;
+  })()`);
+ }
+ async function differential(cyan,amber,renderer){
+  const changed=await evaluate(`(async()=>{
+   async function decode(data){
+    const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
+    const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+    return {w:c.width,h:c.height,p:ctx.getImageData(0,0,c.width,c.height).data};
+   }
+   const a=await decode(${JSON.stringify(cyan)}),b=await decode(${JSON.stringify(amber)});
+   if(a.w!==b.w||a.h!==b.h)throw Error('capture dimensions differ');
+   let count=0;
+   for(let y=Math.floor(a.h*.25);y<Math.floor(a.h*.75);y++)
+    for(let x=Math.floor(a.w*.25);x<Math.floor(a.w*.75);x++){
+     const i=(y*a.w+x)*4;
+     if(a.p[i+1]-a.p[i]>40&&a.p[i+2]-a.p[i]>50&&
+        b.p[i]-b.p[i+2]>30&&a.p[i+2]-b.p[i+2]>30)count++;
+    }
+   return count;
+  })()`);
+  assert.ok(changed>=32,renderer+' flag-specific amber-to-cyan pixels: '+changed);
+  console.log(JSON.stringify({renderer,flagDifferentialPixels:changed}));
+ }
+ try{
+  await cacheWorld(originalWorld.body.replace(cyanFlag,'w:4,h:2.8,d:.22,color:amber,solid:false'));
+  await evaluate(`(()=>{
+   const saved=JSON.parse(localStorage.getItem(${JSON.stringify(pickupPos)}));
+   Object.assign(saved,{x:${fixture.x},y:${fixture.z},vertical:${fixture.feetY},yaw:${fixture.aimYaw},pitch:${fixture.aimPitch}});
+   localStorage.setItem(${JSON.stringify(pickupPos)},JSON.stringify(saved));
+   localStorage.removeItem(${JSON.stringify(key)});return true;
+  })()`);
+  await navigate(play);
+  await until(()=>evaluate('!!document.querySelector("#city-voxel-status")'),'amber control bootstrap');
+  await evaluate("document.querySelector('#start-button').click();true");
+  await rendererReady('canvas');
+  await assertAim();
+  await differential(canvasCyan,await capturePng('canvas-amber-control.png'),'canvas');
+  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+  await rendererReady('webgl');
+  await assertAim();
+  await differential(webglCyan,await capturePng('webgl-amber-control.png'),'webgl');
+ }finally{
+  await navigate(base+'index.html');
+  await cacheWorld(originalWorld.body);
+  await evaluate('localStorage.setItem('+JSON.stringify(key)+',"1");true');
+ }
+
  // Find a reproducible approach to a real solid gate part using the exact
  // world/controller used by the page. Reject fixtures stopped by steep terrain.
  const wall=await evaluate(`(()=>{
