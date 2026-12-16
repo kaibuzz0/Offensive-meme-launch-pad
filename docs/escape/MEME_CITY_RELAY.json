@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 300,
+  "revision": 301,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1217,25 +1217,23 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-005",
       "goal": "Align construction availability with craft storage readability while preserving orphan markers and final write guards.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
-      "next": "CREATE_BRANCH: create isolated sandbox 005 branch from freshly verified main.",
+      "stage": "PATCH_SOURCE",
+      "step": "PATCH_SOURCE",
+      "next": "PATCH_SOURCE: add guarded craft-key readability check in canPlace after existing eligibility checks; preserve orphan markers, final place rechecks and API. Then PATCH_TEST.",
       "branch": "automation/v4-sandbox-005",
-      "base": null,
-      "head": null,
+      "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
+      "head": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
       "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat 2026-12-16T11:48:29Z",
-        "expires_at": "2026-12-16T11:51:48.136Z"
-      },
+      "lease": null,
       "checks": {
         "source": "NOT_RUN",
         "ci": "NOT_RUN",
-        "physicalAndroid": "NOT_RUN"
+        "physicalAndroid": "NOT_RUN",
+        "branch": "PASS"
       },
       "history": [
         {
@@ -1887,10 +1885,17 @@
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
       "evidence": [
-        "{\"action\":\"NEXT_TICKET\",\"verified_open_prs\":[264,267,277],\"scope\":\"canPlace checks build key but place also reads craft key; craft-only read failure must suppress availability; existing orphan marker remains allowed and blocks crafting after placement\",\"branch_search\":\"absent\",\"previous_ticket\":\"MC-V4-SANDBOX-004\"}"
+        "{\"action\":\"NEXT_TICKET\",\"verified_open_prs\":[264,267,277],\"scope\":\"canPlace checks build key but place also reads craft key; craft-only read failure must suppress availability; existing orphan marker remains allowed and blocks crafting after placement\",\"branch_search\":\"absent\",\"previous_ticket\":\"MC-V4-SANDBOX-004\"}",
+        "{\"branch\":\"automation/v4-sandbox-005\",\"base\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"head\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"verification\":\"branch metadata exact SHA\"}"
       ],
       "after_branch": "PATCH_SOURCE: add guarded craft-key readability check in canPlace after existing eligibility checks; preserve orphan markers, final place rechecks and API. Then PATCH_TEST.",
-      "acceptance": "Craft-key read failure makes canPlace and place false without writes; recovery allows valid placement; existing orphan marker remains preserved and blocks crafting; regular and offline CI required."
+      "acceptance": "Craft-key read failure makes canPlace and place false without writes; recovery allows valid placement; existing orphan marker remains preserved and blocks crafting; regular and offline CI required.",
+      "branch_receipt": {
+        "branch": "automation/v4-sandbox-005",
+        "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
+        "head": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
+        "verification": "branch metadata exact SHA"
+      }
     }
   },
   "integration": {
