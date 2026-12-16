@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 292,
+  "revision": 293,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -797,21 +797,18 @@
     "world": {
       "ticket": "MC-V4-WORLD-003",
       "goal": "Expose read-only crafting availability in existing terrain HUD using sandbox controller, with no changes to saves or rewards.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
-      "next": "CREATE_BRANCH: create from fresh main after sandbox #276 release is verified; recheck reservations and open PRs.",
+      "stage": "SCOPE_READ",
+      "step": "SCOPE_READ",
+      "next": "SCOPE_READ: inspect released craftAvailability contract and terrain HUD lines 476–477; reserve regression path if needed and identify exact anchors.",
       "branch": "automation/v4-world-003",
-      "base": null,
-      "head": null,
+      "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
+      "head": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
       "pr": null,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World/recovery/291",
-        "expires_at": "2026-12-16T02:36:35.856Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -1169,7 +1166,8 @@
         "source": "NOT_RUN",
         "regular": "NOT_RUN",
         "offline": "NOT_RUN",
-        "cue_browser": "NOT_RUN"
+        "cue_browser": "NOT_RUN",
+        "branch": "PASS"
       },
       "dependency": {
         "pr": 276,
@@ -1179,9 +1177,16 @@
       "acceptance": "Existing terrain HUD displays controller availability reasons without mutating storage, rewards or interaction priority; browser exercises unavailable, available and crafted states, keyboard/mobile and offline route.",
       "after_branch": "SCOPE_READ: inspect released craftAvailability contract and terrain HUD lines 476–477; reserve regression path if needed and identify exact anchors.",
       "evidence": [
-        "{\"main\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"open_prs_checked\":[276,267,264],\"paths\":[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],\"dependency\":276,\"source_anchor\":\"city-terrain-mode.js lines 476–477\",\"local\":\"NOT_RUN\"}"
+        "{\"main\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"open_prs_checked\":[276,267,264],\"paths\":[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],\"dependency\":276,\"source_anchor\":\"city-terrain-mode.js lines 476–477\",\"local\":\"NOT_RUN\"}",
+        "{\"branch\":\"automation/v4-world-003\",\"base\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"head\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"verification\":\"compare main identical, zero ahead/behind\"}"
       ],
-      "last_task": "Living World"
+      "last_task": "Living World",
+      "branch_receipt": {
+        "branch": "automation/v4-world-003",
+        "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
+        "head": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
+        "verification": "compare main identical, zero ahead/behind"
+      }
     },
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-004",
