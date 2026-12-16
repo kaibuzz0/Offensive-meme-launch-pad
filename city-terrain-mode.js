@@ -475,6 +475,9 @@ function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
   $('#save-state').textContent='Terrain world seed '+seed.slice(0,12)+'… · gate '+(sealClaimed?'claimed':'open')+' · builder supplies '+(suppliesClaimed?'8':'0')+'/8 · local save';
   $('#population').textContent='Fortress Road · '+(roadBuild?.placed?'workbench built':suppliesClaimed?'8 supplies ready to build':'roadside supplies ahead');
   $('#save-state').textContent+=(roadBuild?.placed?' · workbench built':'')+(roadBuild?.crafted?' · torch crafted':'');
+  const craftReason=roadBuild?.craftAvailability?.({x:player.x,z:player.y})?.reason;
+  const craftHint=({'no-bench':'build a workbench','out-of-range':'move closer to workbench','ready':'ready to craft torch','already-crafted':'torch crafted','bench-invalidated':'workbench changed','craft-blocked':'crafting blocked','invalid-position':'position unavailable','storage-unavailable':'storage unavailable','occupied-record':'existing crafting record'})[craftReason];
+  if(craftHint)$('#save-state').textContent+=' · crafting: '+craftHint;
  }
  function resize(){
   const rect=canvas.getBoundingClientRect();
