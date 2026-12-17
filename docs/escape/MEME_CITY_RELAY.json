@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 327,
+  "revision": 328,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1234,9 +1234,9 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-005",
       "goal": "Align construction availability with craft storage readability while preserving orphan markers and final write guards.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
-      "next": "READY_PR: recheck exact-head CI and mark existing draft #278 ready.",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
+      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
       "branch": "automation/v4-sandbox-005",
       "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
       "head": "958b8d668b32581f0da2649cb2fc7d6e28f36df1",
@@ -1245,16 +1245,13 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA-20261217T052732Z",
-        "expires_at": "2026-12-17T05:30:51.016Z"
-      },
+      "lease": null,
       "checks": {
         "source": "PASS",
         "ci": "PASS",
         "physicalAndroid": "NOT_RUN",
         "branch": "PASS",
-        "ready": "NOT_RUN",
+        "ready": "PASS",
         "regular": "PASS",
         "offline": "PASS",
         "controller": "PASS"
@@ -1915,7 +1912,8 @@
         "{\"commit\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"blob\":\"274e006cad9651f3a165e384a0e3142bc396c922\",\"added_bytes\":1426,\"additions\":36,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
         "{\"action\":\"PR recovery required\",\"receipt\":{\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\",\"number\":278,\"state\":\"open\",\"merged\":false,\"mergeable\":false,\"draft\":true,\"body\":\"Fail closed when crafting storage cannot be read before workbench placement; preserve orphan markers and final write guards. Regression covers recovery and no unintended writes. Two reserved files, +41/-2. Local tests NOT_RUN; exact-head regular and offline CI required. Coordination #43.\",\"title\":\"MC-V4-SANDBOX-005: align construction availability with storage readability\",\"base\":\"main\",\"base_sha\":\"a043014a1d4c4af9e1810fe07825a55b9bb95b93\",\"head\":\"automation/v4-sandbox-005\",\"head_sha\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"head_repo_id\":1434160223,\"head_repo_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"merge_commit_sha\":null,\"user\":{\"login\":\"kaibuzz0\",\"name\":\"kaibuzz0\",\"email\":null,\"avatar_url\":\"https://avatars.githubusercontent.com/u/104220464?v=4\",\"id\":104220464},\"requested_reviewers\":null,\"requested_team_reviewers\":null,\"diff\":null,\"comments\":null,\"created_at\":\"2026-12-16T23:46:23Z\",\"updated_at\":\"2026-12-16T23:46:23Z\",\"closed_at\":null,\"merged_at\":null,\"commits\":2,\"changed_files\":2,\"additions\":41,\"deletions\":2,\"display_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\",\"display_title\":\"MC-V4-SANDBOX-005: align construction availability with storage readability\"}}",
         "{\"action\":\"recover existing draft\",\"receipt\":{\"number\":278,\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\"}}",
-        "{\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"regular\":{\"run\":49934849121,\"job\":153907549020,\"result\":\"success\"},\"offline\":{\"run\":49934849155,\"job\":153907549366,\"result\":\"success\"},\"regression\":\"PASS: committed named placement failure/recovery/orphan marker test inspected; all game and server regression step successful\",\"physicalAndroid\":\"NOT_RUN\"}"
+        "{\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"regular\":{\"run\":49934849121,\"job\":153907549020,\"result\":\"success\"},\"offline\":{\"run\":49934849155,\"job\":153907549366,\"result\":\"success\"},\"regression\":\"PASS: committed named placement failure/recovery/orphan marker test inspected; all game and server regression step successful\",\"physicalAndroid\":\"NOT_RUN\"}",
+        "{\"action\":\"READY_PR\",\"receipt\":{\"pr\":278,\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\"},\"runs\":[49934849155,49934849121]}"
       ],
       "after_branch": "PATCH_SOURCE: add guarded craft-key readability check in canPlace after existing eligibility checks; preserve orphan markers, final place rechecks and API. Then PATCH_TEST.",
       "acceptance": "Craft-key read failure makes canPlace and place false without writes; recovery allows valid placement; existing orphan marker remains preserved and blocks crafting; regular and offline CI required.",
@@ -1961,6 +1959,12 @@
         },
         "regression": "PASS: committed named placement failure/recovery/orphan marker test inspected; all game and server regression step successful",
         "physicalAndroid": "NOT_RUN"
+      },
+      "ready_receipt": {
+        "pr": 278,
+        "head": "958b8d668b32581f0da2649cb2fc7d6e28f36df1",
+        "draft": false,
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278"
       }
     }
   },
