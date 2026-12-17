@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 351,
+  "revision": 352,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -862,10 +862,7 @@
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World repair 2026-12-17T21:37Z",
-        "expires_at": "2026-12-17T21:40:37.989Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -1242,7 +1239,8 @@
         "{\"scope\":{\"source\":\"city-terrain-mode.js\",\"location\":\"updateHud lines 476–477; periodic refresh line 645\",\"behavior\":\"Append human-readable craftAvailability({x:player.x,z:player.y}).reason to existing save-state HUD, preserving existing built/crafted labels and all actions. Map nine controller reasons; optional controller fallback. No storage writes added.\",\"test\":\"scripts/city-terrain-browser-smoke.mjs: assert no-bench, out-of-range, ready and already-crafted HUD states through existing route, keyboard/mobile and offline; preserve durable storage assertions.\"},\"source_blob\":\"ed25c6d0d1539e1a6da6b294a732afb51373b47a\",\"controller_blob\":\"e3ddb796c54ac2548a096d9a5b9ca492fe7a2b56\",\"open_prs_checked\":[277,267,264],\"local\":\"NOT_RUN\"}",
         "{\"commit_sha\":\"c2a98909c9c78cff5996c09e3d749826044aa2c8\",\"content_sha\":\"fc503ada407bdf1cfa21af4c2d7b10f742fd03a5\",\"path\":\"city-terrain-mode.js\",\"added_lines\":3,\"added_bytes\":537,\"verified\":true,\"local\":\"NOT_RUN\"}",
         "{\"action\":\"PATCH_TEST\",\"commit_sha\":\"b3c2e047323e9047adb76e69b3f29e7b2aaf9839\",\"content_sha\":\"17728c10ffcdf97b0ff4cf443eea3352cf8ba453\",\"readback\":\"PASS\",\"local\":\"NOT_RUN\",\"added_lines\":36}",
-        "{\"operation\":\"recover existing draft\",\"pr\":279,\"head\":\"b3c2e047323e9047adb76e69b3f29e7b2aaf9839\",\"source\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/279\"}"
+        "{\"operation\":\"recover existing draft\",\"pr\":279,\"head\":\"b3c2e047323e9047adb76e69b3f29e7b2aaf9839\",\"source\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/279\"}",
+        "{\"repair\":\"save-state is inside terrain-hidden under-game; use shared first-person status instead\",\"receipts\":[],\"error\":\"Error: lease guard\",\"local\":\"NOT_RUN\"}"
       ],
       "last_task": "Living World",
       "branch_receipt": {
