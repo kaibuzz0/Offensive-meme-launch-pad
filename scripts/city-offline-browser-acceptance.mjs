@@ -43,10 +43,10 @@ async function evaluate(expression){
 // Decode the actual compositor PNG in Chromium, not the renderer's internal buffer.
 async function cyanPixels(data){
  return evaluate(`(async()=>{
-  const img=new Image();img.src='data:image/png;base64,'+${JSON.stringify(data)};
-  await img.decode();
+  const bytes=Uint8Array.from(atob(${JSON.stringify(data)}),c=>c.charCodeAt(0));
+  const img=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
   const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
-  const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+  const ctx=c.getContext('2d');ctx.drawImage(img,0,0);img.close();
   const x=Math.floor(c.width*.2),y=Math.floor(c.height*.15);
   const w=Math.floor(c.width*.6),h=Math.floor(c.height*.7);
   const pixels=ctx.getImageData(x,y,w,h).data;
@@ -233,9 +233,10 @@ try{
  async function differential(cyan,amber,renderer){
   const changed=await evaluate(`(async()=>{
    async function decode(data){
-    const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
+    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+    const img=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
     const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
-    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);img.close();
     return {w:c.width,h:c.height,p:ctx.getImageData(0,0,c.width,c.height).data};
    }
    const a=await decode(${JSON.stringify(cyan)}),b=await decode(${JSON.stringify(amber)});
