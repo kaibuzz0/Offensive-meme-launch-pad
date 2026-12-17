@@ -300,6 +300,42 @@ try{
    await request('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});
   }
  }
+ // Exercise the rendered crafting HUD with isolated, reversible storage fixtures.
+ const craftFixture=await evalPage(`(()=>{
+  const seed=localStorage.getItem("meme-city-terrain-seed-v1");
+  const keys=["meme-city-road-build-v1:"+seed,"meme-city-road-craft-v1:"+seed];
+  const d=document.getElementById("city-voxel-status").dataset;
+  return {seed,keys,original:keys.map(k=>localStorage.getItem(k))};
+ })()`);
+ const craftDurable=()=>evalPage('JSON.stringify(Object.keys(localStorage).sort().filter(k=>!k.startsWith("meme-city-terrain-position-v1:")).map(k=>[k,localStorage.getItem(k)]))');
+ const setCraftFixture=async values=>{
+  const source='('+((keys,values)=>keys.forEach((k,i)=>values[i]===null?localStorage.removeItem(k):localStorage.setItem(k,values[i]))).toString()+')('+JSON.stringify(craftFixture.keys)+','+JSON.stringify(values)+');';
+  const injection=await request('Page.addScriptToEvaluateOnNewDocument',{source});
+  try{
+   await request('Page.reload',{ignoreCache:true});
+   await waitFor(()=>evalPage('document.body.classList.contains("terrain-only-mode") && !!document.getElementById("city-voxel-status")'),'craft fixture boot');
+  }finally{await request('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});}
+  await evalPage('document.getElementById("start-button").click();true');
+  await waitFor(()=>evalPage('Number(document.getElementById("city-voxel-status").dataset.gpuBytes)>0'),'craft fixture rendered',30000);
+ };
+ try{
+  await setCraftFixture([null,null]);
+  const pose=await evalPage('(()=>{const d=document.getElementById("city-voxel-status").dataset;return {x:Math.round(Number(d.worldX)),z:Math.round(Number(d.worldZ))};})()');
+  assert.ok(Number.isSafeInteger(pose.x)&&Number.isSafeInteger(pose.z));
+  const bench=(offset)=>JSON.stringify({version:1,seed:craftFixture.seed,kind:"workbench",x:pose.x+offset,z:pose.z});
+  for(const [values,hint] of [
+   [[null,null],"build a workbench"],
+   [[bench(40),null],"move closer to workbench"],
+   [[bench(0),null],"ready to craft torch"],
+   [[bench(0),"torch-1"],"torch crafted"]
+  ]){
+   await setCraftFixture(values);
+   const before=await craftDurable();
+   await waitFor(()=>evalPage('(()=>{const e=document.getElementById("save-state");return e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility==="visible"&&e.textContent.includes('+JSON.stringify("crafting: "+hint)+');})()'),'craft HUD: '+hint,10000);
+   assert.equal(await craftDurable(),before,'craft HUD must not mutate durable storage');
+  }
+  console.log('PASS: rendered crafting HUD four-state acceptance');
+ }finally{await setCraftFixture(craftFixture.original);}
  // Force WebGL initialization failure in this isolated browser session.
  await request('Page.addScriptToEvaluateOnNewDocument',{source:`
   const original=HTMLCanvasElement.prototype.getContext;
