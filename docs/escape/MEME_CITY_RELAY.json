@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 331,
+  "revision": 332,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -15,7 +15,7 @@
       "step": "CI_REVIEW",
       "base": "eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
       "branch": "automation/relay-004-supply-wayfinding",
-      "head": "000820b656b84ee2448b6847054110c9b215c10f",
+      "head": "90e2a3fa919cf9c3cf51383fbc78e3d8e4b9bece",
       "pr": 267,
       "paths": [
         "city-voxel-world.js",
@@ -23,10 +23,7 @@
         "scripts/city-offline-browser-acceptance.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "Graphics Integration 2026-12-17T07:59Z",
-        "expires_at": "2026-12-17T08:02:24.998Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -53,7 +50,8 @@
         "{\"pixel_patch\":{\"commit_sha\":\"92222847bb126c200e363189959db7bd00a86374\",\"content_sha\":\"30817e2649e6f4baae3fb617c794f7ad66984471\"},\"readback\":\"PASS\",\"test_added_bytes\":1469,\"local\":\"NOT_RUN\",\"limitation\":\"neutral negative control validates classifier, not flag identity\"}",
         "{\"head\":\"92222847bb126c200e363189959db7bd00a86374\",\"cyanLogLines\":[\"2026-12-14T18:57:50.7673892Z {\\\"filename\\\":\\\"webgl-pre-pickup.png\\\",\\\"cyanPixels\\\":1869,\\\"negativeControl\\\":0}\",\"2026-12-14T18:57:51.3982322Z {\\\"filename\\\":\\\"canvas-pre-pickup.png\\\",\\\"cyanPixels\\\":90206,\\\"negativeControl\\\":0}\"],\"limitation\":\"Color classifier does not isolate flag; visual gate remains NOT_RUN.\"}",
         "{\"differential_patch\":{\"commit_sha\":\"1951ae2c8af740d39dc79a1de36fa56eda975742\",\"content_sha\":\"9dd846e0bc71a69dcff7863870281e60b8e38e37\"},\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\"}",
-        "{\"fixture_repair\":{\"commit_sha\":\"000820b656b84ee2448b6847054110c9b215c10f\",\"content_sha\":\"82259ab8e390d91a5707399925173748e4a21b72\"},\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}"
+        "{\"fixture_repair\":{\"commit_sha\":\"000820b656b84ee2448b6847054110c9b215c10f\",\"content_sha\":\"82259ab8e390d91a5707399925173748e4a21b72\"},\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}",
+        "{\"cache_fixture_patch\":{\"commit_sha\":\"90e2a3fa919cf9c3cf51383fbc78e3d8e4b9bece\",\"content_sha\":\"9b14e563121ff2e98d6c2f193e5e28ff587f51db\"},\"readback\":\"PASS\",\"local\":\"NOT_RUN\"}"
       ],
       "checks": {
         "source": "PASS",
@@ -69,7 +67,7 @@
         "physicalAndroid": "NOT_RUN",
         "ready": "NOT_RUN"
       },
-      "next": "CI_REVIEW: verify exact-head jobs and loaded amber control, both differential captures and actual visual evidence.",
+      "next": "CI_REVIEW: verify exact-head jobs, loaded amber control and paired renderer differential captures; inspect actual images.",
       "acceptance": "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
       "history": [],
       "queue": [
