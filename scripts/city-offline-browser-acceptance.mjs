@@ -259,12 +259,22 @@ try{
   await until(()=>evaluate('!!document.querySelector("#city-voxel-status")'),'amber control bootstrap');
   await evaluate("document.querySelector('#start-button').click();true");
   await rendererReady('canvas');
+  const loadedFlag=await evaluate(`(()=>{
+   const atlas=CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions);
+   const world=CityVoxelWorld.createVoxelWorld(atlas),crate=world.gateRoad.supplies;
+   const flags=world.gateRoad.parts.filter(p=>p.x===crate.x+1.6&&p.z===crate.z+1.1&&p.y===crate.y+7&&p.w===4&&p.h===2.8&&p.d===.22);
+   return flags.map(p=>p.color);
+  })()`);
+  assert.equal(loadedFlag.length,1,'unique loaded control flag');
+  assert.ok(loadedFlag[0][0]>loadedFlag[0][2]&&loadedFlag[0][0]>loadedFlag[0][1],'loaded control flag must be amber: '+JSON.stringify(loadedFlag));
   await assertAim();
-  await differential(canvasCyan,await capturePng('canvas-amber-control.png'),'canvas');
+  const canvasAmber=await capturePng('canvas-amber-control.png');
   await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
   await rendererReady('webgl');
   await assertAim();
-  await differential(webglCyan,await capturePng('webgl-amber-control.png'),'webgl');
+  const webglAmber=await capturePng('webgl-amber-control.png');
+  await differential(canvasCyan,canvasAmber,'canvas');
+  await differential(webglCyan,webglAmber,'webgl');
  }finally{
   await navigate(base+'index.html');
   await cacheWorld(originalWorld.body);
