@@ -123,6 +123,9 @@ try{
   localStorage.setItem('meme-city-terrain-position-v1:'+seed,JSON.stringify({version:atlas.version,seed,x:pose.x,y:pose.z,vertical:pose.y,yaw:0,pitch:0}));
   return {seed,x:pose.x,z:pose.z,feetY:pose.y,aimYaw,aimPitch};
  })()`);
+ // Stop the disposable origin as well: page CDP offline emulation may not
+ // apply to the service worker's own network-first fetches.
+ await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});
  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await navigate(base+'index.html');
  const offlinePlay=await evaluate("document.querySelector('a[href=\"city.html?terrain=1\"]')?.href");
