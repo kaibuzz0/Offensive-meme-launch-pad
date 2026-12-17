@@ -289,6 +289,9 @@ try{
 
  // Find a reproducible approach to a real solid gate part using the exact
  // world/controller used by the page. Reject fixtures stopped by steep terrain.
+ // The cache restoration above leaves us on the offline notice, not the game.
+ await navigate(play);
+ await until(()=>evaluate('typeof CityTerrainWorld!=="undefined"&&typeof CityFrontier!=="undefined"&&typeof CityVoxelWorld!=="undefined"&&typeof CityVoxelPhysics!=="undefined"'),'collision fixture runtime');
  const wall=await evaluate(`(()=>{
   const atlas=CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions);
   const world=CityVoxelWorld.createVoxelWorld(atlas);
