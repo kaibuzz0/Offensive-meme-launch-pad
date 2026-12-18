@@ -86,9 +86,12 @@
     refresh();
     // Only a confirmed absent record permits placement; corrupt or unreadable saves are occupied.
     try{if(storage.getItem(key)!==null)return false;}catch{return false;}
-    return !saved&&!!suppliesClaimed&&!!position&&validSite(site)&&
+    if(!(!saved&&!!suppliesClaimed&&!!position&&validSite(site)&&
      Number.isFinite(position.x)&&Number.isFinite(position.z)&&
-     Math.hypot(position.x-site.x,position.z-site.z)<10;
+     Math.hypot(position.x-site.x,position.z-site.z)<10))return false;
+    // Readability is required, but an orphan marker must remain preserved.
+    try{storage.getItem(CRAFT_KEY+seed);}catch{return false;}
+    return true;
    },
    place(suppliesClaimed,position,site){
     if(!this.canPlace(suppliesClaimed,position,site))return false;
