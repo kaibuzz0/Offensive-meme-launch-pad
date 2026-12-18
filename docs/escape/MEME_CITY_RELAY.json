@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 379,
+  "revision": 380,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -130,20 +130,17 @@
     "physics": {
       "ticket": "MC-V4-PHYS-005",
       "goal": "Reject unavailable roof support and cave footprint queries during teleport without changing pose or partial fixed step.",
-      "stage": "PATCH_TEST",
-      "step": "PATCH_TEST",
+      "stage": "PATCH_SOURCE",
+      "step": "PATCH_SOURCE",
       "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
-      "head": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
+      "head": "a456c664e358254ba2a3f6ecbbead1f530a91782",
       "branch": "automation/v4-physics-005",
       "pr": null,
       "paths": [
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "physics-20261218T201245Z",
-        "expires_at": "2026-12-18T20:16:04.962Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -948,13 +945,17 @@
         "local": "NOT_RUN",
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
-        "branch": "PASS"
+        "branch": "PASS",
+        "regular": "NOT_RUN",
+        "offline": "NOT_RUN",
+        "ready": "NOT_RUN"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"main\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"scope\":\"teleport roofSupportAt and final caveRoomAt calls outside catch; regression candidate not executed\",\"open_prs\":[279,267,264],\"conflicts\":[],\"local\":\"NOT_RUN\"}",
-        "{\"branch\":\"automation/v4-physics-005\",\"base\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"head\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"verification\":\"branch readback\"}"
+        "{\"branch\":\"automation/v4-physics-005\",\"base\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"head\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"verification\":\"branch readback\"}",
+        "{\"commit_sha\":\"a456c664e358254ba2a3f6ecbbead1f530a91782\",\"content_sha\":\"05316940051f57370a60e0e4ac03d6153dc84839\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"verified\":true,\"added_lines\":31,\"local\":\"NOT_RUN\"}"
       ],
-      "next": "PATCH_TEST: add throwing roof support and final cave footprint query regressions with pose and partial step preservation and successful teleport control.",
+      "next": "PATCH_SOURCE: guard roofSupportAt and final caveRoomAt queries in teleport; preserve atomic state and successful transitions.",
       "after_branch": "PATCH_TEST: add throwing roof support and final cave footprint query regressions with pose and partial step preservation and successful teleport control.",
       "acceptance": "Atomic rejection without throw, valid teleport control, regular and offline exact-head CI.",
       "last_task": "Physics Combat",
@@ -963,6 +964,14 @@
         "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
         "head": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
         "verification": "branch readback"
+      },
+      "last_receipt": {
+        "commit_sha": "a456c664e358254ba2a3f6ecbbead1f530a91782",
+        "content_sha": "05316940051f57370a60e0e4ac03d6153dc84839",
+        "path": "scripts/city-voxel-physics-input.test.mjs",
+        "verified": true,
+        "added_lines": 31,
+        "local": "NOT_RUN"
       }
     },
     "world": {
