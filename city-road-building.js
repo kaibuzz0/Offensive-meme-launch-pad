@@ -84,6 +84,7 @@
    get placed(){refresh();return saved;},
    canPlace(suppliesClaimed,position,site){
     refresh();
+    if(benchInvalidated)return false;
     // Only a confirmed absent record permits placement; corrupt or unreadable saves are occupied.
     try{if(storage.getItem(key)!==null)return false;}catch{return false;}
     if(!(!saved&&!!suppliesClaimed&&!!position&&validSite(site)&&
