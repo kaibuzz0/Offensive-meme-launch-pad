@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 376,
+  "revision": 377,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -140,7 +140,10 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "Physics Combat 2026-12-18T16:14:17Z",
+        "expires_at": "2026-12-18T16:17:34.250Z"
+      },
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
