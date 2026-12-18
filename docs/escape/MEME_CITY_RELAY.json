@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 361,
+  "revision": 362,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1448,35 +1448,20 @@
       "ci_receipt": null
     },
     "sandbox": {
-      "ticket": "MC-V4-SANDBOX-005",
-      "goal": "Align construction availability with craft storage readability while preserving orphan markers and final write guards.",
-      "stage": "NEXT_TICKET",
-      "step": "NEXT_TICKET",
-      "next": "NEXT_TICKET: reserve next coherent nonoverlapping sandbox runtime increment after verified release.",
-      "branch": "automation/v4-sandbox-005",
-      "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
-      "head": "958b8d668b32581f0da2649cb2fc7d6e28f36df1",
-      "pr": 278,
+      "ticket": "MC-V4-SANDBOX-006",
+      "goal": "Keep construction availability consistent with stale-tab workbench invalidation; prevent stale controllers from recreating deleted workbenches and reusing orphaned rewards.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "next": "CREATE_BRANCH: create reserved branch from fresh main after overlap checks.",
+      "branch": "automation/v4-sandbox-006",
+      "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
+      "head": null,
+      "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat 2026-12-18T02:52:56Z",
-        "expires_at": "2026-12-18T02:56:20.373Z"
-      },
-      "checks": {
-        "source": "PASS",
-        "ci": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "branch": "PASS",
-        "ready": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "controller": "PASS",
-        "merge": "PASS",
-        "release": "PASS"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -2266,92 +2251,15 @@
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
-      "evidence": [
-        "{\"action\":\"NEXT_TICKET\",\"verified_open_prs\":[264,267,277],\"scope\":\"canPlace checks build key but place also reads craft key; craft-only read failure must suppress availability; existing orphan marker remains allowed and blocks crafting after placement\",\"branch_search\":\"absent\",\"previous_ticket\":\"MC-V4-SANDBOX-004\"}",
-        "{\"branch\":\"automation/v4-sandbox-005\",\"base\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"head\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"verification\":\"branch metadata exact SHA\"}",
-        "{\"commit\":\"870a1d8c678ce8d7bfd239e95c953353ee41a54c\",\"blob\":\"d6c482acab8e3313733bdc9ed8f8eaf4a11cfa97\",\"local\":\"NOT_RUN\",\"readback\":\"PASS\",\"added_bytes\":355,\"removed_bytes\":188}",
-        "{\"commit\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"blob\":\"274e006cad9651f3a165e384a0e3142bc396c922\",\"added_bytes\":1426,\"additions\":36,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
-        "{\"action\":\"PR recovery required\",\"receipt\":{\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\",\"number\":278,\"state\":\"open\",\"merged\":false,\"mergeable\":false,\"draft\":true,\"body\":\"Fail closed when crafting storage cannot be read before workbench placement; preserve orphan markers and final write guards. Regression covers recovery and no unintended writes. Two reserved files, +41/-2. Local tests NOT_RUN; exact-head regular and offline CI required. Coordination #43.\",\"title\":\"MC-V4-SANDBOX-005: align construction availability with storage readability\",\"base\":\"main\",\"base_sha\":\"a043014a1d4c4af9e1810fe07825a55b9bb95b93\",\"head\":\"automation/v4-sandbox-005\",\"head_sha\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"head_repo_id\":1434160223,\"head_repo_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"merge_commit_sha\":null,\"user\":{\"login\":\"kaibuzz0\",\"name\":\"kaibuzz0\",\"email\":null,\"avatar_url\":\"https://avatars.githubusercontent.com/u/104220464?v=4\",\"id\":104220464},\"requested_reviewers\":null,\"requested_team_reviewers\":null,\"diff\":null,\"comments\":null,\"created_at\":\"2026-12-16T23:46:23Z\",\"updated_at\":\"2026-12-16T23:46:23Z\",\"closed_at\":null,\"merged_at\":null,\"commits\":2,\"changed_files\":2,\"additions\":41,\"deletions\":2,\"display_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\",\"display_title\":\"MC-V4-SANDBOX-005: align construction availability with storage readability\"}}",
-        "{\"action\":\"recover existing draft\",\"receipt\":{\"number\":278,\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\"}}",
-        "{\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"regular\":{\"run\":49934849121,\"job\":153907549020,\"result\":\"success\"},\"offline\":{\"run\":49934849155,\"job\":153907549366,\"result\":\"success\"},\"regression\":\"PASS: committed named placement failure/recovery/orphan marker test inspected; all game and server regression step successful\",\"physicalAndroid\":\"NOT_RUN\"}",
-        "{\"action\":\"READY_PR\",\"receipt\":{\"pr\":278,\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278\"},\"runs\":[49934849155,49934849121]}",
-        "{\"action\":\"ENQUEUE\",\"worker\":\"Physics Combat assist 2026-12-17T06:07Z\",\"pr\":278,\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"regular_job\":153907549020,\"offline_job\":153907549366,\"steps_passed\":19,\"physicalAndroid\":\"NOT_RUN\"}",
-        "{\"pr\":278,\"head\":\"958b8d668b32581f0da2649cb2fc7d6e28f36df1\",\"merge_sha\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"base\":\"a043014a1d4c4af9e1810fe07825a55b9bb95b93\",\"regular_job\":153907549020,\"offline_job\":153907549366,\"interface_review\":\"Disjoint storage readability guard and teleport collision handling; no shared interface changes.\"}",
-        "{\"sha\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":50204228163,\"job\":154832667306,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":50204228225,\"job\":154832666885,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2026-12-18T02:26:16.471Z\"}"
-      ],
-      "after_branch": "PATCH_SOURCE: add guarded craft-key readability check in canPlace after existing eligibility checks; preserve orphan markers, final place rechecks and API. Then PATCH_TEST.",
-      "acceptance": "Craft-key read failure makes canPlace and place false without writes; recovery allows valid placement; existing orphan marker remains preserved and blocks crafting; regular and offline CI required.",
-      "branch_receipt": {
-        "branch": "automation/v4-sandbox-005",
-        "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
-        "head": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
-        "verification": "branch metadata exact SHA"
-      },
-      "source_receipt": {
-        "commit": "870a1d8c678ce8d7bfd239e95c953353ee41a54c",
-        "blob": "d6c482acab8e3313733bdc9ed8f8eaf4a11cfa97",
-        "local": "NOT_RUN",
-        "readback": "PASS",
-        "added_bytes": 355,
-        "removed_bytes": 188
-      },
-      "test_receipt": {
-        "commit": "958b8d668b32581f0da2649cb2fc7d6e28f36df1",
-        "blob": "274e006cad9651f3a165e384a0e3142bc396c922",
-        "added_bytes": 1426,
-        "additions": 36,
-        "local": "NOT_RUN",
-        "readback": "PASS"
-      },
-      "pr_receipt": {
-        "number": 278,
-        "head": "958b8d668b32581f0da2649cb2fc7d6e28f36df1",
-        "draft": true,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278"
-      },
-      "ci_receipt": {
-        "head": "958b8d668b32581f0da2649cb2fc7d6e28f36df1",
-        "regular": {
-          "run": 49934849121,
-          "job": 153907549020,
-          "result": "success"
-        },
-        "offline": {
-          "run": 49934849155,
-          "job": 153907549366,
-          "result": "success"
-        },
-        "regression": "PASS: committed named placement failure/recovery/orphan marker test inspected; all game and server regression step successful",
-        "physicalAndroid": "NOT_RUN"
-      },
-      "ready_receipt": {
-        "pr": 278,
-        "head": "958b8d668b32581f0da2649cb2fc7d6e28f36df1",
-        "draft": false,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/278"
-      },
-      "release_receipt": {
-        "sha": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
-        "pages": "PASS",
-        "offline": "PASS",
+      "checks": {
         "physicalAndroid": "NOT_RUN",
-        "runs": [
-          {
-            "id": 50204228163,
-            "job": 154832667306,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
-          },
-          {
-            "id": 50204228225,
-            "job": 154832666885,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ],
-        "verified_at": "2026-12-18T02:26:16.471Z"
-      }
+        "local": "NOT_RUN"
+      },
+      "evidence": [
+        "{\"scope\":\"refresh sets benchInvalidated when an observed bench disappears, but canPlace ignores it and place resets it. Stale controller can recreate a deleted bench; reject placement until a fresh controller is created.\",\"open_prs\":[267,279,264],\"branch_absent\":true,\"base\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\"}"
+      ],
+      "after_branch": "PATCH_SOURCE: reject canPlace when benchInvalidated after refresh; preserve fresh controller placement and existing final persisted guards. Then PATCH_TEST for deleted bench, stale controller no writes, fresh controller recovery and orphan preservation.",
+      "acceptance": "Stale controller cannot recreate a removed bench; fresh controller can place on confirmed empty storage, preserving orphan markers. Existing placement and crafting behavior remains unchanged for valid records; exact-head regular/offline CI required."
     }
   },
   "integration": {
