@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 375,
+  "revision": 376,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1375,9 +1375,9 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-006",
       "goal": "Keep construction availability consistent with stale-tab workbench invalidation; prevent stale controllers from recreating deleted workbenches and reusing orphaned rewards.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
-      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
+      "stage": "MERGE",
+      "step": "MERGE",
+      "next": "MERGE: verify guarded integration requirements and serial release clearance.",
       "branch": "automation/v4-sandbox-006",
       "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
       "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
@@ -1386,10 +1386,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine-QA-20261218-152733",
-        "expires_at": "2026-12-18T15:30:53.941Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -2197,7 +2194,8 @@
         "{\"action\":\"PATCH_TEST\",\"commit\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"blob\":\"ee3e9adac667915b7a884bea58703b26d3fa91b6\",\"additions\":31,\"removals\":0,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/280\"}}",
         "{\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"regular\":{\"run\":50289730079,\"job\":155116557534,\"result\":\"success\"},\"offline\":{\"run\":50289729978,\"job\":155116557956,\"result\":\"success\"},\"regression\":\"Named deleted workbench regression inspected at exact head; all game and server regression step passed.\",\"physicalAndroid\":\"NOT_RUN\"}",
-        "{\"worker\":\"Engine-QA-20261218-142008\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"draft\":false,\"regular\":50289730079,\"offline\":50289729978,\"ready\":true,\"at\":\"2026-12-18T14:20:27.576Z\"}"
+        "{\"worker\":\"Engine-QA-20261218-142008\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"draft\":false,\"regular\":50289730079,\"offline\":50289729978,\"ready\":true,\"at\":\"2026-12-18T14:20:27.576Z\"}",
+        "{\"action\":\"ENQUEUE\",\"worker\":\"Engine-QA-20261218-152733\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"regular_job\":155116557534,\"offline_job\":155116557956,\"steps_passed\":19,\"physicalAndroid\":\"NOT_RUN\"}"
       ],
       "after_branch": "PATCH_SOURCE: reject canPlace when benchInvalidated after refresh; preserve fresh controller placement and existing final persisted guards. Then PATCH_TEST for deleted bench, stale controller no writes, fresh controller recovery and orphan preservation.",
       "acceptance": "Stale controller cannot recreate a removed bench; fresh controller can place on confirmed empty storage, preserving orphan markers. Existing placement and crafting behavior remains unchanged for valid records; exact-head regular/offline CI required.",
@@ -2241,10 +2239,7 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Engine-QA-20261218-152733",
-      "expires_at": "2026-12-18T15:30:53.941Z"
-    },
+    "lease": null,
     "active": null,
     "queue": [
       {
@@ -2289,6 +2284,43 @@
           "canvasDifferential": 64316,
           "webglDifferential": 32797,
           "inspection": "Downloaded ZIP and inspected four actual 891x411 PNG captures. Matching within-renderer amber/cyan pairs show same close-up flag silhouette and color change; WebGL cyan is dark under lighting but distinct from amber. Close-up does not establish distant route readability. Physical Android NOT_RUN."
+        },
+        "step": "MERGE"
+      },
+      {
+        "lane": "sandbox",
+        "ticket": "MC-V4-SANDBOX-006",
+        "pr": 280,
+        "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
+        "paths": [
+          "city-road-building.js",
+          "scripts/city-road-building.test.mjs"
+        ],
+        "checks": {
+          "branch": "PASS",
+          "source": "PASS",
+          "local": "NOT_RUN",
+          "physicalAndroid": "NOT_RUN",
+          "ci": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "ready": "PASS",
+          "controller": "PASS"
+        },
+        "ci_receipt": {
+          "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
+          "regular": {
+            "run": 50289730079,
+            "job": 155116557534,
+            "result": "success"
+          },
+          "offline": {
+            "run": 50289729978,
+            "job": 155116557956,
+            "result": "success"
+          },
+          "regression": "Named deleted workbench regression inspected at exact head; all game and server regression step passed.",
+          "physicalAndroid": "NOT_RUN"
         },
         "step": "MERGE"
       }
