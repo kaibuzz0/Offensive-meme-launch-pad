@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 400,
+  "revision": 401,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -130,8 +130,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-005",
       "goal": "Reject unavailable roof support and cave footprint queries during teleport without changing pose or partial fixed step.",
-      "stage": "CI_REVIEW",
-      "step": "CI_REVIEW",
+      "stage": "READY_PR",
+      "step": "READY_PR",
       "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
       "head": "0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a",
       "branch": "automation/v4-physics-005",
@@ -140,10 +140,7 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "Engine-QA-20261219-232609",
-        "expires_at": "2026-12-19T23:29:30.872Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -946,13 +943,14 @@
       "checks": {
         "source": "PASS",
         "local": "NOT_RUN",
-        "ci": "NOT_RUN",
+        "ci": "PASS",
         "release": "NOT_RUN",
         "branch": "PASS",
-        "regular": "NOT_RUN",
-        "offline": "NOT_RUN",
+        "regular": "PASS",
+        "offline": "PASS",
         "ready": "NOT_RUN",
-        "draft_pr": "PASS"
+        "draft_pr": "PASS",
+        "regression": "PASS"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"main\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"scope\":\"teleport roofSupportAt and final caveRoomAt calls outside catch; regression candidate not executed\",\"open_prs\":[279,267,264],\"conflicts\":[],\"local\":\"NOT_RUN\"}",
@@ -960,9 +958,10 @@
         "{\"commit_sha\":\"a456c664e358254ba2a3f6ecbbead1f530a91782\",\"content_sha\":\"05316940051f57370a60e0e4ac03d6153dc84839\",\"path\":\"scripts/city-voxel-physics-input.test.mjs\",\"verified\":true,\"added_lines\":31,\"local\":\"NOT_RUN\"}",
         "{\"commit_sha\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"content_sha\":\"efced142682db0a9b216679d506ca1e62d534e23\",\"path\":\"city-voxel-physics.js\",\"local\":\"NOT_RUN\",\"verified\":true}",
         "{\"action\":\"PR recovery required\",\"receipt\":{\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/281\",\"number\":281,\"state\":\"open\",\"merged\":false,\"mergeable\":false,\"draft\":true,\"body\":\"Guard roof support and final cave footprint queries; preserve pose and partial fixed-step accumulation on rejection. Regression includes successful teleport control. Scoped two files (+40/-6). Local tests NOT_RUN; exact-head regular and offline CI required. Coordination #43. No merge authorization implied by draft.\",\"title\":\"MC-V4-PHYS-005: reject unavailable teleport collision queries atomically\",\"base\":\"main\",\"base_sha\":\"468f05d5dba7feeb275d2d0420cbcd6358547aa7\",\"head\":\"automation/v4-physics-005\",\"head_sha\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"head_repo_id\":1434160223,\"head_repo_full_name\":\"kaibuzz0/Offensive-meme-launch-pad\",\"merge_commit_sha\":null,\"user\":{\"login\":\"kaibuzz0\",\"name\":\"kaibuzz0\",\"email\":null,\"avatar_url\":\"https://avatars.githubusercontent.com/u/104220464?v=4\",\"id\":104220464},\"requested_reviewers\":null,\"requested_team_reviewers\":null,\"diff\":null,\"comments\":null,\"created_at\":\"2026-12-19T16:12:26Z\",\"updated_at\":\"2026-12-19T16:12:26Z\",\"closed_at\":null,\"merged_at\":null,\"commits\":2,\"changed_files\":2,\"additions\":40,\"deletions\":6,\"display_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/281\",\"display_title\":\"MC-V4-PHYS-005: reject unavailable teleport collision queries atomically\"}}",
-        "{\"action\":\"PR_RECOVERY\",\"receipt\":{\"number\":281,\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/281\"},\"verified_at\":\"2026-12-19T20:12:54.013Z\"}"
+        "{\"action\":\"PR_RECOVERY\",\"receipt\":{\"number\":281,\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/281\"},\"verified_at\":\"2026-12-19T20:12:54.013Z\"}",
+        "{\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"regular\":{\"run\":50509505053,\"job\":155850416165,\"conclusion\":\"success\"},\"offline\":{\"run\":50509505033,\"job\":155850416532,\"conclusion\":\"success\"},\"regression\":\"2026-12-19T16:13:01.9802149Z ok 865 - teleport rejects unavailable roof support and final cave footprint atomically\",\"physicalAndroid\":\"NOT_RUN\"}"
       ],
-      "next": "CI_REVIEW: verify exact-head required jobs and named teleport regression before readiness.",
+      "next": "READY_PR: recheck exact-head CI and promote draft PR under lane lease.",
       "after_branch": "PATCH_TEST: add throwing roof support and final cave footprint query regressions with pose and partial step preservation and successful teleport control.",
       "acceptance": "Atomic rejection without throw, valid teleport control, regular and offline exact-head CI.",
       "last_task": "Physics Combat",
@@ -991,6 +990,21 @@
         "head": "0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a",
         "draft": true,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/281"
+      },
+      "ci_receipt": {
+        "head": "0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a",
+        "regular": {
+          "run": 50509505053,
+          "job": 155850416165,
+          "conclusion": "success"
+        },
+        "offline": {
+          "run": 50509505033,
+          "job": 155850416532,
+          "conclusion": "success"
+        },
+        "regression": "2026-12-19T16:13:01.9802149Z ok 865 - teleport rejects unavailable roof support and final cave footprint atomically",
+        "physicalAndroid": "NOT_RUN"
       }
     },
     "world": {
