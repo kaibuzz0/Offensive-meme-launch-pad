@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 381,
+  "revision": 382,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1395,9 +1395,9 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-006",
       "goal": "Keep construction availability consistent with stale-tab workbench invalidation; prevent stale controllers from recreating deleted workbenches and reusing orphaned rewards.",
-      "stage": "MERGE",
-      "step": "MERGE",
-      "next": "MERGE: verify guarded integration requirements and serial release clearance.",
+      "stage": "RELEASE_VERIFY",
+      "step": "RELEASE_VERIFY",
+      "next": "RELEASE_VERIFY: verify exact merge-SHA Pages and offline acceptance jobs.",
       "branch": "automation/v4-sandbox-006",
       "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
       "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
@@ -1406,10 +1406,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "engine-qa-20261219T062853Z",
-        "expires_at": "2026-12-19T06:32:19.882Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -2208,7 +2205,8 @@
         "regular": "PASS",
         "offline": "PASS",
         "ready": "PASS",
-        "controller": "PASS"
+        "controller": "PASS",
+        "merge": "PASS"
       },
       "evidence": [
         "{\"scope\":\"refresh sets benchInvalidated when an observed bench disappears, but canPlace ignores it and place resets it. Stale controller can recreate a deleted bench; reject placement until a fresh controller is created.\",\"open_prs\":[267,279,264],\"branch_absent\":true,\"base\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\"}",
@@ -2218,7 +2216,8 @@
         "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/280\"}}",
         "{\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"regular\":{\"run\":50289730079,\"job\":155116557534,\"result\":\"success\"},\"offline\":{\"run\":50289729978,\"job\":155116557956,\"result\":\"success\"},\"regression\":\"Named deleted workbench regression inspected at exact head; all game and server regression step passed.\",\"physicalAndroid\":\"NOT_RUN\"}",
         "{\"worker\":\"Engine-QA-20261218-142008\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"draft\":false,\"regular\":50289730079,\"offline\":50289729978,\"ready\":true,\"at\":\"2026-12-18T14:20:27.576Z\"}",
-        "{\"action\":\"ENQUEUE\",\"worker\":\"Engine-QA-20261218-152733\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"regular_job\":155116557534,\"offline_job\":155116557956,\"steps_passed\":19,\"physicalAndroid\":\"NOT_RUN\"}"
+        "{\"action\":\"ENQUEUE\",\"worker\":\"Engine-QA-20261218-152733\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"regular_job\":155116557534,\"offline_job\":155116557956,\"steps_passed\":19,\"physicalAndroid\":\"NOT_RUN\"}",
+        "{\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"merge_sha\":\"468f05d5dba7feeb275d2d0420cbcd6358547aa7\",\"verified\":true}"
       ],
       "after_branch": "PATCH_SOURCE: reject canPlace when benchInvalidated after refresh; preserve fresh controller placement and existing final persisted guards. Then PATCH_TEST for deleted bench, stale controller no writes, fresh controller recovery and orphan preservation.",
       "acceptance": "Stale controller cannot recreate a removed bench; fresh controller can place on confirmed empty storage, preserving orphan markers. Existing placement and crafting behavior remains unchanged for valid records; exact-head regular/offline CI required.",
@@ -2262,11 +2261,15 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "engine-qa-20261219T062853Z",
-      "expires_at": "2026-12-19T06:32:19.882Z"
+    "lease": null,
+    "active": {
+      "lane": "sandbox",
+      "ticket": "MC-V4-SANDBOX-006",
+      "pr": 280,
+      "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
+      "merge_sha": "468f05d5dba7feeb275d2d0420cbcd6358547aa7",
+      "step": "RELEASE_VERIFY"
     },
-    "active": null,
     "queue": [
       {
         "lane": "graphics",
