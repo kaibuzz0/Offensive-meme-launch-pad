@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 395,
+  "revision": 396,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -985,9 +985,9 @@
     "world": {
       "ticket": "MC-V4-WORLD-003",
       "goal": "Expose read-only crafting availability in existing terrain HUD using sandbox controller, with no changes to saves or rewards.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
-      "next": "READY_PR: recheck exact-head CI and promote draft.",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
+      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
       "branch": "automation/v4-world-003",
       "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
       "head": "d30ba9eebfc675316f22412308b9026987f21ecb",
@@ -996,10 +996,7 @@
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "Living World-20261219T164050Z",
-        "expires_at": "2026-12-19T16:44:02.071Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -1360,7 +1357,7 @@
         "cue_browser": "PASS",
         "branch": "PASS",
         "scope": "PASS",
-        "ready": "NOT_RUN",
+        "ready": "PASS",
         "local": "NOT_RUN",
         "ci": "PASS",
         "visual": "NOT_RUN"
@@ -1382,7 +1379,8 @@
         "{\"repair\":\"save-state is inside terrain-hidden under-game; use shared first-person status instead\",\"receipts\":[],\"error\":\"Error: lease guard\",\"local\":\"NOT_RUN\"}",
         "{\"repair\":\"city-terrain-mode.js\",\"commit_sha\":\"e1c017a735d8d509f55c8bd7e903b310633bab1b\",\"content_sha\":\"9521f146638f50f25d089f3450cdd51262351678\",\"local\":\"NOT_RUN\"}",
         "{\"operation\":\"PATCH_TEST\",\"commit\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"blob\":\"745ad5f3425023ebc738a2e0f17ff33587906225\",\"change\":\"craft HUD selector only\",\"local\":\"NOT_RUN\"}",
-        "{\"head\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"regular\":\"PASS\",\"offline\":\"PASS\",\"runs\":[{\"id\":50487307520,\"job\":155782045551,\"conclusion\":\"success\"},{\"id\":50487307453,\"job\":155782045764,\"conclusion\":\"success\"}],\"verified\":\"2026-12-19T12:29:11.2186592Z PASS: rendered crafting HUD four-state acceptance\"}"
+        "{\"head\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"regular\":\"PASS\",\"offline\":\"PASS\",\"runs\":[{\"id\":50487307520,\"job\":155782045551,\"conclusion\":\"success\"},{\"id\":50487307453,\"job\":155782045764,\"conclusion\":\"success\"}],\"verified\":\"2026-12-19T12:29:11.2186592Z PASS: rendered crafting HUD four-state acceptance\"}",
+        "{\"pr\":279,\"head\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"draft\":false,\"verified_at\":\"2026-12-19T16:41:07.383Z\"}"
       ],
       "last_task": "Living World",
       "branch_receipt": {
@@ -1427,6 +1425,12 @@
       "source_repair_receipt": {
         "commit_sha": "e1c017a735d8d509f55c8bd7e903b310633bab1b",
         "content_sha": "9521f146638f50f25d089f3450cdd51262351678"
+      },
+      "ready_receipt": {
+        "pr": 279,
+        "head": "d30ba9eebfc675316f22412308b9026987f21ecb",
+        "draft": false,
+        "verified_at": "2026-12-19T16:41:07.383Z"
       }
     },
     "sandbox": {
