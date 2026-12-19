@@ -43,3 +43,11 @@ jobs:
           node-version: '22'
       - name: Real Chromium offline Solo acceptance
         run: node scripts/city-offline-browser-acceptance.mjs
+      - name: Retain browser PNG evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-offline-browser-png
+          path: artifacts/city-offline-browser/*.png
+          if-no-files-found: error
+          retention-days: 7
