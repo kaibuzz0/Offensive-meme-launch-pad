@@ -331,7 +331,7 @@ try{
   ]){
    await setCraftFixture(values);
    const before=await craftDurable();
-   await waitFor(()=>evalPage('(()=>{const e=document.getElementById("save-state");return e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility==="visible"&&e.textContent.includes('+JSON.stringify("crafting: "+hint)+');})()'),'craft HUD: '+hint,10000);
+   await waitFor(()=>evalPage('(()=>{const e=document.getElementById("city-voxel-status");return e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility==="visible"&&e.textContent.includes('+JSON.stringify("crafting: "+hint)+');})()'),'craft HUD: '+hint,10000);
    assert.equal(await craftDurable(),before,'craft HUD must not mutate durable storage');
   }
   console.log('PASS: rendered crafting HUD four-state acceptance');
