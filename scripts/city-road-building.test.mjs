@@ -340,3 +340,34 @@ test('placement fails closed on unreadable craft storage and recovers without ov
   }
  }
 });
+
+test('deleted workbench cannot be recreated by a stale controller',()=>{
+ const a=api();
+ for(const marker of [null,'torch-1','future-marker']){
+  const seed='deleted-bench-'+String(marker),key=a.KEY+seed,craft=a.CRAFT_KEY+seed;
+  const records=new Map(),writes=[];
+  const store={getItem:k=>records.get(k)??null,setItem:(k,v)=>{writes.push(k);records.set(k,v);}};
+  const stale=a.create(seed,store);
+  assert.equal(stale.place(true,player,site),true);
+  if(marker==='torch-1')assert.equal(stale.craftTorch(player,site),true);
+  else if(marker!==null)records.set(craft,marker);
+  records.delete(key);
+  writes.length=0;
+  assert.equal(stale.canPlace(true,player,site),false);
+  assert.equal(stale.place(true,player,site),false);
+  assert.equal(stale.craftTorch(player,site),false);
+  assert.equal(store.getItem(key),null);
+  assert.equal(store.getItem(craft),marker);
+  assert.deepEqual(writes,[]);
+  const fresh=a.create(seed,store);
+  assert.equal(fresh.canPlace(true,player,site),true);
+  assert.equal(fresh.place(true,player,site),true);
+  assert.deepEqual(writes,[key]);
+  assert.equal(store.getItem(craft),marker);
+  assert.equal(fresh.craftAvailability(player).reason,marker===null?'ready':'craft-blocked');
+  assert.equal(stale.craftTorch(player,site),false);
+  assert.equal(fresh.craftTorch(player,site),marker===null);
+  assert.equal(fresh.craftTorch(player,site),false);
+  assert.deepEqual(writes,marker===null?[key,craft]:[key]);
+ }
+});
