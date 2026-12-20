@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 418,
+  "revision": 419,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1491,9 +1491,9 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-007",
       "goal": "Expose read-only construction availability reasons for future HUD feedback without changing placement eligibility or persistence.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
-      "next": "READY_PR: revalidate exact-head CI and promote draft.",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
+      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
       "branch": "automation/v4-sandbox-007",
       "base": "468f05d5dba7feeb275d2d0420cbcd6358547aa7",
       "head": "b8d503572365a2129587a04121b99b36a17f5a6e",
@@ -1502,10 +1502,7 @@
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat 2026-12-20T12:46:02.656Z",
-        "expires_at": "2026-12-20T12:49:02.964Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -2406,7 +2403,8 @@
         "offline": "PASS",
         "ci": "PASS",
         "regression": "PASS",
-        "local": "NOT_RUN"
+        "local": "NOT_RUN",
+        "ready": "PASS"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"previous\":\"MC-V4-SANDBOX-006\",\"open_prs\":[281,279,267,264],\"paths_checked\":[[\"city-voxel-physics.js\",\"scripts/city-voxel-physics-input.test.mjs\"],[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],[\".github/workflows/offline-browser-acceptance.yml\",\"city-voxel-world.js\",\"scripts/city-offline-browser-acceptance.mjs\",\"scripts/city-voxel-world.test.mjs\"],[\"AGENTS.md\"]],\"scope\":\"canPlace returns only boolean; expose placementAvailability reason with same eligibility order and final write guards, matching craftAvailability convention\"}",
@@ -2414,7 +2412,8 @@
         "{\"operation\":\"PATCH_SOURCE\",\"path\":\"city-road-building.js\",\"commit\":\"69a9b90ffe19709c9498f018d7fee678532e0c37\",\"blob\":\"a2675c1eb2408ddb76830964e99d8a8b50577fd6\",\"readback\":\"PASS\",\"tests\":\"NOT_RUN\"}",
         "{\"operation\":\"PATCH_TEST\",\"commit\":\"b8d503572365a2129587a04121b99b36a17f5a6e\",\"blob\":\"b3e57902603c3bfb2f178f75a51f8412029e63fb\",\"path\":\"scripts/city-road-building.test.mjs\",\"readback\":\"PASS\",\"local_tests\":\"NOT_RUN\"}",
         "{\"action\":\"CREATE_PR\",\"number\":282,\"head\":\"b8d503572365a2129587a04121b99b36a17f5a6e\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/282\"}",
-        "{\"worker\":\"Engine-QA-20261220T122850Z\",\"head\":\"b8d503572365a2129587a04121b99b36a17f5a6e\",\"pr\":282,\"regular\":50621365968,\"offline\":50621365966,\"regression\":\"placement availability reports frozen read-only reasons and agrees with canPlace\",\"result\":\"PASS\"}"
+        "{\"worker\":\"Engine-QA-20261220T122850Z\",\"head\":\"b8d503572365a2129587a04121b99b36a17f5a6e\",\"pr\":282,\"regular\":50621365968,\"offline\":50621365966,\"regression\":\"placement availability reports frozen read-only reasons and agrees with canPlace\",\"result\":\"PASS\"}",
+        "{\"action\":\"READY_PR\",\"worker\":\"Sandbox Combat 2026-12-20T12:46:02.656Z\",\"pr\":282,\"head\":\"b8d503572365a2129587a04121b99b36a17f5a6e\",\"draft\":false,\"runs\":[{\"id\":50621365966,\"status\":\"completed\",\"conclusion\":\"success\"},{\"id\":50621365968,\"status\":\"completed\",\"conclusion\":\"success\"}]}"
       ],
       "after_branch": "PATCH_SOURCE: extract placementAvailability(suppliesClaimed,position,site) with frozen available/reason result; delegate canPlace to same logic; retain storage reads, stale controller guard, orphan preservation and final place rechecks. Then PATCH_TEST.",
       "acceptance": "Reasons cover stale controller, occupied build record, unavailable storage, missing supplies, invalid position/site, range and ready; canPlace agrees with availability; no writes during query; existing placement and orphan regressions preserved. Exact-head regular/offline CI required; HUD integration separate.",
@@ -2439,6 +2438,12 @@
         "number": 282,
         "head": "b8d503572365a2129587a04121b99b36a17f5a6e",
         "draft": true,
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/282"
+      },
+      "ready_receipt": {
+        "pr": 282,
+        "head": "b8d503572365a2129587a04121b99b36a17f5a6e",
+        "draft": false,
         "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/282"
       }
     }
