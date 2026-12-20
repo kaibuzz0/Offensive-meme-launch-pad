@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 408,
+  "revision": 409,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1491,21 +1491,18 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-007",
       "goal": "Expose read-only construction availability reasons for future HUD feedback without changing placement eligibility or persistence.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
-      "next": "CREATE_BRANCH: create reserved sandbox branch from fresh main after conflict checks.",
+      "stage": "PATCH_SOURCE",
+      "step": "PATCH_SOURCE",
+      "next": "PATCH_SOURCE: extract placementAvailability(suppliesClaimed,position,site) with frozen available/reason result; delegate canPlace to same logic; retain storage reads, stale controller guard, orphan preservation and final place rechecks. Then PATCH_TEST.",
       "branch": "automation/v4-sandbox-007",
-      "base": null,
-      "head": null,
+      "base": "468f05d5dba7feeb275d2d0420cbcd6358547aa7",
+      "head": "468f05d5dba7feeb275d2d0420cbcd6358547aa7",
       "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Physics Combat assist 2026-12-20T09:09Z",
-        "expires_at": "2026-12-20T09:12:47.461Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -2403,13 +2400,21 @@
       ],
       "checks": {
         "local": "NOT_RUN",
-        "physicalAndroid": "NOT_RUN"
+        "physicalAndroid": "NOT_RUN",
+        "branch": "PASS"
       },
       "evidence": [
-        "{\"action\":\"NEXT_TICKET\",\"previous\":\"MC-V4-SANDBOX-006\",\"open_prs\":[281,279,267,264],\"paths_checked\":[[\"city-voxel-physics.js\",\"scripts/city-voxel-physics-input.test.mjs\"],[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],[\".github/workflows/offline-browser-acceptance.yml\",\"city-voxel-world.js\",\"scripts/city-offline-browser-acceptance.mjs\",\"scripts/city-voxel-world.test.mjs\"],[\"AGENTS.md\"]],\"scope\":\"canPlace returns only boolean; expose placementAvailability reason with same eligibility order and final write guards, matching craftAvailability convention\"}"
+        "{\"action\":\"NEXT_TICKET\",\"previous\":\"MC-V4-SANDBOX-006\",\"open_prs\":[281,279,267,264],\"paths_checked\":[[\"city-voxel-physics.js\",\"scripts/city-voxel-physics-input.test.mjs\"],[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],[\".github/workflows/offline-browser-acceptance.yml\",\"city-voxel-world.js\",\"scripts/city-offline-browser-acceptance.mjs\",\"scripts/city-voxel-world.test.mjs\"],[\"AGENTS.md\"]],\"scope\":\"canPlace returns only boolean; expose placementAvailability reason with same eligibility order and final write guards, matching craftAvailability convention\"}",
+        "{\"action\":\"CREATE_BRANCH\",\"worker\":\"Physics Combat assist 2026-12-20T09:09Z\",\"branch\":\"automation/v4-sandbox-007\",\"base\":\"468f05d5dba7feeb275d2d0420cbcd6358547aa7\",\"head\":\"468f05d5dba7feeb275d2d0420cbcd6358547aa7\",\"verification\":\"compare identical\"}"
       ],
       "after_branch": "PATCH_SOURCE: extract placementAvailability(suppliesClaimed,position,site) with frozen available/reason result; delegate canPlace to same logic; retain storage reads, stale controller guard, orphan preservation and final place rechecks. Then PATCH_TEST.",
-      "acceptance": "Reasons cover stale controller, occupied build record, unavailable storage, missing supplies, invalid position/site, range and ready; canPlace agrees with availability; no writes during query; existing placement and orphan regressions preserved. Exact-head regular/offline CI required; HUD integration separate."
+      "acceptance": "Reasons cover stale controller, occupied build record, unavailable storage, missing supplies, invalid position/site, range and ready; canPlace agrees with availability; no writes during query; existing placement and orphan regressions preserved. Exact-head regular/offline CI required; HUD integration separate.",
+      "branch_receipt": {
+        "branch": "automation/v4-sandbox-007",
+        "base": "468f05d5dba7feeb275d2d0420cbcd6358547aa7",
+        "head": "468f05d5dba7feeb275d2d0420cbcd6358547aa7",
+        "verification": "compare identical"
+      }
     }
   },
   "integration": {
