@@ -371,3 +371,46 @@ test('deleted workbench cannot be recreated by a stale controller',()=>{
   assert.deepEqual(writes,marker===null?[key,craft]:[key]);
  }
 });
+
+test('placement availability reports frozen read-only reasons and agrees with canPlace',()=>{
+ const a=api(),seed='placement-status',key=a.KEY+seed,craft=a.CRAFT_KEY+seed;
+ const records=new Map();let denied=null,writes=0;
+ const b=a.create(seed,{
+  getItem(k){if(k===denied)throw Error('read denied');return records.get(k)??null;},
+  setItem(k,v){writes++;records.set(k,v);}
+ });
+ function check(s,p,siteArg,reason){
+  const before=writes,status=b.placementAvailability(s,p,siteArg);
+  assert.equal(status.reason,reason);
+  assert.equal(status.available,reason==='ready');
+  assert.equal(Object.isFrozen(status),true);
+  assert.equal(b.canPlace(s,p,siteArg),status.available);
+  assert.equal(writes,before);
+ }
+ check(false,player,site,'supplies-required');
+ check(true,player,null,'invalid-site');
+ check(true,{x:NaN,z:20},site,'invalid-position');
+ check(true,{x:20,z:20},site,'out-of-range');
+ check(true,{x:19.999,z:20},site,'ready');
+ for(const k of [key,craft]){
+  denied=k;check(true,player,site,'storage-unavailable');
+  assert.equal(b.place(true,player,site),false);
+ }
+ denied=null;
+ for(const raw of ['{invalid','{"version":2}']){
+  records.set(key,raw);check(true,player,site,'occupied-record');
+  assert.equal(b.place(true,player,site),false);
+  assert.equal(records.get(key),raw);
+ }
+ records.delete(key);records.set(craft,'future-marker');
+ check(true,player,site,'ready');
+ assert.equal(writes,0);
+ assert.equal(b.place(true,player,site),true);
+ assert.equal(records.get(craft),'future-marker');
+ check(true,player,site,'occupied-record');
+ records.delete(key);
+ check(true,player,site,'bench-invalidated');
+ assert.equal(b.place(true,player,site),false);
+ assert.equal(records.get(craft),'future-marker');
+ assert.equal(writes,1);
+});
