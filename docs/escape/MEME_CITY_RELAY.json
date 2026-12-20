@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 406,
+  "revision": 407,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1489,23 +1489,20 @@
       }
     },
     "sandbox": {
-      "ticket": "MC-V4-SANDBOX-006",
-      "goal": "Keep construction availability consistent with stale-tab workbench invalidation; prevent stale controllers from recreating deleted workbenches and reusing orphaned rewards.",
-      "stage": "NEXT_TICKET",
-      "step": "NEXT_TICKET",
-      "next": "NEXT_TICKET: reserve next meaningful nonoverlapping sandbox runtime increment.",
-      "branch": "automation/v4-sandbox-006",
-      "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
-      "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
-      "pr": 280,
+      "ticket": "MC-V4-SANDBOX-007",
+      "goal": "Expose read-only construction availability reasons for future HUD feedback without changing placement eligibility or persistence.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "next": "CREATE_BRANCH: create reserved sandbox branch from fresh main after conflict checks.",
+      "branch": "automation/v4-sandbox-007",
+      "base": null,
+      "head": null,
+      "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "Sandbox Combat reservation 405",
-        "expires_at": "2026-12-20T04:55:50.365Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-SANDBOX-001",
@@ -2402,69 +2399,14 @@
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
       "checks": {
-        "branch": "PASS",
-        "source": "PASS",
         "local": "NOT_RUN",
-        "physicalAndroid": "NOT_RUN",
-        "ci": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "ready": "PASS",
-        "controller": "PASS",
-        "merge": "PASS",
-        "release": "PASS"
+        "physicalAndroid": "NOT_RUN"
       },
       "evidence": [
-        "{\"scope\":\"refresh sets benchInvalidated when an observed bench disappears, but canPlace ignores it and place resets it. Stale controller can recreate a deleted bench; reject placement until a fresh controller is created.\",\"open_prs\":[267,279,264],\"branch_absent\":true,\"base\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\"}",
-        "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-sandbox-006\",\"sha\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"verified\":true}",
-        "{\"action\":\"PATCH_SOURCE\",\"commit\":\"25e35fc8f0987dc1c73228c361fe3cd9ccb784bd\",\"blob\":\"000ceed9fea213531a781b74c7c0d4932e37d367\",\"additions\":1,\"removals\":0,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
-        "{\"action\":\"PATCH_TEST\",\"commit\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"blob\":\"ee3e9adac667915b7a884bea58703b26d3fa91b6\",\"additions\":31,\"removals\":0,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
-        "{\"action\":\"OPEN_DRAFT_PR\",\"receipt\":{\"number\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/280\"}}",
-        "{\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"regular\":{\"run\":50289730079,\"job\":155116557534,\"result\":\"success\"},\"offline\":{\"run\":50289729978,\"job\":155116557956,\"result\":\"success\"},\"regression\":\"Named deleted workbench regression inspected at exact head; all game and server regression step passed.\",\"physicalAndroid\":\"NOT_RUN\"}",
-        "{\"worker\":\"Engine-QA-20261218-142008\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"draft\":false,\"regular\":50289730079,\"offline\":50289729978,\"ready\":true,\"at\":\"2026-12-18T14:20:27.576Z\"}",
-        "{\"action\":\"ENQUEUE\",\"worker\":\"Engine-QA-20261218-152733\",\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"regular_job\":155116557534,\"offline_job\":155116557956,\"steps_passed\":19,\"physicalAndroid\":\"NOT_RUN\"}",
-        "{\"pr\":280,\"head\":\"ea20d60e143252c831f62a9e243cc36d7b2bd2df\",\"merge_sha\":\"468f05d5dba7feeb275d2d0420cbcd6358547aa7\",\"verified\":true}",
-        "{\"sha\":\"468f05d5dba7feeb275d2d0420cbcd6358547aa7\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":50454575943,\"job\":155680171886,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":50454575945,\"job\":155680171879,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2026-12-19T08:04:39.507Z\"}"
+        "{\"action\":\"NEXT_TICKET\",\"previous\":\"MC-V4-SANDBOX-006\",\"open_prs\":[281,279,267,264],\"paths_checked\":[[\"city-voxel-physics.js\",\"scripts/city-voxel-physics-input.test.mjs\"],[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],[\".github/workflows/offline-browser-acceptance.yml\",\"city-voxel-world.js\",\"scripts/city-offline-browser-acceptance.mjs\",\"scripts/city-voxel-world.test.mjs\"],[\"AGENTS.md\"]],\"scope\":\"canPlace returns only boolean; expose placementAvailability reason with same eligibility order and final write guards, matching craftAvailability convention\"}"
       ],
-      "after_branch": "PATCH_SOURCE: reject canPlace when benchInvalidated after refresh; preserve fresh controller placement and existing final persisted guards. Then PATCH_TEST for deleted bench, stale controller no writes, fresh controller recovery and orphan preservation.",
-      "acceptance": "Stale controller cannot recreate a removed bench; fresh controller can place on confirmed empty storage, preserving orphan markers. Existing placement and crafting behavior remains unchanged for valid records; exact-head regular/offline CI required.",
-      "source_receipt": {
-        "commit": "25e35fc8f0987dc1c73228c361fe3cd9ccb784bd",
-        "blob": "000ceed9fea213531a781b74c7c0d4932e37d367",
-        "additions": 1,
-        "removals": 0,
-        "local": "NOT_RUN",
-        "readback": "PASS"
-      },
-      "test_receipt": {
-        "commit": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
-        "blob": "ee3e9adac667915b7a884bea58703b26d3fa91b6",
-        "additions": 31,
-        "removals": 0,
-        "local": "NOT_RUN",
-        "readback": "PASS"
-      },
-      "pr_receipt": {
-        "number": 280,
-        "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
-        "draft": true,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/280"
-      },
-      "ci_receipt": {
-        "head": "ea20d60e143252c831f62a9e243cc36d7b2bd2df",
-        "regular": {
-          "run": 50289730079,
-          "job": 155116557534,
-          "result": "success"
-        },
-        "offline": {
-          "run": 50289729978,
-          "job": 155116557956,
-          "result": "success"
-        },
-        "regression": "Named deleted workbench regression inspected at exact head; all game and server regression step passed.",
-        "physicalAndroid": "NOT_RUN"
-      }
+      "after_branch": "PATCH_SOURCE: extract placementAvailability(suppliesClaimed,position,site) with frozen available/reason result; delegate canPlace to same logic; retain storage reads, stale controller guard, orphan preservation and final place rechecks. Then PATCH_TEST.",
+      "acceptance": "Reasons cover stale controller, occupied build record, unavailable storage, missing supplies, invalid position/site, range and ready; canPlace agrees with availability; no writes during query; existing placement and orphan regressions preserved. Exact-head regular/offline CI required; HUD integration separate."
     }
   },
   "integration": {
