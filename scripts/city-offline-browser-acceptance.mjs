@@ -3,7 +3,7 @@
 // not physical Android evidence.
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
-import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,rm,mkdir,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -23,10 +23,52 @@ function send(method,params={}){
   ws.send(JSON.stringify({id,method,params}));
  });
 }
+async function capturePng(filename){
+ const {data}=await send('Page.captureScreenshot',{format:'png',fromSurface:true});
+ const png=Buffer.from(data,'base64');
+ assert.ok(png.length>=33,'PNG header present');
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ assert.equal(png.toString('ascii',12,16),'IHDR');
+ assert.ok(png.readUInt32BE(16)>0&&png.readUInt32BE(20)>0,'nonzero PNG dimensions');
+ const dir=path.resolve('artifacts/city-offline-browser');
+ await mkdir(dir,{recursive:true});
+ await writeFile(path.join(dir,filename),png);
+ return data;
+}
 async function evaluate(expression){
  const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
  if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);
  return result.result.value;
+}
+// Decode the actual compositor PNG in Chromium, not the renderer's internal buffer.
+async function cyanPixels(data){
+ return evaluate(`(async()=>{
+  const bytes=Uint8Array.from(atob(${JSON.stringify(data)}),c=>c.charCodeAt(0));
+  const img=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const ctx=c.getContext('2d');ctx.drawImage(img,0,0);img.close();
+  const x=Math.floor(c.width*.2),y=Math.floor(c.height*.15);
+  const w=Math.floor(c.width*.6),h=Math.floor(c.height*.7);
+  const pixels=ctx.getImageData(x,y,w,h).data;
+  let count=0;
+  for(let i=0;i<pixels.length;i+=4){
+   const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+   if(pixels[i+3]>240&&g>85&&b>100&&g-r>40&&b-r>50&&Math.abs(g-b)<85)count++;
+  }
+  return count;
+ })()`);
+}
+async function assertCyanCapture(filename){
+ const data=await capturePng(filename);
+ const count=await cyanPixels(data);
+ // Negative control: same PNG decoder and classifier, neutral gray image.
+ const neutral=await evaluate(`(()=>{const c=document.createElement('canvas');
+ c.width=891;c.height=411;const ctx=c.getContext('2d');ctx.fillStyle='#888';
+ ctx.fillRect(0,0,c.width,c.height);return c.toDataURL('image/png').split(',')[1]})()`);
+ assert.equal(await cyanPixels(neutral),0,'neutral negative control');
+ assert.ok(count>=32,filename+' must contain visible cyan pixels; found '+count);
+ console.log(JSON.stringify({filename,cyanPixels:count,negativeControl:0}));
+ return data;
 }
 async function until(fn,label,ms=30000){
  let last;const deadline=Date.now()+ms;
@@ -51,6 +93,8 @@ try{
  await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);const p=pending.get(m.id);if(!p)return;pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);});
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
+ // Keep the disposable offline fixture on CacheStorage, not Chromium's HTTP cache.
+ await send('Network.setCacheDisabled',{cacheDisabled:true});
  await send('Emulation.setDeviceMetricsOverride',{width:891,height:411,deviceScaleFactor:1,mobile:true});
  await send('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
  await navigate(base+'index.html');
@@ -70,10 +114,18 @@ try{
   const crate=voxel.gateRoad.supplies;
   const physics=CityVoxelPhysics.createController(voxel,{x:crate.x,z:crate.z});
   const pose=physics.snapshot();
+  const flags=voxel.gateRoad.parts.filter(p=>p.x===crate.x+1.6&&p.z===crate.z+1.1&&p.y===crate.y+7&&p.w===4&&p.h===2.8&&p.d===.22&&p.color?.join(',')==='0.2,0.85,0.95');
+  if(flags.length!==1)throw Error('unique cyan supply flag required');
+  const flag=flags[0],dx=flag.x+flag.w/2-pose.x,dz=flag.z+flag.d/2-pose.z,dy=flag.y+flag.h/2-(pose.y+voxel.EYE_HEIGHT);
+  const aimYaw=Math.atan2(dx,dz),aimPitch=Math.atan2(dy,Math.hypot(dx,dz));
+  if(!Number.isFinite(aimYaw)||!Number.isFinite(aimPitch)||Math.hypot(dx,dz)<=1||Math.abs(aimPitch)>1)throw Error('invalid supply camera aim');
   localStorage.setItem('meme-city-terrain-seed-v1',seed);
   localStorage.setItem('meme-city-terrain-position-v1:'+seed,JSON.stringify({version:atlas.version,seed,x:pose.x,y:pose.z,vertical:pose.y,yaw:0,pitch:0}));
-  return {seed,x:pose.x,z:pose.z};
+  return {seed,x:pose.x,z:pose.z,feetY:pose.y,aimYaw,aimPitch};
  })()`);
+ // Stop the disposable origin as well: page CDP offline emulation may not
+ // apply to the service worker's own network-first fetches.
+ await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});
  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await navigate(base+'index.html');
  const offlinePlay=await evaluate("document.querySelector('a[href=\"city.html?terrain=1\"]')?.href");
@@ -84,7 +136,7 @@ try{
  await evaluate("document.querySelector('#start-button').click();true");
  await until(()=>evaluate("document.querySelector('#city-voxel-status')?.dataset.playerMode==='first-person'"),'offline first person');
  await until(()=>evaluate("document.querySelector('#city-voxel-status')?.dataset.physicsUnavailable==='false'"),'working shared physics');
- const state=()=>evaluate("(()=>{const d=document.querySelector('#city-voxel-status').dataset;return {x:Number(d.worldX),z:Number(d.worldZ),renderer:d.renderer}})()");
+ const state=()=>evaluate("(()=>{const d=document.querySelector('#city-voxel-status').dataset;return {x:Number(d.worldX),z:Number(d.worldZ),renderer:d.renderer,lookYaw:Number(d.lookYaw),lookPitch:Number(d.lookPitch),elevation:Number(d.elevation)}})()");
  const before=await state();
  assert.ok(Math.hypot(before.x-fixture.x,before.z-fixture.z)<.1,'restored fixture pose');
  // Use the actual game interaction, not an inventory write by the harness.
@@ -112,6 +164,7 @@ try{
  // SwiftShader enables WebGL in headless CI; this is not hardware GPU proof.
  const rendererReady=renderer=>until(()=>evaluate(`(()=>{const s=document.querySelector('#city-voxel-status');return s?.dataset.renderer===${JSON.stringify(renderer)}&&s.dataset.physicsUnavailable==='false'&&/chunks/.test(s.textContent)&&Number(s.textContent.match(/(\\d+)\\/\\d+ chunks/)?.[1])>0})()`),'visible '+renderer+' terrain',60000);
  await rendererReady('canvas');
+ await capturePng('canvas-baseline.png');
  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
  await rendererReady('webgl');
  const accelerated=await state();
@@ -123,8 +176,7 @@ try{
  const pickupPos='meme-city-terrain-position-v1:'+fixture.seed;
  await evaluate(`(()=>{
   const saved=JSON.parse(localStorage.getItem(${JSON.stringify(pickupPos)}));
-  saved.x=${fixture.x};saved.y=${fixture.z};saved.yaw=0;saved.pitch=0;
-  delete saved.vertical;
+  saved.x=${fixture.x};saved.y=${fixture.z};saved.yaw=${fixture.aimYaw};saved.pitch=${fixture.aimPitch};saved.vertical=${fixture.feetY};
   localStorage.setItem(${JSON.stringify(pickupPos)},JSON.stringify(saved));
   localStorage.removeItem(${JSON.stringify(key)});
   return true;
@@ -135,12 +187,111 @@ try{
  await evaluate("document.querySelector('#start-button').click();true");
  await rendererReady('webgl');
  assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'identical pickup pose');
+ async function assertAim(){
+  const p=await state();
+  assert.ok(Math.hypot(p.x-fixture.x,p.z-fixture.z)<.1&&Math.abs(p.elevation-fixture.feetY)<.1,'matching camera position');
+  assert.ok(Math.abs(Math.atan2(Math.sin(p.lookYaw-fixture.aimYaw),Math.cos(p.lookYaw-fixture.aimYaw)))<.03&&Math.abs(p.lookPitch-fixture.aimPitch)<.03,'matching camera direction');
+  assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),null,'capture before pickup');
+ }
+ await assertAim();
+ // Capture the disposable pre-pickup pose in both backends before interaction.
+ const webglCyan=await assertCyanCapture('webgl-pre-pickup.png');
+ await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+ await rendererReady('canvas');
+ assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'Canvas pre-pickup pose');
+ assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),null,'capture before pickup');
+ await assertAim();
+ const canvasCyan=await assertCyanCapture('canvas-pre-pickup.png');
+ await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+ await rendererReady('webgl');
+ assert.ok(Math.hypot((await state()).x-fixture.x,(await state()).z-fixture.z)<.1,'WebGL pickup pose after capture');
  await evaluate("document.querySelector('#city-road-supplies').click();true");
  await until(()=>evaluate('localStorage.getItem('+JSON.stringify(key)+')==="1"'),'WebGL durable pickup');
  assert.match(await evaluate("document.querySelector('#save-state').textContent"),/builder supplies 8\/8/);
  const webglPickupPersisted=true;
+ // Change only the flag material in the disposable offline cache, then
+ // reload the same seed and pose. Restore the exact original response.
+ await navigate(base+'index.html');
+ const flagUrl=base+'city-voxel-world.js';
+ const originalWorld=await evaluate(`(async()=>{
+  const c=await caches.open(${JSON.stringify(cache.name)});
+  const r=await c.match(${JSON.stringify(flagUrl)});
+  if(!r)throw Error('cached voxel source missing');
+  return {body:await r.text(),headers:[...r.headers]};
+ })()`);
+ const cyanFlag='w:4,h:2.8,d:.22,color:[.20,.85,.95],solid:false';
+ assert.equal(originalWorld.body.split(cyanFlag).length,2,'unique flag material anchor');
+ async function cacheWorld(body){
+  await evaluate(`(async()=>{
+   const c=await caches.open(${JSON.stringify(cache.name)});
+   const headers=new Headers(${JSON.stringify(originalWorld.headers)});
+   headers.delete('content-length');headers.delete('content-encoding');
+   await c.put(${JSON.stringify(flagUrl)},new Response(${JSON.stringify(body)},{headers}));
+   return true;
+  })()`);
+ }
+ async function differential(cyan,amber,renderer){
+  const changed=await evaluate(`(async()=>{
+   async function decode(data){
+    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+    const img=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+    const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);img.close();
+    return {w:c.width,h:c.height,p:ctx.getImageData(0,0,c.width,c.height).data};
+   }
+   const a=await decode(${JSON.stringify(cyan)}),b=await decode(${JSON.stringify(amber)});
+   if(a.w!==b.w||a.h!==b.h)throw Error('capture dimensions differ');
+   let count=0;
+   for(let y=Math.floor(a.h*.25);y<Math.floor(a.h*.75);y++)
+    for(let x=Math.floor(a.w*.25);x<Math.floor(a.w*.75);x++){
+     const i=(y*a.w+x)*4;
+     if(a.p[i+1]-a.p[i]>40&&a.p[i+2]-a.p[i]>50&&
+        b.p[i]-b.p[i+2]>30&&a.p[i+2]-b.p[i+2]>30)count++;
+    }
+   return count;
+  })()`);
+  assert.ok(changed>=32,renderer+' flag-specific amber-to-cyan pixels: '+changed);
+  console.log(JSON.stringify({renderer,flagDifferentialPixels:changed}));
+ }
+ try{
+  await cacheWorld(originalWorld.body.replace(cyanFlag,'w:4,h:2.8,d:.22,color:amber,solid:false'));
+  await evaluate(`(()=>{
+   const saved=JSON.parse(localStorage.getItem(${JSON.stringify(pickupPos)}));
+   Object.assign(saved,{x:${fixture.x},y:${fixture.z},vertical:${fixture.feetY},yaw:${fixture.aimYaw},pitch:${fixture.aimPitch}});
+   localStorage.setItem(${JSON.stringify(pickupPos)},JSON.stringify(saved));
+   localStorage.removeItem(${JSON.stringify(key)});return true;
+  })()`);
+  await navigate(play);
+  await until(()=>evaluate('!!document.querySelector("#city-voxel-status")'),'amber control bootstrap');
+  await evaluate("document.querySelector('#start-button').click();true");
+  await rendererReady('canvas');
+  const loadedFlag=await evaluate(`(()=>{
+   const atlas=CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions);
+   const world=CityVoxelWorld.createVoxelWorld(atlas),crate=world.gateRoad.supplies;
+   const flags=world.gateRoad.parts.filter(p=>p.x===crate.x+1.6&&p.z===crate.z+1.1&&p.y===crate.y+7&&p.w===4&&p.h===2.8&&p.d===.22);
+   return flags.map(p=>p.color);
+  })()`);
+  assert.equal(loadedFlag.length,1,'unique loaded control flag');
+  assert.ok(loadedFlag[0][0]>loadedFlag[0][2]&&loadedFlag[0][0]>loadedFlag[0][1],'loaded control flag must be amber: '+JSON.stringify(loadedFlag));
+  await assertAim();
+  const canvasAmber=await capturePng('canvas-amber-control.png');
+  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+  await rendererReady('webgl');
+  await assertAim();
+  const webglAmber=await capturePng('webgl-amber-control.png');
+  await differential(canvasCyan,canvasAmber,'canvas');
+  await differential(webglCyan,webglAmber,'webgl');
+ }finally{
+  await navigate(base+'index.html');
+  await cacheWorld(originalWorld.body);
+  await evaluate('localStorage.setItem('+JSON.stringify(key)+',"1");true');
+ }
+
  // Find a reproducible approach to a real solid gate part using the exact
  // world/controller used by the page. Reject fixtures stopped by steep terrain.
+ // The cache restoration above leaves us on the offline notice, not the game.
+ await navigate(play);
+ await until(()=>evaluate('typeof CityTerrainWorld!=="undefined"&&typeof CityFrontier!=="undefined"&&typeof CityVoxelWorld!=="undefined"&&typeof CityVoxelPhysics!=="undefined"'),'collision fixture runtime');
  const wall=await evaluate(`(()=>{
   const atlas=CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions);
   const world=CityVoxelWorld.createVoxelWorld(atlas);
