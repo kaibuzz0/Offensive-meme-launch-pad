@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 426,
+  "revision": 427,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -130,8 +130,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-005",
       "goal": "Reject unavailable roof support and cave footprint queries during teleport without changing pose or partial fixed step.",
-      "stage": "MERGE",
-      "step": "MERGE",
+      "stage": "RELEASE_VERIFY",
+      "step": "RELEASE_VERIFY",
       "base": "d8edfacb270dff13cf4bfd16bb906fd0eb34b716",
       "head": "0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a",
       "branch": "automation/v4-physics-005",
@@ -140,10 +140,7 @@
         "city-voxel-physics.js",
         "scripts/city-voxel-physics-input.test.mjs"
       ],
-      "lease": {
-        "owner": "engine-qa-20261221-202106",
-        "expires_at": "2026-12-21T20:24:25.042Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -953,7 +950,8 @@
         "offline": "PASS",
         "ready": "PASS",
         "draft_pr": "PASS",
-        "regression": "PASS"
+        "regression": "PASS",
+        "merge": "PASS"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"main\":\"d8edfacb270dff13cf4bfd16bb906fd0eb34b716\",\"scope\":\"teleport roofSupportAt and final caveRoomAt calls outside catch; regression candidate not executed\",\"open_prs\":[279,267,264],\"conflicts\":[],\"local\":\"NOT_RUN\"}",
@@ -964,9 +962,10 @@
         "{\"action\":\"PR_RECOVERY\",\"receipt\":{\"number\":281,\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/281\"},\"verified_at\":\"2026-12-19T20:12:54.013Z\"}",
         "{\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"regular\":{\"run\":50509505053,\"job\":155850416165,\"conclusion\":\"success\"},\"offline\":{\"run\":50509505033,\"job\":155850416532,\"conclusion\":\"success\"},\"regression\":\"2026-12-19T16:13:01.9802149Z ok 865 - teleport rejects unavailable roof support and final cave footprint atomically\",\"physicalAndroid\":\"NOT_RUN\"}",
         "{\"pr\":281,\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"draft\":false,\"regularJob\":155850416165,\"offlineJob\":155850416532,\"verified\":\"2026-12-20T02:34:08.137Z\"}",
-        "{\"operation\":\"ENQUEUE\",\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"pr\":281,\"runs\":[{\"id\":50509505033,\"jobs\":[{\"id\":155850416532,\"conclusion\":\"success\"}]},{\"id\":50509505053,\"jobs\":[{\"id\":155850416165,\"conclusion\":\"success\"}]}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified_at\":\"2026-12-20T04:10:52.152Z\",\"worker\":\"Physics Combat 2026-12-20T04:10:52.152Z\"}"
+        "{\"operation\":\"ENQUEUE\",\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"pr\":281,\"runs\":[{\"id\":50509505033,\"jobs\":[{\"id\":155850416532,\"conclusion\":\"success\"}]},{\"id\":50509505053,\"jobs\":[{\"id\":155850416165,\"conclusion\":\"success\"}]}],\"regular\":\"PASS\",\"offline\":\"PASS\",\"verified_at\":\"2026-12-20T04:10:52.152Z\",\"worker\":\"Physics Combat 2026-12-20T04:10:52.152Z\"}",
+        "{\"pr\":281,\"head\":\"0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a\",\"merge_sha\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"verified\":true}"
       ],
-      "next": "MERGE: await serial queue and verify guarded integration requirements.",
+      "next": "RELEASE_VERIFY: verify exact merge SHA Pages and offline acceptance.",
       "after_branch": "PATCH_TEST: add throwing roof support and final cave footprint query regressions with pose and partial step preservation and successful teleport control.",
       "acceptance": "Atomic rejection without throw, valid teleport control, regular and offline exact-head CI.",
       "last_task": "Physics Combat",
@@ -2619,11 +2618,15 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "engine-qa-20261221-202106",
-      "expires_at": "2026-12-21T20:24:25.042Z"
+    "lease": null,
+    "active": {
+      "lane": "physics",
+      "ticket": "MC-V4-PHYS-005",
+      "pr": 281,
+      "head": "0fcc283fc4f0a5419c8cf9cc505c7d9dc814746a",
+      "merge_sha": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
+      "step": "RELEASE_VERIFY"
     },
-    "active": null,
     "queue": [
       {
         "lane": "graphics",
