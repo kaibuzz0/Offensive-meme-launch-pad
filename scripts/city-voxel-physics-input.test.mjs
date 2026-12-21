@@ -134,3 +134,34 @@ test('teleport rejects unavailable edit collision without changing pose or parti
   assert.equal(player.snapshot().z,8);
  }
 });
+
+test('teleport rejects unavailable roof support and final cave footprint atomically',()=>{
+ for(const failure of ['roof','cave']){
+  let enabled=false, caveQueries=0;
+  const fixture={...world,
+   gateRoad:{obstructs:()=>false,queryParts:()=>{
+    if(enabled&&failure==='roof')throw new Error('roof unavailable');
+    return [];
+   }},
+   caveRoomAt:()=>{
+    if(enabled&&failure==='cave'&&++caveQueries>5)throw new Error('final footprint unavailable');
+    return null;
+   }
+  };
+  const player=root.CityVoxelPhysics.createController(fixture,{x:0,z:0});
+  const control=root.CityVoxelPhysics.createController(world,{x:0,z:0});
+  const input={right:1};
+  player.tick(input,1/120);
+  control.tick(input,1/120);
+  const before=player.snapshot();
+  enabled=true;
+  assert.equal(player.teleport(8,8,11),false,failure);
+  assert.deepEqual(player.snapshot(),before);
+  enabled=false;
+  assert.deepEqual(player.tick(input,1/120),control.tick(input,1/120));
+  assert.ok(player.snapshot().x>before.x,'partial step must survive rejection');
+  assert.equal(player.teleport(8,8,11),true);
+  assert.equal(player.snapshot().x,8);
+  assert.equal(player.snapshot().z,8);
+ }
+});
