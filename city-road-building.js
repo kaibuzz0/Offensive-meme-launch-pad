@@ -82,17 +82,23 @@
     crafted=true;return true;
    },
    get placed(){refresh();return saved;},
-   canPlace(suppliesClaimed,position,site){
+   placementAvailability(suppliesClaimed,position,site){
     refresh();
-    if(benchInvalidated)return false;
-    // Only a confirmed absent record permits placement; corrupt or unreadable saves are occupied.
-    try{if(storage.getItem(key)!==null)return false;}catch{return false;}
-    if(!(!saved&&!!suppliesClaimed&&!!position&&validSite(site)&&
-     Number.isFinite(position.x)&&Number.isFinite(position.z)&&
-     Math.hypot(position.x-site.x,position.z-site.z)<10))return false;
+    const status=reason=>Object.freeze({available:reason==='ready',reason});
+    if(benchInvalidated)return status('bench-invalidated');
+    // Only a confirmed absent record permits placement.
+    try{if(storage.getItem(key)!==null)return status('occupied-record');}catch{return status('storage-unavailable');}
+    if(saved)return status('occupied-record');
+    if(!suppliesClaimed)return status('supplies-required');
+    if(!validSite(site))return status('invalid-site');
+    if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.z))return status('invalid-position');
+    if(Math.hypot(position.x-site.x,position.z-site.z)>=10)return status('out-of-range');
     // Readability is required, but an orphan marker must remain preserved.
-    try{storage.getItem(CRAFT_KEY+seed);}catch{return false;}
-    return true;
+    try{storage.getItem(CRAFT_KEY+seed);}catch{return status('storage-unavailable');}
+    return status('ready');
+   },
+   canPlace(suppliesClaimed,position,site){
+    return this.placementAvailability(suppliesClaimed,position,site).available;
    },
    place(suppliesClaimed,position,site){
     if(!this.canPlace(suppliesClaimed,position,site))return false;
