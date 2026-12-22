@@ -34,3 +34,38 @@ test('fixed scheduler rejects invalid time without moving',()=>{
  assert.throws(()=>c.tickFrame({},-1),/Invalid frame time/);
  assert.deepEqual({...c.snapshot()},{...before});
 });
+
+test('caller-owned queued jump survives a partial frame and is consumed on the first step',()=>{
+ const c=controller(), control=controller();
+ const before=c.snapshot();
+ const tap=Object.freeze({jumpOnce:true});
+ const partial=c.tickFrame(tap,1/120);
+ assert.equal(partial.steps,0);
+ assert.deepEqual({...partial.state},{...before});
+ const resumed=c.tickFrame(tap,1/120);
+ assert.equal(resumed.steps,1);
+ assert.equal(resumed.state.grounded,false);
+ assert.ok(resumed.state.y>before.y);
+ const expected=control.tickFrame({jump:true},1/60);
+ assert.deepEqual({...resumed.state},{...expected.state});
+ const next=c.tickFrame({},1/60);
+ assert.deepEqual({...next.state},{...control.tickFrame({},1/60).state});
+});
+test('queued tap applies only to first catch-up substep while held jump stays active',()=>{
+ const make=()=>{
+  const context={};vm.runInNewContext(source,context);
+  const world={PLAYER_HEIGHT:1.8,SEA_LEVEL:-100,surfaceAt:()=>({height:0}),isWaterAt:()=>true};
+  return context.CityVoxelPhysics.createController(world,{x:10,z:10});
+ };
+ const tap=make(), held=make(), control=make(), heldControl=make();
+ const once=tap.tickFrame({jumpOnce:true},4/60);
+ const sustained=held.tickFrame({jumpOnce:true,jump:true},4/60);
+ assert.equal(once.steps,4);
+ assert.equal(sustained.steps,4);
+ control.tickFrame({jump:true},1/60);
+ const expected=control.tickFrame({},3/60);
+ const expectedHeld=heldControl.tickFrame({jump:true},4/60);
+ assert.deepEqual({...once.state},{...expected.state});
+ assert.deepEqual({...sustained.state},{...expectedHeld.state});
+ assert.ok(sustained.state.vy>once.state.vy);
+});
