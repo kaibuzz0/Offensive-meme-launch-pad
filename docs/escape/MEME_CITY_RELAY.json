@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 433,
+  "revision": 434,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -130,19 +130,16 @@
     "physics": {
       "ticket": "MC-V4-PHYS-006",
       "goal": "Protect caller-owned queued jump semantics with deterministic partial-frame and single-consumption regression coverage; do not introduce scheduler-owned buffering unless a defect is reproduced.",
-      "stage": "PATCH_TEST",
-      "step": "PATCH_TEST",
+      "stage": "OPEN_DRAFT_PR",
+      "step": "OPEN_DRAFT_PR",
       "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
-      "head": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
+      "head": "5cca22b196aa7ccb89c5b833c75c91b6f566b52d",
       "branch": "automation/v4-physics-006",
       "pr": null,
       "paths": [
         "scripts/city-physics-fixed-step.test.mjs"
       ],
-      "lease": {
-        "owner": "Physics Combat 2026-12-22T06:09Z",
-        "expires_at": "2026-12-22T06:12:44.681Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -1099,13 +1096,16 @@
         "local": "NOT_RUN",
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
-        "branch": "PASS"
+        "branch": "PASS",
+        "regression": "NOT_RUN",
+        "ready": "NOT_RUN"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"main\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"open_prs\":[279,267,264],\"conflicts\":[],\"finding\":\"city-terrain-mode.js retains jumpQueued until framePhysics.steps>0 and clears on blur; scheduler defect not established. Regression-only target.\",\"local\":\"NOT_RUN\"}",
-        "{\"branch\":\"automation/v4-physics-006\",\"base\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"head\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"verification\":\"branch readback\"}"
+        "{\"branch\":\"automation/v4-physics-006\",\"base\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"head\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"verification\":\"branch readback\"}",
+        "{\"commit_sha\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"content_sha\":\"e7a21f270543af3f5ce8a942b9fc59a50735db9f\",\"path\":\"scripts/city-physics-fixed-step.test.mjs\",\"local\":\"NOT_RUN\",\"added_lines\":35,\"verified\":true}"
       ],
-      "next": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
+      "next": "OPEN_DRAFT_PR: verify scoped diff and CI triggers, then open draft for exact-head regression validation.",
       "after_branch": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
       "acceptance": "Zero-step frame does not move player; resubmitted queued tap triggers first simulated step only; held jump remains supported; exact-head regular and offline CI.",
       "last_task": "Physics Combat",
@@ -1114,6 +1114,14 @@
         "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
         "head": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
         "verification": "branch readback"
+      },
+      "last_receipt": {
+        "commit_sha": "5cca22b196aa7ccb89c5b833c75c91b6f566b52d",
+        "content_sha": "e7a21f270543af3f5ce8a942b9fc59a50735db9f",
+        "path": "scripts/city-physics-fixed-step.test.mjs",
+        "local": "NOT_RUN",
+        "added_lines": 35,
+        "verified": true
       }
     },
     "world": {
