@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 436,
+  "revision": 437,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1097,16 +1097,19 @@
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
         "branch": "PASS",
-        "regression": "NOT_RUN",
-        "ready": "NOT_RUN"
+        "regression": "PASS",
+        "ready": "NOT_RUN",
+        "regular": "PASS",
+        "offline": "NOT_RUN"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"main\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"open_prs\":[279,267,264],\"conflicts\":[],\"finding\":\"city-terrain-mode.js retains jumpQueued until framePhysics.steps>0 and clears on blur; scheduler defect not established. Regression-only target.\",\"local\":\"NOT_RUN\"}",
         "{\"branch\":\"automation/v4-physics-006\",\"base\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"head\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"verification\":\"branch readback\"}",
         "{\"commit_sha\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"content_sha\":\"e7a21f270543af3f5ce8a942b9fc59a50735db9f\",\"path\":\"scripts/city-physics-fixed-step.test.mjs\",\"local\":\"NOT_RUN\",\"added_lines\":35,\"verified\":true}",
-        "{\"operation\":\"OPEN_DRAFT_PR\",\"pr\":283,\"head\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283\",\"scope\":\"+35/-0 test only\",\"offline\":\"NOT_RUN: path filter excludes test-only change\"}"
+        "{\"operation\":\"OPEN_DRAFT_PR\",\"pr\":283,\"head\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283\",\"scope\":\"+35/-0 test only\",\"offline\":\"NOT_RUN: path filter excludes test-only change\"}",
+        "{\"head\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"NOT_RUN\",\"run\":51004312106,\"job\":157464676738,\"regressions\":[290,291],\"pass\":1285,\"fail\":0,\"todo\":3,\"verified_at\":\"2026-12-22T09:16:43.750Z\",\"blocker\":\"Offline workflow PR path filter excludes test-only change; workflow_dispatch exists but no dispatch action exposed; graphics reserves workflow path. Request graphics handoff or exact-head dispatch.\"}"
       ],
-      "next": "CI_REVIEW: verify exact-head regular jobs and named jump regressions; offline path filter excludes test-only diff, record NOT_RUN and resolve applicable gate before readiness.",
+      "next": "CI_REVIEW: obtain exact-head offline Solo workflow_dispatch receipt or coordinate graphics workflow path handoff; regular and both named regressions PASS.",
       "after_branch": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
       "acceptance": "Zero-step frame does not move player; resubmitted queued tap triggers first simulated step only; held jump remains supported; exact-head regular and offline CI.",
       "last_task": "Physics Combat",
@@ -1123,6 +1126,23 @@
         "local": "NOT_RUN",
         "added_lines": 35,
         "verified": true
+      },
+      "ci_receipt": {
+        "head": "5cca22b196aa7ccb89c5b833c75c91b6f566b52d",
+        "pr": 283,
+        "regular": "PASS",
+        "offline": "NOT_RUN",
+        "run": 51004312106,
+        "job": 157464676738,
+        "regressions": [
+          290,
+          291
+        ],
+        "pass": 1285,
+        "fail": 0,
+        "todo": 3,
+        "verified_at": "2026-12-22T09:16:43.750Z",
+        "blocker": "Offline workflow PR path filter excludes test-only change; workflow_dispatch exists but no dispatch action exposed; graphics reserves workflow path. Request graphics handoff or exact-head dispatch."
       }
     },
     "world": {
