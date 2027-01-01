@@ -17,6 +17,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/city-offline-browser-acceptance.mjs'
+      - 'scripts/city-physics-fixed-step.test.mjs'
       - '.github/workflows/offline-browser-acceptance.yml'
       - 'sw.js'
       - 'city.html'
