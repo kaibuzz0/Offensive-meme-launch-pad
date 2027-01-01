@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 454,
+  "revision": 455,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -22,10 +22,7 @@
         "scripts/city-voxel-world.test.mjs",
         "scripts/city-offline-browser-acceptance.mjs"
       ],
-      "lease": {
-        "owner": "Graphics Integration/20270101T000206Z",
-        "expires_at": "2027-01-01T00:09:49.977Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -66,7 +63,8 @@
         "{\"operation\":\"NEXT_TICKET\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"base\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"paths\":[\"city-voxel-world.js\",\"scripts/city-voxel-world.test.mjs\",\"scripts/city-offline-browser-acceptance.mjs\"],\"checked_open_prs\":[283,279,264],\"source_anchor\":\"city-voxel-world.js:99 lodge(0,3,9,1,2,3,lodgeWall);\",\"released_path\":\".github/workflows/offline-browser-acceptance.yml\",\"handoff\":\"Physics may reserve released workflow path after its own overlap checks; no physics lane mutation.\",\"worker\":\"Graphics Integration/20270101T000206Z\"}",
         "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-graphics-005\",\"head\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"reconciled\":true,\"compare\":\"identical\",\"worker\":\"Graphics Integration/20270101T000206Z\",\"prior_verification_error\":\"HTTP 400 encoded branch fetch path\"}",
         "{\"operation\":\"PATCH_SOURCE\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"path\":\"city-voxel-world.js\",\"commit_sha\":\"242f8991177c26a48e5c1fe378059e9fcdcaf342\",\"content_sha\":\"e9cdee28db394126c8056fcbf4b9d42731b70394\",\"readback\":\"PASS\",\"runtime_lines_added\":1,\"runtime_lines_deleted\":1,\"runtime_net_bytes\":-4,\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"worker\":\"Graphics Integration/20270101T000206Z\"}",
-        "{\"operation\":\"PATCH_TEST\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"path\":\"scripts/city-voxel-world.test.mjs\",\"commit_sha\":\"4d14cc3c823ac7d7ce0458d2f368b2b2577dcf85\",\"content_sha\":\"3f20ca9b82f8c371c76ec2db83d418289cc5d38a\",\"readback\":\"PASS\",\"test_lines_added\":38,\"test_lines_deleted\":0,\"test_bytes_added\":1803,\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"worker\":\"Graphics Integration/20270101T000206Z\"}"
+        "{\"operation\":\"PATCH_TEST\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"path\":\"scripts/city-voxel-world.test.mjs\",\"commit_sha\":\"4d14cc3c823ac7d7ce0458d2f368b2b2577dcf85\",\"content_sha\":\"3f20ca9b82f8c371c76ec2db83d418289cc5d38a\",\"readback\":\"PASS\",\"test_lines_added\":38,\"test_lines_deleted\":0,\"test_bytes_added\":1803,\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"worker\":\"Graphics Integration/20270101T000206Z\"}",
+        "{\"operation\":\"COORDINATION\",\"issue\":43,\"comment_id\":8268651529,\"ticket\":\"MC-V4-GRAPHICS-005\",\"head\":\"4d14cc3c823ac7d7ce0458d2f368b2b2577dcf85\",\"worker\":\"Graphics Integration/20270101T000206Z\"}"
       ],
       "checks": {
         "scope": "PASS",
@@ -81,7 +79,8 @@
         "ready": "NOT_RUN",
         "merge": "NOT_RUN",
         "release": "NOT_RUN",
-        "regression": "NOT_RUN"
+        "regression": "NOT_RUN",
+        "coordination": "PASS"
       },
       "next": "PATCH_TEST: in scripts/city-offline-browser-acceptance.mjs add separate matched west lodge approach camera captures in Canvas/WebGL, amber vs original brown lintel control, actual image/region comparison; do not alter existing supply flag pickup or differential assertions. Then OPEN_DRAFT_PR.",
       "acceptance": "Exact geometry and solid collision unchanged across seeds; lintel uses existing amber palette; other lodge walls and cyan flag unchanged; same-pose Canvas/WebGL actual before/after west approach captures using disposable offline cache control; distinguish the lintel region, no cue acceptance without image content; regular and offline exact-head CI, original pickup/build/craft/reload, physical Android NOT_RUN unless tested.",
