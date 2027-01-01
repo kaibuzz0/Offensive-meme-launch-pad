@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 462,
+  "revision": 463,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1290,21 +1290,18 @@
     "world": {
       "ticket": "MC-V4-WORLD-004",
       "goal": "Expose read-only placement availability in existing visible terrain HUD, using released controller and canonical road site.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
-      "next": "CREATE_BRANCH: create automation/v4-world-004 from fresh verified main; retain disjoint reservations.",
+      "stage": "SCOPE_READ",
+      "step": "SCOPE_READ",
+      "next": "SCOPE_READ: confirm canonical placement site contract and coordinate sandbox handoff; then PATCH_SOURCE visible status only, followed by reversible browser fixtures.",
       "branch": "automation/v4-world-004",
-      "base": null,
-      "head": null,
+      "base": "eaa73676f11c382d3532a2c174f2119286d92a14",
+      "head": "eaa73676f11c382d3532a2c174f2119286d92a14",
       "pr": null,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "living-world-relay-run11",
-        "expires_at": "2027-01-01T00:43:25.602Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -1829,7 +1826,8 @@
         "regular": "NOT_RUN",
         "offline": "NOT_RUN",
         "cue_browser": "NOT_RUN",
-        "visual": "NOT_RUN"
+        "visual": "NOT_RUN",
+        "branch": "PASS"
       },
       "dependency": {
         "pr": 282,
@@ -1849,10 +1847,17 @@
         "constraint": "Verify canonical site argument before source patch; actual placement controls/geometry remain separate. No storage writes or reward/interaction changes."
       },
       "evidence": [
-        "{\"operation\":\"NEXT_TICKET\",\"previous\":\"MC-V4-WORLD-003\",\"worker\":\"living-world-relay-run11\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"open_prs\":[283,264],\"checked_paths\":[[\"scripts/city-physics-fixed-step.test.mjs\"],[\"AGENTS.md\"]],\"scope\":{\"source\":\"city-terrain-mode.js\",\"location\":\"craftingHudHint at lines 479–483 and visible first-person status at line 630\",\"controller\":\"city-road-building.js lines 85–101\",\"test\":\"scripts/city-terrain-browser-smoke.mjs\",\"test_anchor\":\"after existing reversible crafting HUD fixture, before forced Canvas fallback (line 339)\",\"handoff\":\"World owns terrain HUD and browser smoke; sandbox retains controller and controller tests; no shared-path edits. Sandbox worker acknowledgement not yet received.\",\"constraint\":\"Verify canonical site argument before source patch; actual placement controls/geometry remain separate. No storage writes or reward/interaction changes.\"},\"dependency_pr\":282,\"branch_absent\":true}"
+        "{\"operation\":\"NEXT_TICKET\",\"previous\":\"MC-V4-WORLD-003\",\"worker\":\"living-world-relay-run11\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"open_prs\":[283,264],\"checked_paths\":[[\"scripts/city-physics-fixed-step.test.mjs\"],[\"AGENTS.md\"]],\"scope\":{\"source\":\"city-terrain-mode.js\",\"location\":\"craftingHudHint at lines 479–483 and visible first-person status at line 630\",\"controller\":\"city-road-building.js lines 85–101\",\"test\":\"scripts/city-terrain-browser-smoke.mjs\",\"test_anchor\":\"after existing reversible crafting HUD fixture, before forced Canvas fallback (line 339)\",\"handoff\":\"World owns terrain HUD and browser smoke; sandbox retains controller and controller tests; no shared-path edits. Sandbox worker acknowledgement not yet received.\",\"constraint\":\"Verify canonical site argument before source patch; actual placement controls/geometry remain separate. No storage writes or reward/interaction changes.\"},\"dependency_pr\":282,\"branch_absent\":true}",
+        "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-world-004\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"head\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"verification\":\"compare identical; zero ahead/behind\",\"worker\":\"living-world-relay-run11\"}"
       ],
       "after_branch": "SCOPE_READ: confirm canonical placement site contract and coordinate sandbox handoff; then PATCH_SOURCE visible status only, followed by reversible browser fixtures.",
-      "last_task": "Living World"
+      "last_task": "Living World",
+      "branch_receipt": {
+        "branch": "automation/v4-world-004",
+        "base": "eaa73676f11c382d3532a2c174f2119286d92a14",
+        "head": "eaa73676f11c382d3532a2c174f2119286d92a14",
+        "verification": "compare identical; zero ahead/behind"
+      }
     },
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-007",
