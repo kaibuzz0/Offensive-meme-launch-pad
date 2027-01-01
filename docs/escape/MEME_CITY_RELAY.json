@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 530,
+  "revision": 531,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1831,21 +1831,18 @@
     "world": {
       "ticket": "MC-V4-WORLD-005",
       "goal": "Make the lodge keeper give progress-aware guidance along the canonical supplies and gate-seal route.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
-      "next": "CREATE_BRANCH: create scoped branch from freshly verified main; then inspect exact keeper and fixture anchors.",
+      "stage": "SCOPE_READ",
+      "step": "SCOPE_READ",
+      "next": "SCOPE_READ: verify keeper interaction priority and existing reversible browser fixtures, then PATCH_SOURCE contextual guidance.",
       "branch": "automation/v4-world-005",
       "base": "8952656bf301a1a90658f04013bbd84b54777a01",
-      "head": null,
+      "head": "8952656bf301a1a90658f04013bbd84b54777a01",
       "pr": null,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "living-world-20261231T2237-branch",
-        "expires_at": "2027-01-01T04:41:33.333Z"
-      },
+      "lease": null,
       "queue": [
         "Extend actual populated lodge interactions and seeded encounters, reserve any shared runtime paths before changes."
       ],
@@ -1871,7 +1868,7 @@
         "cue_browser": "NOT_RUN",
         "visual": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
-        "branch": "NOT_RUN",
+        "branch": "PASS",
         "scope": "PASS"
       },
       "acceptance": "Actual first-person E and mobile TALK display distinct guidance for unclaimed supplies, unclaimed seal, and both collected; preserve welcome prefix, range, expiry, interaction priority, original saves and crafting/construction status. Browser fixtures verify each state, far/near, restoration and durable storage.",
@@ -2577,8 +2574,18 @@
         }
       ],
       "evidence": [
-        "{\"operation\":\"NEXT_TICKET\",\"worker\":\"living-world-20261231T2237-reserve\",\"previous\":\"MC-V4-WORLD-004\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"open_prs\":[286,264],\"paths\":[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],\"issue_comment\":8273190171,\"branch_absent\":true,\"source_anchor\":\"city-terrain-mode.js:353-368,609-612,635\",\"test_anchor\":\"scripts/city-terrain-browser-smoke.mjs:235-302\",\"local\":\"NOT_RUN\"}"
-      ]
+        "{\"operation\":\"NEXT_TICKET\",\"worker\":\"living-world-20261231T2237-reserve\",\"previous\":\"MC-V4-WORLD-004\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"open_prs\":[286,264],\"paths\":[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],\"issue_comment\":8273190171,\"branch_absent\":true,\"source_anchor\":\"city-terrain-mode.js:353-368,609-612,635\",\"test_anchor\":\"scripts/city-terrain-browser-smoke.mjs:235-302\",\"local\":\"NOT_RUN\"}",
+        "{\"operation\":\"CREATE_BRANCH\",\"worker\":\"living-world-20261231T2237-branch\",\"branch\":\"automation/v4-world-005\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"verification\":\"compare identical; zero ahead/behind\",\"local\":\"NOT_RUN\"}"
+      ],
+      "branch_receipt": {
+        "operation": "CREATE_BRANCH",
+        "worker": "living-world-20261231T2237-branch",
+        "branch": "automation/v4-world-005",
+        "base": "8952656bf301a1a90658f04013bbd84b54777a01",
+        "head": "8952656bf301a1a90658f04013bbd84b54777a01",
+        "verification": "compare identical; zero ahead/behind",
+        "local": "NOT_RUN"
+      }
     },
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-007",
