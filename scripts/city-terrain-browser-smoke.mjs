@@ -336,6 +336,51 @@ try{
   }
   console.log('PASS: rendered crafting HUD four-state acceptance');
  }finally{await setCraftFixture(craftFixture.original);}
+ // Exercise construction eligibility through the actual first-person HUD.
+ const constructionFixture=await evalPage(`(()=>{
+  const seed=localStorage.getItem("meme-city-terrain-seed-v1");
+  const atlas=CityTerrainWorld.createTerrain(seed,CityFrontier.regions);
+  const w=CityVoxelWorld.createVoxelWorld(atlas),site=w.gateRoad.supplies,spawn=w.spawnAt();
+  const keys=["meme-city-terrain-position-v1:"+seed,"meme-city-road-supplies-v1:"+seed,
+   CityRoadBuilding.KEY+seed,CityRoadBuilding.CRAFT_KEY+seed];
+  return {seed,version:atlas.version,keys,original:keys.map(k=>localStorage.getItem(k)),
+   near:{x:site.x+.5,z:site.z+.5},far:{x:spawn.x,z:spawn.z??spawn.y},site:{x:site.x,z:site.z}};
+ })()`);
+ assert.ok(Math.hypot(constructionFixture.far.x-constructionFixture.site.x,
+  constructionFixture.far.z-constructionFixture.site.z)>12,'far fixture must be outside cache range');
+ const applyConstructionFixture=async values=>{
+  const source='('+((keys,values)=>keys.forEach((k,i)=>values[i]===null?localStorage.removeItem(k):localStorage.setItem(k,values[i]))).toString()+')('+JSON.stringify(constructionFixture.keys)+','+JSON.stringify(values)+');';
+  const injection=await request('Page.addScriptToEvaluateOnNewDocument',{source});
+  try{
+   await request('Page.reload',{ignoreCache:true});
+   await waitFor(()=>evalPage('document.body.classList.contains("terrain-only-mode") && !!document.getElementById("city-voxel-status")'),'construction fixture boot');
+  }finally{await request('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});}
+ };
+ const constructionRecords=()=>evalPage('('+((keys)=>keys.slice(1).map(k=>localStorage.getItem(k))).toString()+')('+JSON.stringify(constructionFixture.keys)+')');
+ try{
+  for(const [p,supply,record,hint] of [
+   [constructionFixture.near,null,null,"collect builder supplies"],
+   [constructionFixture.far,"1",null,"move closer to roadside cache"],
+   [constructionFixture.near,"1",null,"site eligible for workbench"],
+   [constructionFixture.near,"1","{invalid","existing construction record"]
+  ]){
+   const pose={version:constructionFixture.version,seed:constructionFixture.seed,x:p.x,y:p.z,yaw:0,pitch:0};
+   const values=[JSON.stringify(pose),supply,record,null];
+   await applyConstructionFixture(values);
+   assert.deepEqual(await constructionRecords(),values.slice(1),'fixture records must load unchanged');
+   const before=await craftDurable();
+   await evalPage('document.getElementById("start-button").click();true');
+   await waitFor(()=>evalPage('(()=>{const e=document.getElementById("city-voxel-status");return !e.hidden&&e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility==="visible"&&getComputedStyle(e).display!=="none"&&Number(e.dataset.gpuBytes)>0&&e.textContent.includes('+JSON.stringify("construction: "+hint)+');})()'),'construction HUD: '+hint,30000);
+   const actual=await evalPage('(()=>{const d=document.getElementById("city-voxel-status").dataset;return {x:Number(d.worldX),z:Number(d.worldZ)};})()');
+   assert.ok(Math.hypot(actual.x-p.x,actual.z-p.z)<2,'construction fixture pose must actually load');
+   assert.deepEqual(await constructionRecords(),values.slice(1),'HUD must preserve supply, build and craft records');
+   assert.equal(await craftDurable(),before,'construction HUD must not mutate durable non-position storage');
+  }
+  console.log('PASS: rendered construction HUD four-state acceptance');
+ }finally{
+  await applyConstructionFixture(constructionFixture.original);
+  assert.deepEqual(await constructionRecords(),constructionFixture.original.slice(1),'restore original durable records');
+ }
  // Force WebGL initialization failure in this isolated browser session.
  await request('Page.addScriptToEvaluateOnNewDocument',{source:`
   const original=HTMLCanvasElement.prototype.getContext;
