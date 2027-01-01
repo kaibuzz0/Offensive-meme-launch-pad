@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 496,
+  "revision": 497,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
   "lease": null,
-  "base": "eaa73676f11c382d3532a2c174f2119286d92a14",
+  "base": "1392a6236e942cee89d3fc7be285a66cbea33acc",
   "lanes": {
     "graphics": {
       "ticket": "MC-V4-GRAPHICS-005",
@@ -284,8 +284,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-006",
       "goal": "Protect caller-owned queued jump semantics with deterministic partial-frame and single-consumption regression coverage; do not introduce scheduler-owned buffering unless a defect is reproduced.",
-      "stage": "RELEASE_VERIFY",
-      "step": "RELEASE_VERIFY",
+      "stage": "NEXT_TICKET",
+      "step": "NEXT_TICKET",
       "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
       "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
       "branch": "automation/v4-physics-006",
@@ -294,10 +294,7 @@
         "scripts/city-physics-fixed-step.test.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "graphics-integration-run11-release-283",
-        "expires_at": "2027-01-01T03:08:09.439Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -1231,6 +1228,195 @@
             "verified_at": "2026-12-21T21:15:53.817Z"
           },
           "merge_sha": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f"
+        },
+        {
+          "ticket": "MC-V4-PHYS-006",
+          "goal": "Protect caller-owned queued jump semantics with deterministic partial-frame and single-consumption regression coverage; do not introduce scheduler-owned buffering unless a defect is reproduced.",
+          "stage": "COMPLETE",
+          "step": "COMPLETE",
+          "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
+          "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
+          "branch": "automation/v4-physics-006",
+          "pr": 283,
+          "paths": [
+            "scripts/city-physics-fixed-step.test.mjs",
+            ".github/workflows/offline-browser-acceptance.yml"
+          ],
+          "lease": null,
+          "queue": [
+            "Doorway/slope traversal and touch input reliability; later combat only on existing canonical runtime."
+          ],
+          "microsteps": [
+            "CREATE_BRANCH",
+            "SCOPE_READ",
+            "PATCH_SOURCE",
+            "PATCH_TEST",
+            "CI_CONFIG",
+            "OPEN_DRAFT_PR",
+            "CI_REVIEW",
+            "READY_PR",
+            "ENQUEUE",
+            "MERGE",
+            "RELEASE_VERIFY",
+            "NEXT_TICKET"
+          ],
+          "checks": {
+            "local": "NOT_RUN",
+            "ci": "PASS",
+            "release": "PASS",
+            "branch": "PASS",
+            "regression": "PASS",
+            "ready": "PASS",
+            "regular": "PASS",
+            "offline": "PASS",
+            "ci_config": "PASS",
+            "visual": "NOT_RUN",
+            "merge": "PASS",
+            "physicalAndroid": "NOT_RUN"
+          },
+          "evidence": [
+            "{\"action\":\"NEXT_TICKET\",\"main\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"open_prs\":[279,267,264],\"conflicts\":[],\"finding\":\"city-terrain-mode.js retains jumpQueued until framePhysics.steps>0 and clears on blur; scheduler defect not established. Regression-only target.\",\"local\":\"NOT_RUN\"}",
+            "{\"branch\":\"automation/v4-physics-006\",\"base\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"head\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"verification\":\"branch readback\"}",
+            "{\"commit_sha\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"content_sha\":\"e7a21f270543af3f5ce8a942b9fc59a50735db9f\",\"path\":\"scripts/city-physics-fixed-step.test.mjs\",\"local\":\"NOT_RUN\",\"added_lines\":35,\"verified\":true}",
+            "{\"operation\":\"OPEN_DRAFT_PR\",\"pr\":283,\"head\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283\",\"scope\":\"+35/-0 test only\",\"offline\":\"NOT_RUN: path filter excludes test-only change\"}",
+            "{\"head\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"NOT_RUN\",\"run\":51004312106,\"job\":157464676738,\"regressions\":[290,291],\"pass\":1285,\"fail\":0,\"todo\":3,\"verified_at\":\"2026-12-22T09:16:43.750Z\",\"blocker\":\"Offline workflow PR path filter excludes test-only change; workflow_dispatch exists but no dispatch action exposed; graphics reserves workflow path. Request graphics handoff or exact-head dispatch.\"}",
+            "{\"action\":\"RESERVE_CI_CONFIG\",\"path\":\".github/workflows/offline-browser-acceptance.yml\",\"open_prs\":[283,264],\"old_blob\":\"2214b38660c9396a14a1e15fae7fb340a312be34\",\"main_blob\":\"e3a82ac7df15e8bec187fa609dc0635a0c85891b\",\"reason\":\"Graphics reservation released; narrow PR-only fixed-step regression trigger, retain read-only permissions and main's independent PNG addition.\"}",
+            "{\"action\":\"CI_CONFIG_ATTEMPT\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL contains an invalid repository path. (Response: None)\",\"receipt\":{\"commit_sha\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"content_sha\":\"b42ff11033c9da53959478e42385fd4f5479c685\"},\"at\":\"2027-01-01T01:18:06.199Z\"}",
+            "{\"action\":\"PATCH_CI_CONFIG\",\"path\":\".github/workflows/offline-browser-acceptance.yml\",\"commit_sha\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"content_sha\":\"b42ff11033c9da53959478e42385fd4f5479c685\",\"added_lines\":1,\"deleted_lines\":0,\"verified\":true,\"verification\":\"exact blob readback, PR head and one-commit compare verified; branch URL read failed HTTP 400 but alternate receipts matched\",\"local\":\"NOT_RUN\",\"runs\":[{\"id\":53068095385,\"name\":\"Meme City validation\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":53068095400,\"name\":\"Offline Solo browser acceptance\",\"status\":\"in_progress\",\"conclusion\":null}],\"at\":\"2027-01-01T01:18:40.286Z\"}",
+            "{\"operation\":\"CI_REVIEW\",\"head\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"FAIL\",\"chromium\":\"PASS\",\"png_retention\":\"FAIL\",\"regressions\":[290,291],\"pass\":1286,\"fail\":0,\"runs\":[{\"id\":53068095385,\"job\":164328898331,\"conclusion\":\"success\"},{\"id\":53068095400,\"job\":164328898836,\"conclusion\":\"failure\"}],\"error\":\"No files were found with the provided path: artifacts/city-offline-browser/*.png. No artifacts will be uploaded.\",\"cause\":\"PR head browser script predates released PNG capture code; main workflow requires artifacts. Coordinate non-destructive branch refresh from main, preserve PR-only fixed-step trigger and current PNG gate; graphics owns browser script.\",\"verified_at\":\"2027-01-01T01:24:06.311Z\"}",
+            "{\"at\":\"2027-01-01T02:14:57.484Z\",\"worker\":\"Physics Combat/run-11/branch-refresh\",\"operation\":\"non-force refresh from released main\",\"old_head\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"main\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"new_head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"moved\":true,\"verified\":true,\"workflow_blob\":\"2391b9b5ecaded8c803a9f81e36efe04b82e97f7\",\"test_blob\":\"e7a21f270543af3f5ce8a942b9fc59a50735db9f\",\"prior_failed_job\":164328898836,\"prior_failed_step\":\"Retain browser PNG evidence\",\"scope\":\"main tree plus unchanged physics regressions and one PR trigger; PNG gate preserved; candidate diff +36/-0 across two reserved paths\",\"recovery\":\"Tool call limit interrupted first handoff; actual PR head and both files independently verified.\"}",
+            "{\"worker\":\"engine-qa-relay-20270101T022118Z\",\"action\":\"CI_REVIEW\",\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"PASS\",\"regression\":\"PASS\",\"runs\":[{\"id\":53074430783,\"job_id\":164349304723,\"conclusion\":\"success\"},{\"id\":53074430781,\"job_id\":164349305244,\"conclusion\":\"success\"}],\"pass\":1286,\"fail\":0,\"todo\":3,\"regressions\":[290,291],\"png_artifact\":18375545509,\"verified_at\":\"2027-01-01T02:22:01.427Z\"}",
+            "{\"action\":\"READY_PR\",\"number\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283\",\"runs\":[{\"id\":53074430783,\"jobs\":[164349304723]},{\"id\":53074430781,\"jobs\":[164349305244]}],\"at\":\"2027-01-01T02:22:33.107Z\"}",
+            "{\"worker\":\"engine-qa-relay-20270101T022118Z\",\"action\":\"ENQUEUE\",\"ticket\":\"MC-V4-PHYS-006\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"runs\":[{\"id\":53074430783,\"jobs\":[164349304723]},{\"id\":53074430781,\"jobs\":[164349305244]}],\"at\":\"2027-01-01T02:22:58.424Z\"}",
+            "{\"worker\":\"sandbox-combat-run11-physics-integration\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"merge_sha\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"regular_run\":53074430783,\"offline_run\":53074430781,\"verified_at\":\"2027-01-01T02:44:12.703Z\",\"compatibility\":\"main is actual merge base; runtime and offline script blobs match; only additive PR filter and two regression tests differ\"}",
+            "{\"worker\":\"graphics-integration-run11-release-283\",\"action\":\"RELEASE_VERIFY\",\"pr\":283,\"release\":{\"sha\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53077652548,\"job\":164359723224,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53077652599,\"job\":164359722917,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2027-01-01T03:05:13.616Z\"}}"
+          ],
+          "next": "COMPLETE: archived after verified production release.",
+          "after_branch": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
+          "acceptance": "Zero-step frame does not move player; resubmitted queued tap triggers first simulated step only; held jump remains supported; exact-head regular and offline CI.",
+          "last_task": "Engine QA",
+          "branch_receipt": {
+            "branch": "automation/v4-physics-006",
+            "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
+            "head": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
+            "verification": "branch readback"
+          },
+          "last_receipt": {
+            "action": "PATCH_CI_CONFIG",
+            "path": ".github/workflows/offline-browser-acceptance.yml",
+            "commit_sha": "2c3ee91ce8d6a49754e067c23c81e7161f490a8e",
+            "content_sha": "b42ff11033c9da53959478e42385fd4f5479c685",
+            "added_lines": 1,
+            "deleted_lines": 0,
+            "verified": true,
+            "verification": "exact blob readback, PR head and one-commit compare verified; branch URL read failed HTTP 400 but alternate receipts matched",
+            "local": "NOT_RUN",
+            "runs": [
+              {
+                "id": 53068095385,
+                "name": "Meme City validation",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 53068095400,
+                "name": "Offline Solo browser acceptance",
+                "status": "in_progress",
+                "conclusion": null
+              }
+            ],
+            "at": "2027-01-01T01:18:40.286Z"
+          },
+          "previous_ci_receipt": {
+            "head": "5cca22b196aa7ccb89c5b833c75c91b6f566b52d",
+            "pr": 283,
+            "regular": "PASS",
+            "offline": "NOT_RUN",
+            "run": 51004312106,
+            "job": 157464676738,
+            "regressions": [
+              290,
+              291
+            ],
+            "pass": 1285,
+            "fail": 0,
+            "todo": 3,
+            "verified_at": "2026-12-22T09:16:43.750Z",
+            "blocker": "Offline workflow PR path filter excludes test-only change; workflow_dispatch exists but no dispatch action exposed; graphics reserves workflow path. Request graphics handoff or exact-head dispatch."
+          },
+          "ci_receipt": {
+            "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
+            "pr": 283,
+            "regular": "PASS",
+            "offline": "PASS",
+            "regression": "PASS",
+            "runs": [
+              {
+                "id": 53074430783,
+                "job_id": 164349304723,
+                "conclusion": "success"
+              },
+              {
+                "id": 53074430781,
+                "job_id": 164349305244,
+                "conclusion": "success"
+              }
+            ],
+            "pass": 1286,
+            "fail": 0,
+            "todo": 3,
+            "regressions": [
+              290,
+              291
+            ],
+            "png_artifact": 18375545509,
+            "verified_at": "2027-01-01T02:22:01.427Z"
+          },
+          "pr_receipt": {
+            "action": "READY_PR",
+            "number": 283,
+            "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
+            "draft": false,
+            "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283",
+            "runs": [
+              {
+                "id": 53074430783,
+                "jobs": [
+                  164349304723
+                ]
+              },
+              {
+                "id": 53074430781,
+                "jobs": [
+                  164349305244
+                ]
+              }
+            ],
+            "at": "2027-01-01T02:22:33.107Z"
+          },
+          "release": {
+            "sha": "1392a6236e942cee89d3fc7be285a66cbea33acc",
+            "pages": "PASS",
+            "offline": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "runs": [
+              {
+                "id": 53077652548,
+                "job": 164359723224,
+                "conclusion": "success",
+                "deploy": "success",
+                "chromium": "success"
+              },
+              {
+                "id": 53077652599,
+                "job": 164359722917,
+                "conclusion": "success",
+                "chromium": "success"
+              }
+            ],
+            "verified_at": "2027-01-01T03:05:13.616Z"
+          },
+          "merge_sha": "1392a6236e942cee89d3fc7be285a66cbea33acc"
         }
       ],
       "queue": [
@@ -1253,14 +1439,16 @@
       "checks": {
         "local": "NOT_RUN",
         "ci": "PASS",
-        "release": "NOT_RUN",
+        "release": "PASS",
         "branch": "PASS",
         "regression": "PASS",
         "ready": "PASS",
         "regular": "PASS",
         "offline": "PASS",
         "ci_config": "PASS",
-        "visual": "NOT_RUN"
+        "visual": "NOT_RUN",
+        "merge": "PASS",
+        "physicalAndroid": "NOT_RUN"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"main\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"open_prs\":[279,267,264],\"conflicts\":[],\"finding\":\"city-terrain-mode.js retains jumpQueued until framePhysics.steps>0 and clears on blur; scheduler defect not established. Regression-only target.\",\"local\":\"NOT_RUN\"}",
@@ -1276,9 +1464,10 @@
         "{\"worker\":\"engine-qa-relay-20270101T022118Z\",\"action\":\"CI_REVIEW\",\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"PASS\",\"regression\":\"PASS\",\"runs\":[{\"id\":53074430783,\"job_id\":164349304723,\"conclusion\":\"success\"},{\"id\":53074430781,\"job_id\":164349305244,\"conclusion\":\"success\"}],\"pass\":1286,\"fail\":0,\"todo\":3,\"regressions\":[290,291],\"png_artifact\":18375545509,\"verified_at\":\"2027-01-01T02:22:01.427Z\"}",
         "{\"action\":\"READY_PR\",\"number\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283\",\"runs\":[{\"id\":53074430783,\"jobs\":[164349304723]},{\"id\":53074430781,\"jobs\":[164349305244]}],\"at\":\"2027-01-01T02:22:33.107Z\"}",
         "{\"worker\":\"engine-qa-relay-20270101T022118Z\",\"action\":\"ENQUEUE\",\"ticket\":\"MC-V4-PHYS-006\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"runs\":[{\"id\":53074430783,\"jobs\":[164349304723]},{\"id\":53074430781,\"jobs\":[164349305244]}],\"at\":\"2027-01-01T02:22:58.424Z\"}",
-        "{\"worker\":\"sandbox-combat-run11-physics-integration\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"merge_sha\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"regular_run\":53074430783,\"offline_run\":53074430781,\"verified_at\":\"2027-01-01T02:44:12.703Z\",\"compatibility\":\"main is actual merge base; runtime and offline script blobs match; only additive PR filter and two regression tests differ\"}"
+        "{\"worker\":\"sandbox-combat-run11-physics-integration\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"merge_sha\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"regular_run\":53074430783,\"offline_run\":53074430781,\"verified_at\":\"2027-01-01T02:44:12.703Z\",\"compatibility\":\"main is actual merge base; runtime and offline script blobs match; only additive PR filter and two regression tests differ\"}",
+        "{\"worker\":\"graphics-integration-run11-release-283\",\"action\":\"RELEASE_VERIFY\",\"pr\":283,\"release\":{\"sha\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53077652548,\"job\":164359723224,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53077652599,\"job\":164359722917,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2027-01-01T03:05:13.616Z\"}}"
       ],
-      "next": "RELEASE_VERIFY: verify exact merge-SHA Pages and standalone offline push jobs before archival.",
+      "next": "NEXT_TICKET: reserve next nonoverlapping canonical traversal or input reliability increment; establish defect or meaningful regression before source change.",
       "after_branch": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
       "acceptance": "Zero-step frame does not move player; resubmitted queued tap triggers first simulated step only; held jump remains supported; exact-head regular and offline CI.",
       "last_task": "Engine QA",
@@ -1380,7 +1569,30 @@
           }
         ],
         "at": "2027-01-01T02:22:33.107Z"
-      }
+      },
+      "release": {
+        "sha": "1392a6236e942cee89d3fc7be285a66cbea33acc",
+        "pages": "PASS",
+        "offline": "PASS",
+        "physicalAndroid": "NOT_RUN",
+        "runs": [
+          {
+            "id": 53077652548,
+            "job": 164359723224,
+            "conclusion": "success",
+            "deploy": "success",
+            "chromium": "success"
+          },
+          {
+            "id": 53077652599,
+            "job": 164359722917,
+            "conclusion": "success",
+            "chromium": "success"
+          }
+        ],
+        "verified_at": "2027-01-01T03:05:13.616Z"
+      },
+      "merge_sha": "1392a6236e942cee89d3fc7be285a66cbea33acc"
     },
     "world": {
       "ticket": "MC-V4-WORLD-004",
@@ -3143,71 +3355,9 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "graphics-integration-run11-release-283",
-      "expires_at": "2027-01-01T03:08:09.439Z"
-    },
-    "active": {
-      "lane": "physics",
-      "ticket": "MC-V4-PHYS-006",
-      "pr": 283,
-      "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
-      "merge_sha": "1392a6236e942cee89d3fc7be285a66cbea33acc",
-      "step": "RELEASE_VERIFY"
-    },
-    "queue": [
-      {
-        "lane": "physics",
-        "ticket": "MC-V4-PHYS-006",
-        "pr": 283,
-        "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
-        "paths": [
-          "scripts/city-physics-fixed-step.test.mjs",
-          ".github/workflows/offline-browser-acceptance.yml"
-        ],
-        "checks": {
-          "local": "NOT_RUN",
-          "ci": "PASS",
-          "release": "NOT_RUN",
-          "branch": "PASS",
-          "regression": "PASS",
-          "ready": "PASS",
-          "regular": "PASS",
-          "offline": "PASS",
-          "ci_config": "PASS",
-          "visual": "NOT_RUN"
-        },
-        "ci_receipt": {
-          "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
-          "pr": 283,
-          "regular": "PASS",
-          "offline": "PASS",
-          "regression": "PASS",
-          "runs": [
-            {
-              "id": 53074430783,
-              "job_id": 164349304723,
-              "conclusion": "success"
-            },
-            {
-              "id": 53074430781,
-              "job_id": 164349305244,
-              "conclusion": "success"
-            }
-          ],
-          "pass": 1286,
-          "fail": 0,
-          "todo": 3,
-          "regressions": [
-            290,
-            291
-          ],
-          "png_artifact": 18375545509,
-          "verified_at": "2027-01-01T02:22:01.427Z"
-        },
-        "step": "MERGE"
-      }
-    ],
+    "lease": null,
+    "active": null,
+    "queue": [],
     "deferred": [
       {
         "pr": 264,
@@ -3216,26 +3366,26 @@
       }
     ],
     "release": {
-      "sha": "eaa73676f11c382d3532a2c174f2119286d92a14",
+      "sha": "1392a6236e942cee89d3fc7be285a66cbea33acc",
       "pages": "PASS",
       "offline": "PASS",
       "physicalAndroid": "NOT_RUN",
       "runs": [
         {
-          "id": 53060880675,
-          "job": 164305321623,
+          "id": 53077652548,
+          "job": 164359723224,
           "conclusion": "success",
           "deploy": "success",
           "chromium": "success"
         },
         {
-          "id": 53060880705,
-          "job": 164305321367,
+          "id": 53077652599,
+          "job": 164359722917,
           "conclusion": "success",
           "chromium": "success"
         }
       ],
-      "verified_at": "2027-01-01T00:20:40.303Z"
+      "verified_at": "2027-01-01T03:05:13.616Z"
     },
     "history": [
       {
@@ -4304,6 +4454,82 @@
           ],
           "verified_at": "2027-01-01T00:20:40.303Z"
         }
+      },
+      {
+        "lane": "physics",
+        "ticket": "MC-V4-PHYS-006",
+        "pr": 283,
+        "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
+        "paths": [
+          "scripts/city-physics-fixed-step.test.mjs",
+          ".github/workflows/offline-browser-acceptance.yml"
+        ],
+        "checks": {
+          "local": "NOT_RUN",
+          "ci": "PASS",
+          "release": "PASS",
+          "branch": "PASS",
+          "regression": "PASS",
+          "ready": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "ci_config": "PASS",
+          "visual": "NOT_RUN",
+          "merge": "PASS",
+          "physicalAndroid": "NOT_RUN"
+        },
+        "ci_receipt": {
+          "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
+          "pr": 283,
+          "regular": "PASS",
+          "offline": "PASS",
+          "regression": "PASS",
+          "runs": [
+            {
+              "id": 53074430783,
+              "job_id": 164349304723,
+              "conclusion": "success"
+            },
+            {
+              "id": 53074430781,
+              "job_id": 164349305244,
+              "conclusion": "success"
+            }
+          ],
+          "pass": 1286,
+          "fail": 0,
+          "todo": 3,
+          "regressions": [
+            290,
+            291
+          ],
+          "png_artifact": 18375545509,
+          "verified_at": "2027-01-01T02:22:01.427Z"
+        },
+        "step": "COMPLETE",
+        "merge_sha": "1392a6236e942cee89d3fc7be285a66cbea33acc",
+        "release": {
+          "sha": "1392a6236e942cee89d3fc7be285a66cbea33acc",
+          "pages": "PASS",
+          "offline": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "runs": [
+            {
+              "id": 53077652548,
+              "job": 164359723224,
+              "conclusion": "success",
+              "deploy": "success",
+              "chromium": "success"
+            },
+            {
+              "id": 53077652599,
+              "job": 164359722917,
+              "conclusion": "success",
+              "chromium": "success"
+            }
+          ],
+          "verified_at": "2027-01-01T03:05:13.616Z"
+        }
       }
     ],
     "policy_receipt": {
@@ -4321,10 +4547,10 @@
   },
   "metrics": {
     "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-    "feature_prs_merged": 16,
-    "feature_packages_accepted": 16,
+    "feature_prs_merged": 17,
+    "feature_packages_accepted": 17,
     "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota.",
-    "reconciled_at_revision": 459,
+    "reconciled_at_revision": 497,
     "reconciliation": {
       "source": "Unique archived exact merge-SHA successful Pages and offline release receipts",
       "prs": [
@@ -4343,9 +4569,10 @@
         282,
         281,
         267,
-        279
+        279,
+        283
       ],
-      "merge_sha": "eaa73676f11c382d3532a2c174f2119286d92a14"
+      "merge_sha": "1392a6236e942cee89d3fc7be285a66cbea33acc"
     },
     "last_audit_code": {
       "added_line_bytes": 22870,
