@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 512,
+  "revision": 513,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1747,9 +1747,9 @@
     "world": {
       "ticket": "MC-V4-WORLD-004",
       "goal": "Expose read-only placement availability in existing visible terrain HUD, using released controller and canonical road site.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
-      "next": "ENQUEUE: verify current exact-head CI and queue admission under dual lease.",
+      "stage": "MERGE",
+      "step": "MERGE",
+      "next": "MERGE: verify ordinary branch policy, exact-head CI, current base path/interface compatibility, and queue priority under dual lease; then squash and persist release receipt.",
       "branch": "automation/v4-world-004",
       "base": "eaa73676f11c382d3532a2c174f2119286d92a14",
       "head": "4c87602e8a6912a7311613c4dbf1e27d29fbff92",
@@ -1758,10 +1758,7 @@
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "sandbox-combat-world-enqueue-20261231T2147",
-        "expires_at": "2027-01-01T03:51:49.056Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -2321,7 +2318,8 @@
         "{\"operation\":\"PATCH_TEST\",\"worker\":\"sandbox-combat-world-assist-run11\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"commit_sha\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"content_sha\":\"f652afa4c1295cc15bb4835cb4bf4bc3c1b30bc2\",\"added_lines\":45,\"added_bytes\":3620,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
         "{\"operation\":\"OPEN_DRAFT_PR\",\"worker\":\"sandbox-combat-world-assist-draft-run11\",\"number\":284,\"head_sha\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/284\",\"ci\":\"NOT_RUN\",\"readback\":\"PASS\"}",
         "{\"operation\":\"CI_REVIEW\",\"worker\":\"living-world-ci-20261231T2033\",\"head\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"pr\":284,\"regular\":\"PASS\",\"offline\":\"PASS\",\"regression\":\"PASS\",\"cue_browser\":\"PASS\",\"runs\":[{\"id\":53072076410,\"job_id\":164341664814,\"conclusion\":\"success\"},{\"id\":53072076506,\"job_id\":164341665187,\"conclusion\":\"success\"}],\"tests\":1287,\"pass\":1284,\"fail\":0,\"todo\":3,\"named_regression\":\"PASS: rendered construction HUD four-state acceptance\",\"durable_storage\":\"PASS (assertions in exact-head browser fixture)\",\"png_artifact\":18373284282,\"verified_at\":\"2027-01-01T02:34:07.129Z\"}",
-        "{\"operation\":\"READY_PR\",\"worker\":\"sandbox-combat-world-ready-20261231T2147\",\"head\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"pr\":284,\"draft\":false,\"regular\":{\"run\":53072076410,\"job\":164341664814,\"conclusion\":\"success\"},\"offline\":{\"run\":53072076506,\"job\":164341665187,\"conclusion\":\"success\"},\"named_regression\":\"PASS: rendered construction HUD four-state acceptance\",\"coordination\":\"PASS: released controller blob a2675c1eb2408ddb76830964e99d8a8b50577fd6 matches main; read-only query at gateRoad.supplies, correct world x/z mapping, no placement action or storage writes; actual geometry separate\",\"physicalAndroid\":\"NOT_RUN\",\"at\":\"2027-01-01T03:48:26.171Z\"}"
+        "{\"operation\":\"READY_PR\",\"worker\":\"sandbox-combat-world-ready-20261231T2147\",\"head\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"pr\":284,\"draft\":false,\"regular\":{\"run\":53072076410,\"job\":164341664814,\"conclusion\":\"success\"},\"offline\":{\"run\":53072076506,\"job\":164341665187,\"conclusion\":\"success\"},\"named_regression\":\"PASS: rendered construction HUD four-state acceptance\",\"coordination\":\"PASS: released controller blob a2675c1eb2408ddb76830964e99d8a8b50577fd6 matches main; read-only query at gateRoad.supplies, correct world x/z mapping, no placement action or storage writes; actual geometry separate\",\"physicalAndroid\":\"NOT_RUN\",\"at\":\"2027-01-01T03:48:26.171Z\"}",
+        "{\"operation\":\"ENQUEUE\",\"worker\":\"sandbox-combat-world-enqueue-20261231T2147\",\"pr\":284,\"head\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"regular\":53072076410,\"offline\":53072076506,\"jobs\":[164341664814,164341665187],\"coordination\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"at\":\"2027-01-01T03:48:52.054Z\"}"
       ],
       "after_branch": "SCOPE_READ: confirm canonical placement site contract and coordinate sandbox handoff; then PATCH_SOURCE visible status only, followed by reversible browser fixtures.",
       "last_task": "Living World",
@@ -3515,12 +3513,65 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "sandbox-combat-world-enqueue-20261231T2147",
-      "expires_at": "2027-01-01T03:51:49.056Z"
-    },
+    "lease": null,
     "active": null,
-    "queue": [],
+    "queue": [
+      {
+        "lane": "world",
+        "ticket": "MC-V4-WORLD-004",
+        "pr": 284,
+        "head": "4c87602e8a6912a7311613c4dbf1e27d29fbff92",
+        "paths": [
+          "city-terrain-mode.js",
+          "scripts/city-terrain-browser-smoke.mjs"
+        ],
+        "checks": {
+          "local": "NOT_RUN",
+          "source": "PASS",
+          "regular": "PASS",
+          "offline": "PASS",
+          "cue_browser": "PASS",
+          "visual": "NOT_RUN",
+          "branch": "PASS",
+          "scope": "PASS",
+          "coordination": "PASS",
+          "ci": "PASS",
+          "ready": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "regression": "PASS",
+          "test_source": "PASS"
+        },
+        "ci_receipt": {
+          "head": "4c87602e8a6912a7311613c4dbf1e27d29fbff92",
+          "pr": 284,
+          "regular": "PASS",
+          "offline": "PASS",
+          "regression": "PASS",
+          "cue_browser": "PASS",
+          "runs": [
+            {
+              "id": 53072076410,
+              "job_id": 164341664814,
+              "conclusion": "success"
+            },
+            {
+              "id": 53072076506,
+              "job_id": 164341665187,
+              "conclusion": "success"
+            }
+          ],
+          "tests": 1287,
+          "pass": 1284,
+          "fail": 0,
+          "todo": 3,
+          "named_regression": "PASS: rendered construction HUD four-state acceptance",
+          "durable_storage": "PASS (assertions in exact-head browser fixture)",
+          "png_artifact": 18373284282,
+          "verified_at": "2027-01-01T02:34:07.129Z"
+        },
+        "step": "MERGE"
+      }
+    ],
     "deferred": [
       {
         "pr": 264,
