@@ -481,6 +481,11 @@ function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
   const craftHint=({'no-bench':'build a workbench','out-of-range':'move closer to workbench','ready':'ready to craft torch','already-crafted':'torch crafted','bench-invalidated':'workbench changed','craft-blocked':'crafting blocked','invalid-position':'position unavailable','storage-unavailable':'storage unavailable','occupied-record':'existing crafting record'})[craftReason];
   return craftHint?' · crafting: '+craftHint:'';
  }
+ function constructionHudHint(){
+  const reason=roadBuild?.placementAvailability?.(suppliesClaimed,{x:player.x,z:player.y},voxel?.gateRoad?.supplies)?.reason;
+  const hint=({'supplies-required':'collect builder supplies','out-of-range':'move closer to roadside cache','ready':'site eligible for workbench','occupied-record':'existing construction record','bench-invalidated':'workbench changed','invalid-site':'site unavailable','invalid-position':'position unavailable','storage-unavailable':'storage unavailable'})[reason];
+  return hint?' · construction: '+hint:'';
+ }
  function resize(){
   const rect=canvas.getBoundingClientRect();
   const dpr=Math.min(window.devicePixelRatio||1,2);
@@ -627,7 +632,7 @@ function cityLodgeKeeperCue(voxel,x,z,cameraY,subterranean){
       }
       const gallery=voxel.caveRoomAt?.(Math.floor(player.x),Math.floor(player.y));
       const subterranean=!!gallery&&!gallery.exposed&&cameraY+voxel.EYE_HEIGHT<voxel.surfaceAt(Math.floor(player.x),Math.floor(player.y)).height+1;
-      status.textContent=(perspective.software?'3D · compatibility · ':'3D · ')+metrics.loaded+'/'+metrics.wanted+' chunks · '+(metrics.vertices/1000).toFixed(0)+'k vertices · '+(voxel.VOXEL_METERS*100)+'cm blocks · elevation '+Math.round(cameraY*voxel.VOXEL_METERS)+'m'+(subterranean?' · CAVERN':'')+' · ~'+Math.round(1000/Math.max(1,metrics.frameAverage))+' fps'+' · '+Math.round(metrics.renderScale*100)+'% render'+' · supplies '+(suppliesClaimed?'8':'0')+'/8'+cityLodgeKeeperCue(voxel,player.x,player.y,cameraY,subterranean)+(canTalk&&performance.now()<keeperGreetingUntil?' · Keeper: Welcome, traveler.':'')+craftingHudHint();
+      status.textContent=(perspective.software?'3D · compatibility · ':'3D · ')+metrics.loaded+'/'+metrics.wanted+' chunks · '+(metrics.vertices/1000).toFixed(0)+'k vertices · '+(voxel.VOXEL_METERS*100)+'cm blocks · elevation '+Math.round(cameraY*voxel.VOXEL_METERS)+'m'+(subterranean?' · CAVERN':'')+' · ~'+Math.round(1000/Math.max(1,metrics.frameAverage))+' fps'+' · '+Math.round(metrics.renderScale*100)+'% render'+' · supplies '+(suppliesClaimed?'8':'0')+'/8'+cityLodgeKeeperCue(voxel,player.x,player.y,cameraY,subterranean)+(canTalk&&performance.now()<keeperGreetingUntil?' · Keeper: Welcome, traveler.':'')+constructionHudHint()+craftingHudHint();
       status.dataset.renderScale=String(metrics.renderScale);
       status.dataset.viewRadius=String(metrics.viewRadius);
       status.dataset.cavern=String(subterranean);
