@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 493,
+  "revision": 494,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -294,7 +294,10 @@
         "scripts/city-physics-fixed-step.test.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": null,
+      "lease": {
+        "owner": "sandbox-combat-run11-physics-integration",
+        "expires_at": "2027-01-01T02:47:06.496Z"
+      },
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -3139,7 +3142,10 @@
     }
   },
   "integration": {
-    "lease": null,
+    "lease": {
+      "owner": "sandbox-combat-run11-physics-integration",
+      "expires_at": "2027-01-01T02:47:06.496Z"
+    },
     "active": null,
     "queue": [
       {
