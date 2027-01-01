@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 518,
+  "revision": 519,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1758,10 +1758,7 @@
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "physics-combat-count-reconcile-20261231T221447",
-        "expires_at": "2027-01-01T04:18:58.705Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -2517,7 +2514,8 @@
         "{\"operation\":\"READY_PR\",\"worker\":\"sandbox-combat-world-ready-20261231T2147\",\"head\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"pr\":284,\"draft\":false,\"regular\":{\"run\":53072076410,\"job\":164341664814,\"conclusion\":\"success\"},\"offline\":{\"run\":53072076506,\"job\":164341665187,\"conclusion\":\"success\"},\"named_regression\":\"PASS: rendered construction HUD four-state acceptance\",\"coordination\":\"PASS: released controller blob a2675c1eb2408ddb76830964e99d8a8b50577fd6 matches main; read-only query at gateRoad.supplies, correct world x/z mapping, no placement action or storage writes; actual geometry separate\",\"physicalAndroid\":\"NOT_RUN\",\"at\":\"2027-01-01T03:48:26.171Z\"}",
         "{\"operation\":\"ENQUEUE\",\"worker\":\"sandbox-combat-world-enqueue-20261231T2147\",\"pr\":284,\"head\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"regular\":53072076410,\"offline\":53072076506,\"jobs\":[164341664814,164341665187],\"coordination\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"at\":\"2027-01-01T03:48:52.054Z\"}",
         "{\"operation\":\"guarded squash\",\"pr\":284,\"head\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"merge_sha\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"premerge_main\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"ci_jobs\":[164341664814,164341665187],\"interface_review\":\"No candidate filename overlap; intervening runtime change is lodge lintel material only, unchanged placement/controller interface; other changes are tests and workflow trigger.\",\"verified_at\":\"2027-01-01T04:03:20.145Z\"}",
-        "{\"operation\":\"RELEASE_VERIFY\",\"worker\":\"physics-combat-release-20261231T221447\",\"pr\":284,\"release\":{\"sha\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53085893704,\"job\":164386036331,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53085893723,\"job\":164386036454,\"conclusion\":\"success\",\"chromium\":\"success\",\"png\":\"success\"}],\"verified_at\":\"2027-01-01T04:15:33.712Z\"},\"main\":\"8952656bf301a1a90658f04013bbd84b54777a01\"}"
+        "{\"operation\":\"RELEASE_VERIFY\",\"worker\":\"physics-combat-release-20261231T221447\",\"pr\":284,\"release\":{\"sha\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53085893704,\"job\":164386036331,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53085893723,\"job\":164386036454,\"conclusion\":\"success\",\"chromium\":\"success\",\"png\":\"success\"}],\"verified_at\":\"2027-01-01T04:15:33.712Z\"},\"main\":\"8952656bf301a1a90658f04013bbd84b54777a01\"}",
+        "{\"operation\":\"RECEIPT_COUNT_RECONCILIATION\",\"worker\":\"physics-combat-count-reconcile-20261231T221447\",\"reason\":\"Include prior accepted relay ticket MC-RELAY-004 #267 rather than excluding legacy prefix\",\"prs\":19,\"tickets\":19,\"at\":\"2027-01-01T04:16:01.534Z\"}"
       ],
       "after_branch": "SCOPE_READ: confirm canonical placement site contract and coordinate sandbox handoff; then PATCH_SOURCE visible status only, followed by reversible browser fixtures.",
       "last_task": "Living World",
@@ -3758,10 +3756,7 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "physics-combat-count-reconcile-20261231T221447",
-      "expires_at": "2027-01-01T04:18:58.705Z"
-    },
+    "lease": null,
     "active": null,
     "queue": [],
     "deferred": [
@@ -5127,12 +5122,12 @@
   },
   "metrics": {
     "baseline": "revision 45; main eaaa4dfb6cff556c7e2a29184ccdda01c51155f2",
-    "feature_prs_merged": 18,
-    "feature_packages_accepted": 18,
+    "feature_prs_merged": 19,
+    "feature_packages_accepted": 19,
     "notes": "Count actual code additions/deletions and tested outcomes from GitHub diffs; never count registry writes as gameplay code. No arbitrary line quota.",
-    "reconciled_at_revision": 517,
+    "reconciled_at_revision": 519,
     "reconciliation": {
-      "source": "Unique archived exact merge-SHA successful Pages and offline release receipts",
+      "source": "Unique archived exact merge-SHA successful Pages and offline release receipts; includes inherited MC-RELAY-004 #267 from revision 509 baseline",
       "prs": [
         268,
         269,
@@ -5148,6 +5143,7 @@
         280,
         282,
         281,
+        267,
         279,
         283,
         285,
