@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 464,
+  "revision": 465,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -275,17 +275,14 @@
       "stage": "CI_REVIEW",
       "step": "CI_REVIEW",
       "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
-      "head": "5cca22b196aa7ccb89c5b833c75c91b6f566b52d",
+      "head": "2c3ee91ce8d6a49754e067c23c81e7161f490a8e",
       "branch": "automation/v4-physics-006",
       "pr": 283,
       "paths": [
         "scripts/city-physics-fixed-step.test.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "physics-combat-relay-20270101T011644Z",
-        "expires_at": "2027-01-01T01:21:00.354Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -1243,9 +1240,9 @@
         "ci": "NOT_RUN",
         "release": "NOT_RUN",
         "branch": "PASS",
-        "regression": "PASS",
+        "regression": "NOT_RUN",
         "ready": "NOT_RUN",
-        "regular": "PASS",
+        "regular": "NOT_RUN",
         "offline": "NOT_RUN"
       },
       "evidence": [
@@ -1254,9 +1251,10 @@
         "{\"commit_sha\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"content_sha\":\"e7a21f270543af3f5ce8a942b9fc59a50735db9f\",\"path\":\"scripts/city-physics-fixed-step.test.mjs\",\"local\":\"NOT_RUN\",\"added_lines\":35,\"verified\":true}",
         "{\"operation\":\"OPEN_DRAFT_PR\",\"pr\":283,\"head\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283\",\"scope\":\"+35/-0 test only\",\"offline\":\"NOT_RUN: path filter excludes test-only change\"}",
         "{\"head\":\"5cca22b196aa7ccb89c5b833c75c91b6f566b52d\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"NOT_RUN\",\"run\":51004312106,\"job\":157464676738,\"regressions\":[290,291],\"pass\":1285,\"fail\":0,\"todo\":3,\"verified_at\":\"2026-12-22T09:16:43.750Z\",\"blocker\":\"Offline workflow PR path filter excludes test-only change; workflow_dispatch exists but no dispatch action exposed; graphics reserves workflow path. Request graphics handoff or exact-head dispatch.\"}",
-        "{\"action\":\"RESERVE_CI_CONFIG\",\"path\":\".github/workflows/offline-browser-acceptance.yml\",\"open_prs\":[283,264],\"old_blob\":\"2214b38660c9396a14a1e15fae7fb340a312be34\",\"main_blob\":\"e3a82ac7df15e8bec187fa609dc0635a0c85891b\",\"reason\":\"Graphics reservation released; narrow PR-only fixed-step regression trigger, retain read-only permissions and main's independent PNG addition.\"}"
+        "{\"action\":\"RESERVE_CI_CONFIG\",\"path\":\".github/workflows/offline-browser-acceptance.yml\",\"open_prs\":[283,264],\"old_blob\":\"2214b38660c9396a14a1e15fae7fb340a312be34\",\"main_blob\":\"e3a82ac7df15e8bec187fa609dc0635a0c85891b\",\"reason\":\"Graphics reservation released; narrow PR-only fixed-step regression trigger, retain read-only permissions and main's independent PNG addition.\"}",
+        "{\"action\":\"CI_CONFIG_ATTEMPT\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL contains an invalid repository path. (Response: None)\",\"receipt\":{\"commit_sha\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"content_sha\":\"b42ff11033c9da53959478e42385fd4f5479c685\"},\"at\":\"2027-01-01T01:18:06.199Z\"}"
       ],
-      "next": "CI_REVIEW: obtain exact-head offline Solo workflow_dispatch receipt or coordinate graphics workflow path handoff; regular and both named regressions PASS.",
+      "next": "CI_REVIEW: reconcile actual workflow patch and verify exact-head required CI before readiness.",
       "after_branch": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
       "acceptance": "Zero-step frame does not move player; resubmitted queued tap triggers first simulated step only; held jump remains supported; exact-head regular and offline CI.",
       "last_task": "Physics Combat",
@@ -1274,7 +1272,7 @@
         "added_lines": 35,
         "verified": true
       },
-      "ci_receipt": {
+      "previous_ci_receipt": {
         "head": "5cca22b196aa7ccb89c5b833c75c91b6f566b52d",
         "pr": 283,
         "regular": "PASS",
