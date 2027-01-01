@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 484,
+  "revision": 485,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -287,17 +287,14 @@
       "stage": "CI_REVIEW",
       "step": "CI_REVIEW",
       "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
-      "head": "2c3ee91ce8d6a49754e067c23c81e7161f490a8e",
+      "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
       "branch": "automation/v4-physics-006",
       "pr": 283,
       "paths": [
         "scripts/city-physics-fixed-step.test.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "Physics Combat/run-11/branch-refresh",
-        "expires_at": "2027-01-01T02:17:32.775Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -1252,14 +1249,15 @@
       ],
       "checks": {
         "local": "NOT_RUN",
-        "ci": "FAIL",
+        "ci": "NOT_RUN",
         "release": "NOT_RUN",
         "branch": "PASS",
-        "regression": "PASS",
+        "regression": "NOT_RUN",
         "ready": "NOT_RUN",
-        "regular": "PASS",
-        "offline": "FAIL",
-        "ci_config": "PASS"
+        "regular": "NOT_RUN",
+        "offline": "NOT_RUN",
+        "ci_config": "PASS",
+        "visual": "NOT_RUN"
       },
       "evidence": [
         "{\"action\":\"NEXT_TICKET\",\"main\":\"3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f\",\"open_prs\":[279,267,264],\"conflicts\":[],\"finding\":\"city-terrain-mode.js retains jumpQueued until framePhysics.steps>0 and clears on blur; scheduler defect not established. Regression-only target.\",\"local\":\"NOT_RUN\"}",
@@ -1270,9 +1268,10 @@
         "{\"action\":\"RESERVE_CI_CONFIG\",\"path\":\".github/workflows/offline-browser-acceptance.yml\",\"open_prs\":[283,264],\"old_blob\":\"2214b38660c9396a14a1e15fae7fb340a312be34\",\"main_blob\":\"e3a82ac7df15e8bec187fa609dc0635a0c85891b\",\"reason\":\"Graphics reservation released; narrow PR-only fixed-step regression trigger, retain read-only permissions and main's independent PNG addition.\"}",
         "{\"action\":\"CI_CONFIG_ATTEMPT\",\"error\":\"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: HTTPError: 400: GitHub Fetch URL contains an invalid repository path. (Response: None)\",\"receipt\":{\"commit_sha\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"content_sha\":\"b42ff11033c9da53959478e42385fd4f5479c685\"},\"at\":\"2027-01-01T01:18:06.199Z\"}",
         "{\"action\":\"PATCH_CI_CONFIG\",\"path\":\".github/workflows/offline-browser-acceptance.yml\",\"commit_sha\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"content_sha\":\"b42ff11033c9da53959478e42385fd4f5479c685\",\"added_lines\":1,\"deleted_lines\":0,\"verified\":true,\"verification\":\"exact blob readback, PR head and one-commit compare verified; branch URL read failed HTTP 400 but alternate receipts matched\",\"local\":\"NOT_RUN\",\"runs\":[{\"id\":53068095385,\"name\":\"Meme City validation\",\"status\":\"in_progress\",\"conclusion\":null},{\"id\":53068095400,\"name\":\"Offline Solo browser acceptance\",\"status\":\"in_progress\",\"conclusion\":null}],\"at\":\"2027-01-01T01:18:40.286Z\"}",
-        "{\"operation\":\"CI_REVIEW\",\"head\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"FAIL\",\"chromium\":\"PASS\",\"png_retention\":\"FAIL\",\"regressions\":[290,291],\"pass\":1286,\"fail\":0,\"runs\":[{\"id\":53068095385,\"job\":164328898331,\"conclusion\":\"success\"},{\"id\":53068095400,\"job\":164328898836,\"conclusion\":\"failure\"}],\"error\":\"No files were found with the provided path: artifacts/city-offline-browser/*.png. No artifacts will be uploaded.\",\"cause\":\"PR head browser script predates released PNG capture code; main workflow requires artifacts. Coordinate non-destructive branch refresh from main, preserve PR-only fixed-step trigger and current PNG gate; graphics owns browser script.\",\"verified_at\":\"2027-01-01T01:24:06.311Z\"}"
+        "{\"operation\":\"CI_REVIEW\",\"head\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"FAIL\",\"chromium\":\"PASS\",\"png_retention\":\"FAIL\",\"regressions\":[290,291],\"pass\":1286,\"fail\":0,\"runs\":[{\"id\":53068095385,\"job\":164328898331,\"conclusion\":\"success\"},{\"id\":53068095400,\"job\":164328898836,\"conclusion\":\"failure\"}],\"error\":\"No files were found with the provided path: artifacts/city-offline-browser/*.png. No artifacts will be uploaded.\",\"cause\":\"PR head browser script predates released PNG capture code; main workflow requires artifacts. Coordinate non-destructive branch refresh from main, preserve PR-only fixed-step trigger and current PNG gate; graphics owns browser script.\",\"verified_at\":\"2027-01-01T01:24:06.311Z\"}",
+        "{\"at\":\"2027-01-01T02:14:57.484Z\",\"worker\":\"Physics Combat/run-11/branch-refresh\",\"operation\":\"non-force refresh from released main\",\"old_head\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"main\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"new_head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"moved\":true,\"verified\":true,\"workflow_blob\":\"2391b9b5ecaded8c803a9f81e36efe04b82e97f7\",\"test_blob\":\"e7a21f270543af3f5ce8a942b9fc59a50735db9f\",\"prior_failed_job\":164328898836,\"prior_failed_step\":\"Retain browser PNG evidence\",\"scope\":\"main tree plus unchanged physics regressions and one PR trigger; PNG gate preserved; candidate diff +36/-0 across two reserved paths\",\"recovery\":\"Tool call limit interrupted first handoff; actual PR head and both files independently verified.\"}"
       ],
-      "next": "CI_REVIEW: reconcile stale branch with released main PNG capture and workflow changes through a coordinated non-destructive branch refresh; preserve fixed-step PR trigger and mandatory PNG evidence; rerun exact-head regular/offline CI. Keep draft; do not weaken artifact gate or edit graphics-reserved script.",
+      "next": "CI_REVIEW: verify refreshed exact-head regular and offline jobs, named queued-jump regressions, and mandatory PNG retention; keep draft until all required checks pass.",
       "after_branch": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
       "acceptance": "Zero-step frame does not move player; resubmitted queued tap triggers first simulated step only; held jump remains supported; exact-head regular and offline CI.",
       "last_task": "Engine QA",
@@ -1325,36 +1324,7 @@
         "verified_at": "2026-12-22T09:16:43.750Z",
         "blocker": "Offline workflow PR path filter excludes test-only change; workflow_dispatch exists but no dispatch action exposed; graphics reserves workflow path. Request graphics handoff or exact-head dispatch."
       },
-      "ci_receipt": {
-        "operation": "CI_REVIEW",
-        "head": "2c3ee91ce8d6a49754e067c23c81e7161f490a8e",
-        "pr": 283,
-        "regular": "PASS",
-        "offline": "FAIL",
-        "chromium": "PASS",
-        "png_retention": "FAIL",
-        "regressions": [
-          290,
-          291
-        ],
-        "pass": 1286,
-        "fail": 0,
-        "runs": [
-          {
-            "id": 53068095385,
-            "job": 164328898331,
-            "conclusion": "success"
-          },
-          {
-            "id": 53068095400,
-            "job": 164328898836,
-            "conclusion": "failure"
-          }
-        ],
-        "error": "No files were found with the provided path: artifacts/city-offline-browser/*.png. No artifacts will be uploaded.",
-        "cause": "PR head browser script predates released PNG capture code; main workflow requires artifacts. Coordinate non-destructive branch refresh from main, preserve PR-only fixed-step trigger and current PNG gate; graphics owns browser script.",
-        "verified_at": "2027-01-01T01:24:06.311Z"
-      }
+      "ci_receipt": null
     },
     "world": {
       "ticket": "MC-V4-WORLD-004",
