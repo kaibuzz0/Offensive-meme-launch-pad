@@ -8,6 +8,10 @@
   return !!site&&Number.isSafeInteger(site.x)&&Number.isSafeInteger(site.z)&&
    Math.abs(site.x)<=999990&&Math.abs(site.z)<=999990;
  }
+ // Shared candidate coordinates; preview is not a geometry/collision guarantee.
+ function placementPosition(site){
+  return Object.freeze({x:site.x+5,z:site.z+4});
+ }
  function create(seed,storage){
   if(typeof seed!=='string'||!seed||seed.length>128)throw new TypeError('invalid seed');
   if(!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function')throw new TypeError('storage required');
@@ -97,6 +101,10 @@
     try{storage.getItem(CRAFT_KEY+seed);}catch{return status('storage-unavailable');}
     return status('ready');
    },
+   placementPreview(suppliesClaimed,position,site){
+    const status=this.placementAvailability(suppliesClaimed,position,site);
+    return Object.freeze({...status,position:status.available?placementPosition(site):null});
+   },
    canPlace(suppliesClaimed,position,site){
     return this.placementAvailability(suppliesClaimed,position,site).available;
    },
@@ -108,7 +116,7 @@
      // Preserve it for inspection but bind the new bench to a blocked craft state.
      const orphan=storage.getItem(CRAFT_KEY+seed)!==null;
      next=Object.freeze({version:VERSION,seed,kind:'workbench',
-      x:site.x+5,z:site.z+4,...(orphan?{craftBlocked:true}:{})});
+      ...placementPosition(site),...(orphan?{craftBlocked:true}:{})});
      // A second tab may have placed a bench since this controller loaded.
      // Preserve existing, corrupt, or future-version records rather than overwriting.
      if(storage.getItem(key)!==null)return false;
