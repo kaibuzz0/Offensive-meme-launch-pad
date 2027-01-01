@@ -287,23 +287,25 @@ try{
   await evaluate('localStorage.setItem('+JSON.stringify(key)+',"1");true');
  }
 
- // Separate matched lodge experiment; preserve the supply flag assertions.
- await navigate(play);
- await until(()=>evaluate('typeof CityTerrainWorld!=="undefined"&&typeof CityVoxelWorld!=="undefined"&&typeof CityVoxelPhysics!=="undefined"&&typeof CityFrontier!=="undefined"'),'lodge fixture runtime');
- const lodgePose=await evaluate(`(()=>{
+ // Separate matched lodge experiments; preserve the supply flag assertions.
+ async function lodgePoseAt(distance){
+  await navigate(play);
+  await until(()=>evaluate('typeof CityTerrainWorld!=="undefined"&&typeof CityVoxelWorld!=="undefined"&&typeof CityVoxelPhysics!=="undefined"&&typeof CityFrontier!=="undefined"'),'lodge fixture runtime');
+  return evaluate(`(()=>{
   const atlas=CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions);
   const world=CityVoxelWorld.createVoxelWorld(atlas),f=world.gateRoad.lodgeFloor;
-  const x=f.x-10,z=f.z+4.5;
+  const x=f.x-${distance},z=f.z+4.5;
   const p=CityVoxelPhysics.createController(world,{x,z}).snapshot();
   if(world.gateRoad.obstructs(x,p.y,z,world.PLAYER_HEIGHT,.27))throw Error('lodge approach obstructed');
-  const yaw=Math.PI/2,pitch=Math.atan2(f.y+10-(p.y+world.EYE_HEIGHT),10.5);
+  const yaw=Math.PI/2,pitch=Math.atan2(f.y+10-(p.y+world.EYE_HEIGHT),${distance}+.5);
   if(!Number.isFinite(pitch)||Math.abs(pitch)>1)throw Error('invalid lodge approach pitch');
   return {x,z,y:p.y,yaw,pitch,version:atlas.version};
- })()`);
+  })()`);
+ }
  const amberLintel='lodge(0,3,9,1,2,3,amber);',brownLintel='lodge(0,3,9,1,2,3,lodgeWall);';
  assert.equal(originalWorld.body.split(amberLintel).length,2,'unique lodge lintel material anchor');
- const lodgeSaved=JSON.stringify({version:lodgePose.version,seed:fixture.seed,x:lodgePose.x,y:lodgePose.z,vertical:lodgePose.y,yaw:lodgePose.yaw,pitch:lodgePose.pitch});
- async function lodgePair(label,body,expected){
+ async function lodgePair(label,body,expected,lodgePose){
+  const lodgeSaved=JSON.stringify({version:lodgePose.version,seed:fixture.seed,x:lodgePose.x,y:lodgePose.z,vertical:lodgePose.y,yaw:lodgePose.yaw,pitch:lodgePose.pitch});
   await navigate(base+'index.html');
   await cacheWorld(body);
   await evaluate('localStorage.setItem('+JSON.stringify(pickupPos)+','+JSON.stringify(lodgeSaved)+');true');
@@ -352,18 +354,27 @@ try{
    }
    return {count,bounds:[minX,minY,maxX,maxY],region:[left,top,right,bottom]};
   })()`);
-  assert.ok(receipt.count>=32,renderer+' lodge-specific amber differential: '+JSON.stringify(receipt));
   console.log(JSON.stringify({renderer,lodgeDifferential:receipt}));
+  return receipt;
  }
- try{
-  const amber=await lodgePair('amber',originalWorld.body,[1,.73,.27]);
-  const brown=await lodgePair('brown-control',originalWorld.body.replace(amberLintel,brownLintel),[.48,.31,.19]);
-  await lintelDifferential(amber.canvas,brown.canvas,'canvas');
-  await lintelDifferential(amber.webgl,brown.webgl,'webgl');
- }finally{
-  await navigate(base+'index.html');
-  await cacheWorld(originalWorld.body);
-  await evaluate('localStorage.setItem('+JSON.stringify(key)+',"1");true');
+ // Keep the released close fixture and add a separate 5 m approach (20 voxels).
+ // Both renderers must be measured before judging the cue at each distance.
+ for(const distance of [10,20]){
+  const suffix=distance===10?'':'-20vox';
+  const lodgePose=await lodgePoseAt(distance);
+  console.log(JSON.stringify({lodgeApproachVoxels:distance,pose:lodgePose}));
+  try{
+   const amber=await lodgePair('amber'+suffix,originalWorld.body,[1,.73,.27],lodgePose);
+   const brown=await lodgePair('brown-control'+suffix,originalWorld.body.replace(amberLintel,brownLintel),[.48,.31,.19],lodgePose);
+   const canvas=await lintelDifferential(amber.canvas,brown.canvas,'canvas'+suffix);
+   const webgl=await lintelDifferential(amber.webgl,brown.webgl,'webgl'+suffix);
+   assert.ok(canvas.count>=32,'canvas'+suffix+' lodge-specific amber differential: '+JSON.stringify(canvas));
+   assert.ok(webgl.count>=32,'webgl'+suffix+' lodge-specific amber differential: '+JSON.stringify(webgl));
+  }finally{
+   await navigate(base+'index.html');
+   await cacheWorld(originalWorld.body);
+   await evaluate('localStorage.setItem('+JSON.stringify(key)+',"1");true');
+  }
  }
 
  // Find a reproducible approach to a real solid gate part using the exact
