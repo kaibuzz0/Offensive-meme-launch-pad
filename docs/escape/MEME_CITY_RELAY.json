@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 526,
+  "revision": 527,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,19 +11,16 @@
     "graphics": {
       "ticket": "MC-V4-GRAPHICS-006",
       "goal": "Establish renderer-parity evidence for lodge entrance readability at a longer west approach, then use evidence to decide whether a runtime visual improvement is needed.",
-      "stage": "OPEN_DRAFT_PR",
-      "step": "OPEN_DRAFT_PR",
+      "stage": "CI_REVIEW",
+      "step": "CI_REVIEW",
       "base": "8952656bf301a1a90658f04013bbd84b54777a01",
       "branch": "automation/v4-graphics-006",
       "head": "1338a0a00881ca1cc3dd574cd2e16dee1955e719",
-      "pr": null,
+      "pr": 286,
       "paths": [
         "scripts/city-offline-browser-acceptance.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA/20270101T042432Z/graphics-006-pr",
-        "expires_at": "2027-01-01T04:31:03.398Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -75,7 +72,8 @@
         "{\"worker\":\"LivingWorld/run11/20270101T033741Z/reconcile285\",\"operation\":\"RELEASE_VERIFY\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"merge_sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"release\":{\"sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53081544464,\"job\":164372208615,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53081544387,\"job\":164372208571,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2027-01-01T03:39:03.457Z\"},\"reconciliation\":\"Count archival receipts by exact merge SHA and passed release jobs, including five legacy entries retaining RELEASE_VERIFY stage.\"}",
         "{\"operation\":\"NEXT_TICKET\",\"worker\":\"Engine QA/20270101T042432Z/graphics-006\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"previous_pr\":285,\"ticket\":\"MC-V4-GRAPHICS-006\",\"paths\":[\"scripts/city-offline-browser-acceptance.mjs\"],\"scope\":\"Existing close-range lodge lintel capture at x=f.x-10; distant readability unverified. Add matched west approach at x=f.x-20 (5 m in 0.25 m voxels), validate actual unobstructed camera pose, compare amber/brown in both renderers, preserve close captures and restore cache. Measure and report occlusion or low contrast rather than claiming visibility. No runtime material/geometry changes before baseline. Open #264 AGENTS.md only; other reservations disjoint.\",\"verified_at\":\"2027-01-01T04:25:38.162Z\"}",
         "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-graphics-006\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"verification\":\"compare_commits identical, zero ahead/behind, matching base and merge base\",\"issue43\":8273003006,\"recovered_error\":\"INVALID_ARGUMENT HTTP 400 encoded branch fetch path; independently recovered via compare_commits\",\"verified_at\":\"2027-01-01T04:26:25.379Z\"}",
-        "{\"operation\":\"PATCH_TEST\",\"worker\":\"Engine QA/20270101T042432Z/graphics-006-test\",\"path\":\"scripts/city-offline-browser-acceptance.mjs\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"content_sha\":\"44d5f02e2102ceeb5f491d0ed0b9c8da882a35e1\",\"additions\":30,\"deletions\":19,\"readback\":\"PASS\",\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"scope\":\"Preserve 10-voxel captures and add 20-voxel paired amber/brown captures and differential logging in each renderer; no runtime changes.\",\"verified_at\":\"2027-01-01T04:27:36.898Z\"}"
+        "{\"operation\":\"PATCH_TEST\",\"worker\":\"Engine QA/20270101T042432Z/graphics-006-test\",\"path\":\"scripts/city-offline-browser-acceptance.mjs\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"content_sha\":\"44d5f02e2102ceeb5f491d0ed0b9c8da882a35e1\",\"additions\":30,\"deletions\":19,\"readback\":\"PASS\",\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"scope\":\"Preserve 10-voxel captures and add 20-voxel paired amber/brown captures and differential logging in each renderer; no runtime changes.\",\"verified_at\":\"2027-01-01T04:27:36.898Z\"}",
+        "{\"operation\":\"OPEN_DRAFT_PR\",\"number\":286,\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"branch\":\"automation/v4-graphics-006\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/286\",\"recovered_error\":\"Draft readback failed using search_prs immediately after create; verified directly with fetch_pr\",\"verified_at\":\"2027-01-01T04:28:27.511Z\"}"
       ],
       "checks": {
         "scope": "PASS",
@@ -91,7 +89,7 @@
         "test_source": "PASS",
         "ready": "NOT_RUN"
       },
-      "next": "OPEN_DRAFT_PR: open one scoped graphics-006 draft for the longer lodge approach browser fixture; exact-head regular/offline CI and actual PNG inspection required, no promotion on failed distant visibility.",
+      "next": "CI_REVIEW: verify exact-head regular and offline jobs and inspect all close/far amber/brown PNGs; preserve draft if contrast, fixture, or CI fails.",
       "acceptance": "Preserve existing close-range cyan/lintel evidence, same-seed same-pose actual Canvas/WebGL amber vs brown control at 20 voxels west of lodge; validate camera position, no obstruction, identical view/control, record differential counts/bounds and actual PNGs. Never interpret absent cue as success; actual image inspection required before readiness. Preserve original pickup/build/craft/reload and restore original cache; no gameplay changes unless measured deficiency warrants separate reserved runtime patch.",
       "history": [
         {
@@ -506,6 +504,15 @@
         "visual": "NOT_RUN",
         "scope": "Preserve 10-voxel captures and add 20-voxel paired amber/brown captures and differential logging in each renderer; no runtime changes.",
         "verified_at": "2027-01-01T04:27:36.898Z"
+      },
+      "pr_receipt": {
+        "number": 286,
+        "head": "1338a0a00881ca1cc3dd574cd2e16dee1955e719",
+        "branch": "automation/v4-graphics-006",
+        "draft": true,
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/286",
+        "recovered_error": "Draft readback failed using search_prs immediately after create; verified directly with fetch_pr",
+        "verified_at": "2027-01-01T04:28:27.511Z"
       }
     },
     "physics": {
