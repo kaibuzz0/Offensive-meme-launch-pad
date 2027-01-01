@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 540,
+  "revision": 541,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -2590,21 +2590,18 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-008",
       "goal": "Expose read-only eligible workbench preview coordinates shared with actual persisted placement, enabling subsequent world geometry/action integration without changing saves or existing eligibility.",
-      "stage": "PATCH_TEST",
-      "step": "PATCH_TEST",
-      "next": "PATCH_TEST: cover frozen preview and nested coordinates, exact persisted placement offset, blocked reasons with null position, no query writes, stale controller and orphan preservation. Preserve prior tests; then OPEN_DRAFT_PR.",
+      "stage": "OPEN_DRAFT_PR",
+      "step": "OPEN_DRAFT_PR",
+      "next": "OPEN_DRAFT_PR: open one scoped draft from sandbox 008 to main; verify exact head, then CI_REVIEW regular and offline jobs and named placement preview regression.",
       "branch": "automation/v4-sandbox-008",
       "base": "8952656bf301a1a90658f04013bbd84b54777a01",
-      "head": "d9fd3d159a3c3703ed89531f01b9b1ba587642ef",
+      "head": "3f8bc82bccb3559734ead6a060cf3b4996fe25f8",
       "pr": null,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "sandbox-combat-20261231T2252-test",
-        "expires_at": "2027-01-01T04:58:13.492Z"
-      },
+      "lease": null,
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
@@ -3630,7 +3627,8 @@
         "physicalAndroid": "NOT_RUN",
         "release": "NOT_RUN",
         "source": "PASS",
-        "ready": "NOT_RUN"
+        "ready": "NOT_RUN",
+        "test_source": "PASS"
       },
       "after_branch": "PATCH_SOURCE: add frozen read-only placementPreview using existing placementAvailability and shared candidate coordinate helper; place uses same coordinate helper; preserve final storage checks and exact save format. Then PATCH_TEST.",
       "acceptance": "Preview returns same available/reason as existing eligibility, frozen candidate only when ready, exact persisted x/z and no writes; no candidate when blocked; preserve stale controller/orphan behavior and all original tests. Actual world geometry and controls require separate coordinated browser acceptance.",
@@ -3647,7 +3645,8 @@
       "evidence": [
         "{\"operation\":\"NEXT_TICKET\",\"worker\":\"sandbox-combat-20261231T2252-reserve\",\"previous\":\"MC-V4-SANDBOX-007\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"open_prs\":[287,286,264],\"paths\":[\"city-road-building.js\",\"scripts/city-road-building.test.mjs\"],\"issue_comment\":8273425419,\"source_anchor\":\"city-road-building.js: placementAvailability, place persisted x/z offsets\",\"dependency_pr\":284,\"local\":\"NOT_RUN\"}",
         "{\"operation\":\"CREATE_BRANCH\",\"worker\":\"sandbox-combat-20261231T2252-recover\",\"branch\":\"automation/v4-sandbox-008\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"verification\":\"compare identical, zero ahead/behind; recovered after branch metadata URL returned HTTP 400\"}",
-        "{\"operation\":\"PATCH_SOURCE\",\"worker\":\"sandbox-combat-20261231T2252-source\",\"path\":\"city-road-building.js\",\"commit_sha\":\"d9fd3d159a3c3703ed89531f01b9b1ba587642ef\",\"content_sha\":\"a2fc291f5bb92ac5f78bf5ce6aa3dfb990ffe667\",\"added_lines\":9,\"deleted_lines\":1,\"net_bytes\":401,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}"
+        "{\"operation\":\"PATCH_SOURCE\",\"worker\":\"sandbox-combat-20261231T2252-source\",\"path\":\"city-road-building.js\",\"commit_sha\":\"d9fd3d159a3c3703ed89531f01b9b1ba587642ef\",\"content_sha\":\"a2fc291f5bb92ac5f78bf5ce6aa3dfb990ffe667\",\"added_lines\":9,\"deleted_lines\":1,\"net_bytes\":401,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
+        "{\"operation\":\"PATCH_TEST\",\"worker\":\"sandbox-combat-20261231T2252-test\",\"path\":\"scripts/city-road-building.test.mjs\",\"commit_sha\":\"3f8bc82bccb3559734ead6a060cf3b4996fe25f8\",\"content_sha\":\"ceef5dc68d4ce67b8ad2047f8600c42953200a13\",\"added_lines\":48,\"added_bytes\":2011,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}"
       ],
       "last_task": "Sandbox Combat",
       "branch_receipt": {
@@ -3667,6 +3666,17 @@
         "added_lines": 9,
         "deleted_lines": 1,
         "net_bytes": 401,
+        "local": "NOT_RUN",
+        "readback": "PASS"
+      },
+      "test_receipt": {
+        "operation": "PATCH_TEST",
+        "worker": "sandbox-combat-20261231T2252-test",
+        "path": "scripts/city-road-building.test.mjs",
+        "commit_sha": "3f8bc82bccb3559734ead6a060cf3b4996fe25f8",
+        "content_sha": "ceef5dc68d4ce67b8ad2047f8600c42953200a13",
+        "added_lines": 48,
+        "added_bytes": 2011,
         "local": "NOT_RUN",
         "readback": "PASS"
       }
