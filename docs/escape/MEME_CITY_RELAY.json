@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 548,
+  "revision": 549,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,8 +11,8 @@
     "graphics": {
       "ticket": "MC-V4-GRAPHICS-006",
       "goal": "Establish renderer-parity evidence for lodge entrance readability at a longer west approach, then use evidence to decide whether a runtime visual improvement is needed.",
-      "stage": "READY_PR",
-      "step": "READY_PR",
+      "stage": "ENQUEUE",
+      "step": "ENQUEUE",
       "base": "8952656bf301a1a90658f04013bbd84b54777a01",
       "branch": "automation/v4-graphics-006",
       "head": "1338a0a00881ca1cc3dd574cd2e16dee1955e719",
@@ -20,10 +20,7 @@
       "paths": [
         "scripts/city-offline-browser-acceptance.mjs"
       ],
-      "lease": {
-        "owner": "Graphics Integration/20270101T045915Z/286-ready",
-        "expires_at": "2027-01-01T05:04:45.821Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -77,7 +74,8 @@
         "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-graphics-006\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"verification\":\"compare_commits identical, zero ahead/behind, matching base and merge base\",\"issue43\":8273003006,\"recovered_error\":\"INVALID_ARGUMENT HTTP 400 encoded branch fetch path; independently recovered via compare_commits\",\"verified_at\":\"2027-01-01T04:26:25.379Z\"}",
         "{\"operation\":\"PATCH_TEST\",\"worker\":\"Engine QA/20270101T042432Z/graphics-006-test\",\"path\":\"scripts/city-offline-browser-acceptance.mjs\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"content_sha\":\"44d5f02e2102ceeb5f491d0ed0b9c8da882a35e1\",\"additions\":30,\"deletions\":19,\"readback\":\"PASS\",\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"scope\":\"Preserve 10-voxel captures and add 20-voxel paired amber/brown captures and differential logging in each renderer; no runtime changes.\",\"verified_at\":\"2027-01-01T04:27:36.898Z\"}",
         "{\"operation\":\"OPEN_DRAFT_PR\",\"number\":286,\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"branch\":\"automation/v4-graphics-006\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/286\",\"recovered_error\":\"Draft readback failed using search_prs immediately after create; verified directly with fetch_pr\",\"verified_at\":\"2027-01-01T04:28:27.511Z\"}",
-        "{\"operation\":\"CI_REVIEW\",\"worker\":\"Graphics Integration/20270101T045915Z/286-review\",\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"pr\":286,\"regular\":{\"run\":53088474646,\"job\":164394280575,\"conclusion\":\"success\"},\"offline\":{\"run\":53088474665,\"job\":164394281077,\"conclusion\":\"success\"},\"artifact\":18381266400,\"artifact_sha256\":\"fb76261b64cf56b09628961e31ba32e0c07ee943cf1fe526c4a29f84bf01552b\",\"visual\":\"PASS\",\"differential\":{\"canvas10\":{\"count\":5587,\"bounds\":[370,271,520,307]},\"canvas20\":{\"count\":539,\"bounds\":[407,301,483,307]},\"webgl10\":{\"count\":8366,\"bounds\":[353,262,537,307]},\"webgl20\":{\"count\":1358,\"bounds\":[397,294,493,307]}},\"inspection\":\"Downloaded exact-head 13-PNG artifact, SHA256 matched, independently recomputed all four differential masks and bounds from eight actual 891x411 PNGs; all exactly matched logs and exceeded 32-pixel threshold. Same seed/pose per renderer/control, unobstructed fixtures, visible amber patch at 10 and 20 voxels in both renderers. WebGL darker; aimed fixture only, not natural full-route readability or physical Android. Counts are thresholded ROI, not total visible area.\",\"physicalAndroid\":\"NOT_RUN\",\"verified_at\":\"2027-01-01T05:01:08.458Z\"}"
+        "{\"operation\":\"CI_REVIEW\",\"worker\":\"Graphics Integration/20270101T045915Z/286-review\",\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"pr\":286,\"regular\":{\"run\":53088474646,\"job\":164394280575,\"conclusion\":\"success\"},\"offline\":{\"run\":53088474665,\"job\":164394281077,\"conclusion\":\"success\"},\"artifact\":18381266400,\"artifact_sha256\":\"fb76261b64cf56b09628961e31ba32e0c07ee943cf1fe526c4a29f84bf01552b\",\"visual\":\"PASS\",\"differential\":{\"canvas10\":{\"count\":5587,\"bounds\":[370,271,520,307]},\"canvas20\":{\"count\":539,\"bounds\":[407,301,483,307]},\"webgl10\":{\"count\":8366,\"bounds\":[353,262,537,307]},\"webgl20\":{\"count\":1358,\"bounds\":[397,294,493,307]}},\"inspection\":\"Downloaded exact-head 13-PNG artifact, SHA256 matched, independently recomputed all four differential masks and bounds from eight actual 891x411 PNGs; all exactly matched logs and exceeded 32-pixel threshold. Same seed/pose per renderer/control, unobstructed fixtures, visible amber patch at 10 and 20 voxels in both renderers. WebGL darker; aimed fixture only, not natural full-route readability or physical Android. Counts are thresholded ROI, not total visible area.\",\"physicalAndroid\":\"NOT_RUN\",\"verified_at\":\"2027-01-01T05:01:08.458Z\"}",
+        "{\"operation\":\"READY_PR\",\"worker\":\"Graphics Integration/20270101T045915Z/286-ready\",\"pr\":286,\"head\":\"1338a0a00881ca1cc3dd574cd2e16dee1955e719\",\"draft\":false,\"mergeable\":true,\"regular_job\":164394280575,\"offline_job\":164394281077,\"visual_artifact\":18381266400,\"verified_at\":\"2027-01-01T05:01:52.996Z\"}"
       ],
       "checks": {
         "scope": "PASS",
@@ -91,9 +89,9 @@
         "ci": "PASS",
         "release": "NOT_RUN",
         "test_source": "PASS",
-        "ready": "NOT_RUN"
+        "ready": "PASS"
       },
-      "next": "READY_PR: recheck exact-head regular and offline CI, verified close/far visual evidence, then mark PR #286 ready under lane lease.",
+      "next": "ENQUEUE: verify current CI and queue admission under dual lease.",
       "acceptance": "Preserve existing close-range cyan/lintel evidence, same-seed same-pose actual Canvas/WebGL amber vs brown control at 20 voxels west of lodge; validate camera position, no obstruction, identical view/control, record differential counts/bounds and actual PNGs. Never interpret absent cue as success; actual image inspection required before readiness. Preserve original pickup/build/craft/reload and restore original cache; no gameplay changes unless measured deficiency warrants separate reserved runtime patch.",
       "history": [
         {
@@ -577,6 +575,18 @@
         "inspection": "Downloaded exact-head 13-PNG artifact, SHA256 matched, independently recomputed all four differential masks and bounds from eight actual 891x411 PNGs; all exactly matched logs and exceeded 32-pixel threshold. Same seed/pose per renderer/control, unobstructed fixtures, visible amber patch at 10 and 20 voxels in both renderers. WebGL darker; aimed fixture only, not natural full-route readability or physical Android. Counts are thresholded ROI, not total visible area.",
         "physicalAndroid": "NOT_RUN",
         "verified_at": "2027-01-01T05:01:08.458Z"
+      },
+      "ready_receipt": {
+        "operation": "READY_PR",
+        "worker": "Graphics Integration/20270101T045915Z/286-ready",
+        "pr": 286,
+        "head": "1338a0a00881ca1cc3dd574cd2e16dee1955e719",
+        "draft": false,
+        "mergeable": true,
+        "regular_job": 164394280575,
+        "offline_job": 164394281077,
+        "visual_artifact": 18381266400,
+        "verified_at": "2027-01-01T05:01:52.996Z"
       }
     },
     "physics": {
