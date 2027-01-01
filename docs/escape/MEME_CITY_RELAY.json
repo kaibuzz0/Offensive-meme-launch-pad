@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 502,
+  "revision": 503,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,8 +11,8 @@
     "graphics": {
       "ticket": "MC-V4-GRAPHICS-005",
       "goal": "Improve starter lodge doorway recognition from the roadside approach with a shared-renderer material-only change.",
-      "stage": "ENQUEUE",
-      "step": "ENQUEUE",
+      "stage": "MERGE",
+      "step": "MERGE",
       "base": "939245f62ea3788c7d96f75bb2dfa347d395e598",
       "branch": "automation/v4-graphics-005",
       "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
@@ -22,10 +22,7 @@
         "scripts/city-voxel-world.test.mjs",
         "scripts/city-offline-browser-acceptance.mjs"
       ],
-      "lease": {
-        "owner": "Physics Combat/20270101T031132Z/enqueue-285",
-        "expires_at": "2027-01-01T03:15:42.612Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -71,7 +68,8 @@
         "{\"operation\":\"PATCH_TEST\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"path\":\"scripts/city-offline-browser-acceptance.mjs\",\"receipt\":{\"commit_sha\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"content_sha\":\"631e5064e81a7cc0b41648c2262d5dd3faade450\"},\"readback\":true,\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"error\":null,\"worker\":\"Graphics Integration/2027-01-01T02:00:13.790Z/lodge-paired-captures\",\"added_lines\":79,\"added_bytes\":4928}",
         "{\"operation\":\"OPEN_DRAFT_PR\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"pr\":285,\"verified\":true,\"error\":null,\"worker\":\"Graphics Integration/2027-01-01T02:00:51.901Z/draft\"}",
         "{\"worker\":\"graphics-integration-run11-ci-285\",\"action\":\"CI_REVIEW\",\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"pr\":285,\"regular\":{\"run\":53072892963,\"job\":164344281443,\"conclusion\":\"success\",\"pass\":1285,\"fail\":0,\"todo\":3,\"regression\":958},\"offline\":{\"run\":53072892923,\"job\":164344281532,\"conclusion\":\"success\"},\"artifact\":18373334885,\"artifact_sha256\":\"08810308f5043d0bb81f36d85302f499d9c3597f68ed8c7d3c9c026da9aa5206\",\"visual\":\"PASS\",\"canvasDifferential\":{\"count\":5587,\"bounds\":[370,271,520,307]},\"webglDifferential\":{\"count\":8366,\"bounds\":[353,262,537,307]},\"inspection\":\"Downloaded exact-head ZIP, verified SHA256, inspected four actual 891x411 PNGs. Independent recomputation exactly matches logged amber-specific counts/bounds. Within-renderer brown/amber comparison shows same lintel position and visible amber cue in both; WebGL darker under lighting. Close approach only, not full-route readability. Physical Android NOT_RUN.\",\"verified_at\":\"2027-01-01T03:06:57.820Z\"}",
-        "{\"operation\":\"READY_PR\",\"worker\":\"Physics Combat/20270101T031132Z/assist-285\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/285\",\"regular_job\":164344281443,\"offline_job\":164344281532,\"visual_artifact\":18373334885,\"verified_at\":\"2027-01-01T03:12:16.360Z\"}"
+        "{\"operation\":\"READY_PR\",\"worker\":\"Physics Combat/20270101T031132Z/assist-285\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/285\",\"regular_job\":164344281443,\"offline_job\":164344281532,\"visual_artifact\":18373334885,\"verified_at\":\"2027-01-01T03:12:16.360Z\"}",
+        "{\"operation\":\"ENQUEUE\",\"worker\":\"Physics Combat/20270101T031132Z/enqueue-285\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"regular_job\":164344281443,\"offline_job\":164344281532,\"visual_artifact\":18373334885,\"verified_at\":\"2027-01-01T03:12:45.456Z\"}"
       ],
       "checks": {
         "scope": "PASS",
@@ -89,7 +87,7 @@
         "regression": "PASS",
         "coordination": "PASS"
       },
-      "next": "ENQUEUE: recheck current exact-head CI, non-draft mergeability and queue admission under dual lease; verify current main compatibility before merge.",
+      "next": "MERGE: verify current main, actual branch origin and PR base compatibility, branch rulesets, exact-head acceptance and queue head under dual lease; squash only if all guards pass.",
       "acceptance": "Exact geometry and solid collision unchanged across seeds; lintel uses existing amber palette; other lodge walls and cyan flag unchanged; same-pose Canvas/WebGL actual before/after west approach captures using disposable offline cache control; distinguish the lintel region, no cue acceptance without image content; regular and offline exact-head CI, original pickup/build/craft/reload, physical Android NOT_RUN unless tested.",
       "history": [
         {
@@ -3413,12 +3411,79 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "Physics Combat/20270101T031132Z/enqueue-285",
-      "expires_at": "2027-01-01T03:15:42.612Z"
-    },
+    "lease": null,
     "active": null,
-    "queue": [],
+    "queue": [
+      {
+        "lane": "graphics",
+        "ticket": "MC-V4-GRAPHICS-005",
+        "pr": 285,
+        "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
+        "paths": [
+          "city-voxel-world.js",
+          "scripts/city-voxel-world.test.mjs",
+          "scripts/city-offline-browser-acceptance.mjs"
+        ],
+        "checks": {
+          "scope": "PASS",
+          "branch": "PASS",
+          "source": "PASS",
+          "local": "NOT_RUN",
+          "regular": "PASS",
+          "offline": "PASS",
+          "visual": "PASS",
+          "physicalAndroid": "NOT_RUN",
+          "ci": "PASS",
+          "ready": "PASS",
+          "merge": "NOT_RUN",
+          "release": "NOT_RUN",
+          "regression": "PASS",
+          "coordination": "PASS"
+        },
+        "ci_receipt": {
+          "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
+          "pr": 285,
+          "regular": {
+            "run": 53072892963,
+            "job": 164344281443,
+            "conclusion": "success",
+            "pass": 1285,
+            "fail": 0,
+            "todo": 3,
+            "regression": 958
+          },
+          "offline": {
+            "run": 53072892923,
+            "job": 164344281532,
+            "conclusion": "success"
+          },
+          "artifact": 18373334885,
+          "artifact_sha256": "08810308f5043d0bb81f36d85302f499d9c3597f68ed8c7d3c9c026da9aa5206",
+          "visual": "PASS",
+          "canvasDifferential": {
+            "count": 5587,
+            "bounds": [
+              370,
+              271,
+              520,
+              307
+            ]
+          },
+          "webglDifferential": {
+            "count": 8366,
+            "bounds": [
+              353,
+              262,
+              537,
+              307
+            ]
+          },
+          "inspection": "Downloaded exact-head ZIP, verified SHA256, inspected four actual 891x411 PNGs. Independent recomputation exactly matches logged amber-specific counts/bounds. Within-renderer brown/amber comparison shows same lintel position and visible amber cue in both; WebGL darker under lighting. Close approach only, not full-route readability. Physical Android NOT_RUN.",
+          "verified_at": "2027-01-01T03:06:57.820Z"
+        },
+        "step": "MERGE"
+      }
+    ],
     "deferred": [
       {
         "pr": 264,
