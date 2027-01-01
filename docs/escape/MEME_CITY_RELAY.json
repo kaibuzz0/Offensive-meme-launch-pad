@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 544,
+  "revision": 545,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -2590,21 +2590,18 @@
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-008",
       "goal": "Expose read-only eligible workbench preview coordinates shared with actual persisted placement, enabling subsequent world geometry/action integration without changing saves or existing eligibility.",
-      "stage": "OPEN_DRAFT_PR",
-      "step": "OPEN_DRAFT_PR",
-      "next": "OPEN_DRAFT_PR: open one scoped draft from sandbox 008 to main; verify exact head, then CI_REVIEW regular and offline jobs and named placement preview regression.",
+      "stage": "CI_REVIEW",
+      "step": "CI_REVIEW",
+      "next": "CI_REVIEW: verify exact-head regular and offline jobs and named placement preview regression; hold draft if missing, pending or failing.",
       "branch": "automation/v4-sandbox-008",
       "base": "8952656bf301a1a90658f04013bbd84b54777a01",
       "head": "3f8bc82bccb3559734ead6a060cf3b4996fe25f8",
-      "pr": null,
+      "pr": 288,
       "paths": [
         "city-road-building.js",
         "scripts/city-road-building.test.mjs"
       ],
-      "lease": {
-        "owner": "sandbox-combat-20261231T2252-draft-recover",
-        "expires_at": "2027-01-01T04:59:07.938Z"
-      },
+      "lease": null,
       "queue": [
         "Integrate visible craft/equipment feedback with world lane after path handoff; expand construction incrementally."
       ],
@@ -3650,7 +3647,8 @@
         "{\"operation\":\"CREATE_BRANCH\",\"worker\":\"sandbox-combat-20261231T2252-recover\",\"branch\":\"automation/v4-sandbox-008\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"verification\":\"compare identical, zero ahead/behind; recovered after branch metadata URL returned HTTP 400\"}",
         "{\"operation\":\"PATCH_SOURCE\",\"worker\":\"sandbox-combat-20261231T2252-source\",\"path\":\"city-road-building.js\",\"commit_sha\":\"d9fd3d159a3c3703ed89531f01b9b1ba587642ef\",\"content_sha\":\"a2fc291f5bb92ac5f78bf5ce6aa3dfb990ffe667\",\"added_lines\":9,\"deleted_lines\":1,\"net_bytes\":401,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
         "{\"operation\":\"PATCH_TEST\",\"worker\":\"sandbox-combat-20261231T2252-test\",\"path\":\"scripts/city-road-building.test.mjs\",\"commit_sha\":\"3f8bc82bccb3559734ead6a060cf3b4996fe25f8\",\"content_sha\":\"ceef5dc68d4ce67b8ad2047f8600c42953200a13\",\"added_lines\":48,\"added_bytes\":2011,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
-        "{\"operation\":\"OPEN_DRAFT_PR\",\"worker\":\"sandbox-combat-20261231T2252-draft\",\"number\":288,\"head_sha\":\"3f8bc82bccb3559734ead6a060cf3b4996fe25f8\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/288\",\"ci\":\"NOT_RUN\",\"recovery\":\"verify actual PR before advancing\"}"
+        "{\"operation\":\"OPEN_DRAFT_PR\",\"worker\":\"sandbox-combat-20261231T2252-draft\",\"number\":288,\"head_sha\":\"3f8bc82bccb3559734ead6a060cf3b4996fe25f8\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/288\",\"ci\":\"NOT_RUN\",\"recovery\":\"verify actual PR before advancing\"}",
+        "{\"operation\":\"OPEN_DRAFT_PR\",\"worker\":\"sandbox-combat-20261231T2252-draft-recover\",\"number\":288,\"head_sha\":\"3f8bc82bccb3559734ead6a060cf3b4996fe25f8\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/288\",\"ci\":\"NOT_RUN\",\"readback\":\"PASS\",\"recovery\":\"direct PR endpoint confirmed after initial search-index readback mismatch\"}"
       ],
       "last_task": "Sandbox Combat",
       "branch_receipt": {
@@ -3683,6 +3681,17 @@
         "added_bytes": 2011,
         "local": "NOT_RUN",
         "readback": "PASS"
+      },
+      "pr_receipt": {
+        "operation": "OPEN_DRAFT_PR",
+        "worker": "sandbox-combat-20261231T2252-draft-recover",
+        "number": 288,
+        "head_sha": "3f8bc82bccb3559734ead6a060cf3b4996fe25f8",
+        "draft": true,
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/288",
+        "ci": "NOT_RUN",
+        "readback": "PASS",
+        "recovery": "direct PR endpoint confirmed after initial search-index readback mismatch"
       }
     }
   },
