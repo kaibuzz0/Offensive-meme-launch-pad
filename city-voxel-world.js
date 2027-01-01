@@ -96,7 +96,7 @@
   // Three-voxel doorway with eight-voxel headroom on the west side.
   lodge(0,0,1,1,10,3,lodgeWall);
   lodge(0,6,1,1,10,3,lodgeWall);
-  lodge(0,3,9,1,2,3,lodgeWall);
+  lodge(0,3,9,1,2,3,amber);
   lodge(-.4,-.4,11,9.8,2,9.8,lodgeRoof);
   lodge(4,8.8,4,2,3,.25,amber,false);
   function foundation(px,pz){

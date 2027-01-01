@@ -384,3 +384,41 @@ test('roadside supply flag is cyan, non-solid and deterministic across chunk sea
   assert.ok(Math.abs(area-p.w*p.d)<1e-7);
  }
 });
+
+test('west lodge entrance lintel is amber without changing doorway clearance or chunk identity',()=>{
+ for(const seed of ['fortress-road','fortress-highlands','fortress-snow','fortress-water']){
+  const w=create(seed),again=create(seed),gate=w.gateRoad,floor=gate.lodgeFloor;
+  const at=(x,y,z)=>gate.parts.map((p,i)=>({p,i})).filter(({p})=>
+   p.x===floor.x+x&&p.y===floor.y+y&&p.z===floor.z+z);
+  const lintels=at(0,9,3);
+  assert.equal(lintels.length,1);
+  const {p,i}=lintels[0];
+  assert.deepEqual([p.w,p.h,p.d],[1,2,3]);
+  assert.equal(p.solid,true);
+  assert.deepEqual(plain(p.color),[1,.73,.27]);
+  assert.deepEqual(plain(again.gateRoad.parts[i]),plain(p));
+  for(const z of [0,6]){
+   const jamb=at(0,1,z);
+   assert.equal(jamb.length,1);
+   assert.deepEqual(plain(jamb[0].p.color),[.48,.31,.19]);
+  }
+  assert.equal(gate.obstructs(floor.x+.5,floor.y+1,floor.z+4.5,w.PLAYER_HEIGHT,.65),false,'doorway remains passable');
+  assert.equal(gate.obstructs(floor.x+.5,floor.y+9,floor.z+4.5,1,.25),true,'lintel remains solid');
+  const crate=gate.supplies,flag=gate.parts.find(q=>q.x===crate.x+1.6&&q.y===crate.y+7&&q.z===crate.z+1.1);
+  assert.deepEqual(plain(flag.color),[.20,.85,.95]);
+  let area=0;
+  for(let cx=Math.floor(p.x/16);cx<Math.ceil((p.x+p.w)/16);cx++)
+   for(let cz=Math.floor(p.z/16);cz<Math.ceil((p.z+p.d)/16);cz++){
+    const id='starter-gate:'+w.seed+':'+i;
+    const parts=w.chunkAt(cx,cz).structures.filter(q=>q.id===id);
+    assert.equal(parts.length,1);
+    const q=parts[0];
+    assert.equal(q.fragmentId,id+':'+cx+':'+cz);
+    assert.equal(q.solid,true);
+    assert.deepEqual(plain(q.color),[1,.73,.27]);
+    assert.deepEqual(plain(again.chunkAt(cx,cz).structures.filter(r=>r.id===id)),plain(parts));
+    area+=q.w*q.d;
+   }
+  assert.ok(Math.abs(area-p.w*p.d)<1e-7);
+ }
+});

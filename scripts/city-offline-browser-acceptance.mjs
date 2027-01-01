@@ -287,6 +287,85 @@ try{
   await evaluate('localStorage.setItem('+JSON.stringify(key)+',"1");true');
  }
 
+ // Separate matched lodge experiment; preserve the supply flag assertions.
+ await navigate(play);
+ await until(()=>evaluate('typeof CityTerrainWorld!=="undefined"&&typeof CityVoxelWorld!=="undefined"&&typeof CityVoxelPhysics!=="undefined"&&typeof CityFrontier!=="undefined"'),'lodge fixture runtime');
+ const lodgePose=await evaluate(`(()=>{
+  const atlas=CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions);
+  const world=CityVoxelWorld.createVoxelWorld(atlas),f=world.gateRoad.lodgeFloor;
+  const x=f.x-10,z=f.z+4.5;
+  const p=CityVoxelPhysics.createController(world,{x,z}).snapshot();
+  if(world.gateRoad.obstructs(x,p.y,z,world.PLAYER_HEIGHT,.27))throw Error('lodge approach obstructed');
+  const yaw=Math.PI/2,pitch=Math.atan2(f.y+10-(p.y+world.EYE_HEIGHT),10.5);
+  if(!Number.isFinite(pitch)||Math.abs(pitch)>1)throw Error('invalid lodge approach pitch');
+  return {x,z,y:p.y,yaw,pitch,version:atlas.version};
+ })()`);
+ const amberLintel='lodge(0,3,9,1,2,3,amber);',brownLintel='lodge(0,3,9,1,2,3,lodgeWall);';
+ assert.equal(originalWorld.body.split(amberLintel).length,2,'unique lodge lintel material anchor');
+ const lodgeSaved=JSON.stringify({version:lodgePose.version,seed:fixture.seed,x:lodgePose.x,y:lodgePose.z,vertical:lodgePose.y,yaw:lodgePose.yaw,pitch:lodgePose.pitch});
+ async function lodgePair(label,body,expected){
+  await navigate(base+'index.html');
+  await cacheWorld(body);
+  await evaluate('localStorage.setItem('+JSON.stringify(pickupPos)+','+JSON.stringify(lodgeSaved)+');true');
+  await navigate(play);
+  await until(()=>evaluate('typeof CityVoxelWorld!=="undefined"&&!!document.querySelector("#city-voxel-status")'),'lodge '+label+' bootstrap');
+  await evaluate("document.querySelector('#start-button').click();true");
+  await rendererReady('canvas');
+  const color=await evaluate(`(()=>{
+   const w=CityVoxelWorld.createVoxelWorld(CityTerrainWorld.createTerrain(${JSON.stringify(fixture.seed)},CityFrontier.regions));
+   const f=w.gateRoad.lodgeFloor;
+   return w.gateRoad.parts.filter(p=>p.x===f.x&&p.z===f.z+3&&p.y===f.y+9&&p.w===1&&p.h===2&&p.d===3&&p.solid).map(p=>p.color);
+  })()`);
+  assert.deepEqual(color,[expected],'loaded lodge '+label+' material');
+  async function checkPose(){
+   const p=await state();
+   assert.ok(Math.hypot(p.x-lodgePose.x,p.z-lodgePose.z)<.1&&Math.abs(p.elevation-lodgePose.y)<.1,'matching lodge camera position');
+   assert.ok(Math.abs(Math.atan2(Math.sin(p.lookYaw-lodgePose.yaw),Math.cos(p.lookYaw-lodgePose.yaw)))<.03&&Math.abs(p.lookPitch-lodgePose.pitch)<.03,'matching lodge camera direction');
+   assert.equal(await evaluate('localStorage.getItem('+JSON.stringify(key)+')'),'1','lodge captures preserve pickup');
+  }
+  await checkPose();
+  const canvas=await capturePng('canvas-lodge-'+label+'.png');
+  await evaluate("document.querySelector('#city-compatibility-toggle').click();true");
+  await rendererReady('webgl');
+  await checkPose();
+  const webgl=await capturePng('webgl-lodge-'+label+'.png');
+  return {canvas,webgl};
+ }
+ async function lintelDifferential(amber,brown,renderer){
+  const receipt=await evaluate(`(async()=>{
+   async function decode(data){
+    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+    const img=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+    const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);img.close();
+    return {w:c.width,h:c.height,p:ctx.getImageData(0,0,c.width,c.height).data};
+   }
+   const a=await decode(${JSON.stringify(amber)}),b=await decode(${JSON.stringify(brown)});
+   if(a.w!==b.w||a.h!==b.h)throw Error('lodge capture dimensions differ');
+   const left=Math.floor(a.w*.25),right=Math.floor(a.w*.75),top=Math.floor(a.h*.25),bottom=Math.floor(a.h*.75);
+   let count=0,minX=right,minY=bottom,maxX=-1,maxY=-1;
+   for(let y=top;y<bottom;y++)for(let x=left;x<right;x++){
+    const i=(y*a.w+x)*4;
+    if(a.p[i+3]>240&&b.p[i+3]>240&&a.p[i]-b.p[i]>20&&a.p[i+1]-b.p[i+1]>15&&a.p[i]-a.p[i+2]>30){
+     count++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+    }
+   }
+   return {count,bounds:[minX,minY,maxX,maxY],region:[left,top,right,bottom]};
+  })()`);
+  assert.ok(receipt.count>=32,renderer+' lodge-specific amber differential: '+JSON.stringify(receipt));
+  console.log(JSON.stringify({renderer,lodgeDifferential:receipt}));
+ }
+ try{
+  const amber=await lodgePair('amber',originalWorld.body,[1,.73,.27]);
+  const brown=await lodgePair('brown-control',originalWorld.body.replace(amberLintel,brownLintel),[.48,.31,.19]);
+  await lintelDifferential(amber.canvas,brown.canvas,'canvas');
+  await lintelDifferential(amber.webgl,brown.webgl,'webgl');
+ }finally{
+  await navigate(base+'index.html');
+  await cacheWorld(originalWorld.body);
+  await evaluate('localStorage.setItem('+JSON.stringify(key)+',"1");true');
+ }
+
  // Find a reproducible approach to a real solid gate part using the exact
  // world/controller used by the page. Reject fixtures stopped by steep terrain.
  // The cache restoration above leaves us on the offline notice, not the game.
