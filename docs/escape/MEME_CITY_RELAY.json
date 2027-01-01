@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 494,
+  "revision": 495,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -284,8 +284,8 @@
     "physics": {
       "ticket": "MC-V4-PHYS-006",
       "goal": "Protect caller-owned queued jump semantics with deterministic partial-frame and single-consumption regression coverage; do not introduce scheduler-owned buffering unless a defect is reproduced.",
-      "stage": "MERGE",
-      "step": "MERGE",
+      "stage": "RELEASE_VERIFY",
+      "step": "RELEASE_VERIFY",
       "base": "3aab61dd9deaf5f46e029a45ba2ad161ae93ef0f",
       "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
       "branch": "automation/v4-physics-006",
@@ -294,10 +294,7 @@
         "scripts/city-physics-fixed-step.test.mjs",
         ".github/workflows/offline-browser-acceptance.yml"
       ],
-      "lease": {
-        "owner": "sandbox-combat-run11-physics-integration",
-        "expires_at": "2027-01-01T02:47:06.496Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-PHYS-001",
@@ -1275,9 +1272,10 @@
         "{\"at\":\"2027-01-01T02:14:57.484Z\",\"worker\":\"Physics Combat/run-11/branch-refresh\",\"operation\":\"non-force refresh from released main\",\"old_head\":\"2c3ee91ce8d6a49754e067c23c81e7161f490a8e\",\"main\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"new_head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"moved\":true,\"verified\":true,\"workflow_blob\":\"2391b9b5ecaded8c803a9f81e36efe04b82e97f7\",\"test_blob\":\"e7a21f270543af3f5ce8a942b9fc59a50735db9f\",\"prior_failed_job\":164328898836,\"prior_failed_step\":\"Retain browser PNG evidence\",\"scope\":\"main tree plus unchanged physics regressions and one PR trigger; PNG gate preserved; candidate diff +36/-0 across two reserved paths\",\"recovery\":\"Tool call limit interrupted first handoff; actual PR head and both files independently verified.\"}",
         "{\"worker\":\"engine-qa-relay-20270101T022118Z\",\"action\":\"CI_REVIEW\",\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"pr\":283,\"regular\":\"PASS\",\"offline\":\"PASS\",\"regression\":\"PASS\",\"runs\":[{\"id\":53074430783,\"job_id\":164349304723,\"conclusion\":\"success\"},{\"id\":53074430781,\"job_id\":164349305244,\"conclusion\":\"success\"}],\"pass\":1286,\"fail\":0,\"todo\":3,\"regressions\":[290,291],\"png_artifact\":18375545509,\"verified_at\":\"2027-01-01T02:22:01.427Z\"}",
         "{\"action\":\"READY_PR\",\"number\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/283\",\"runs\":[{\"id\":53074430783,\"jobs\":[164349304723]},{\"id\":53074430781,\"jobs\":[164349305244]}],\"at\":\"2027-01-01T02:22:33.107Z\"}",
-        "{\"worker\":\"engine-qa-relay-20270101T022118Z\",\"action\":\"ENQUEUE\",\"ticket\":\"MC-V4-PHYS-006\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"runs\":[{\"id\":53074430783,\"jobs\":[164349304723]},{\"id\":53074430781,\"jobs\":[164349305244]}],\"at\":\"2027-01-01T02:22:58.424Z\"}"
+        "{\"worker\":\"engine-qa-relay-20270101T022118Z\",\"action\":\"ENQUEUE\",\"ticket\":\"MC-V4-PHYS-006\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"runs\":[{\"id\":53074430783,\"jobs\":[164349304723]},{\"id\":53074430781,\"jobs\":[164349305244]}],\"at\":\"2027-01-01T02:22:58.424Z\"}",
+        "{\"worker\":\"sandbox-combat-run11-physics-integration\",\"pr\":283,\"head\":\"7de66ff135fca8caf9fc2140f8ff62803b7f6f35\",\"merge_sha\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"regular_run\":53074430783,\"offline_run\":53074430781,\"verified_at\":\"2027-01-01T02:44:12.703Z\",\"compatibility\":\"main is actual merge base; runtime and offline script blobs match; only additive PR filter and two regression tests differ\"}"
       ],
-      "next": "MERGE: verify fresh main policy, exact-head jobs, intervening changes and interfaces under dual lease; merge only if all gates pass.",
+      "next": "RELEASE_VERIFY: verify exact merge-SHA Pages and standalone offline push jobs before archival.",
       "after_branch": "PATCH_TEST: add deterministic caller-owned jumpOnce partial-frame retention and single-substep consumption regression; preserve held jump behavior.",
       "acceptance": "Zero-step frame does not move player; resubmitted queued tap triggers first simulated step only; held jump remains supported; exact-head regular and offline CI.",
       "last_task": "Engine QA",
@@ -3142,11 +3140,15 @@
     }
   },
   "integration": {
-    "lease": {
-      "owner": "sandbox-combat-run11-physics-integration",
-      "expires_at": "2027-01-01T02:47:06.496Z"
+    "lease": null,
+    "active": {
+      "lane": "physics",
+      "ticket": "MC-V4-PHYS-006",
+      "pr": 283,
+      "head": "7de66ff135fca8caf9fc2140f8ff62803b7f6f35",
+      "merge_sha": "1392a6236e942cee89d3fc7be285a66cbea33acc",
+      "step": "RELEASE_VERIFY"
     },
-    "active": null,
     "queue": [
       {
         "lane": "physics",
