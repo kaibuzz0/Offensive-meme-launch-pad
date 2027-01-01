@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 522,
+  "revision": 523,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,19 +11,16 @@
     "graphics": {
       "ticket": "MC-V4-GRAPHICS-006",
       "goal": "Establish renderer-parity evidence for lodge entrance readability at a longer west approach, then use evidence to decide whether a runtime visual improvement is needed.",
-      "stage": "CREATE_BRANCH",
-      "step": "CREATE_BRANCH",
+      "stage": "PATCH_TEST",
+      "step": "PATCH_TEST",
       "base": "8952656bf301a1a90658f04013bbd84b54777a01",
       "branch": "automation/v4-graphics-006",
-      "head": null,
+      "head": "8952656bf301a1a90658f04013bbd84b54777a01",
       "pr": null,
       "paths": [
         "scripts/city-offline-browser-acceptance.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA/20270101T042432Z/graphics-006-branch",
-        "expires_at": "2027-01-01T04:29:05.684Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -73,12 +70,13 @@
         "{\"operation\":\"ENQUEUE\",\"worker\":\"Physics Combat/20270101T031132Z/enqueue-285\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"regular_job\":164344281443,\"offline_job\":164344281532,\"visual_artifact\":18373334885,\"verified_at\":\"2027-01-01T03:12:45.456Z\"}",
         "{\"operation\":\"guarded squash merge\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"merge_sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"previous_main\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"pr_base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"regular_run\":53072892963,\"offline_run\":53072892923,\"visual\":\"PASS (existing exact-head artifact receipt)\",\"compatibility\":\"two main commits; disjoint crafting HUD, physics regression and workflow trigger; no geometry/material interface changes\",\"at\":\"2027-01-01T03:21:16.369Z\"}",
         "{\"worker\":\"LivingWorld/run11/20270101T033741Z/reconcile285\",\"operation\":\"RELEASE_VERIFY\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"merge_sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"release\":{\"sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53081544464,\"job\":164372208615,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53081544387,\"job\":164372208571,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2027-01-01T03:39:03.457Z\"},\"reconciliation\":\"Count archival receipts by exact merge SHA and passed release jobs, including five legacy entries retaining RELEASE_VERIFY stage.\"}",
-        "{\"operation\":\"NEXT_TICKET\",\"worker\":\"Engine QA/20270101T042432Z/graphics-006\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"previous_pr\":285,\"ticket\":\"MC-V4-GRAPHICS-006\",\"paths\":[\"scripts/city-offline-browser-acceptance.mjs\"],\"scope\":\"Existing close-range lodge lintel capture at x=f.x-10; distant readability unverified. Add matched west approach at x=f.x-20 (5 m in 0.25 m voxels), validate actual unobstructed camera pose, compare amber/brown in both renderers, preserve close captures and restore cache. Measure and report occlusion or low contrast rather than claiming visibility. No runtime material/geometry changes before baseline. Open #264 AGENTS.md only; other reservations disjoint.\",\"verified_at\":\"2027-01-01T04:25:38.162Z\"}"
+        "{\"operation\":\"NEXT_TICKET\",\"worker\":\"Engine QA/20270101T042432Z/graphics-006\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"previous_pr\":285,\"ticket\":\"MC-V4-GRAPHICS-006\",\"paths\":[\"scripts/city-offline-browser-acceptance.mjs\"],\"scope\":\"Existing close-range lodge lintel capture at x=f.x-10; distant readability unverified. Add matched west approach at x=f.x-20 (5 m in 0.25 m voxels), validate actual unobstructed camera pose, compare amber/brown in both renderers, preserve close captures and restore cache. Measure and report occlusion or low contrast rather than claiming visibility. No runtime material/geometry changes before baseline. Open #264 AGENTS.md only; other reservations disjoint.\",\"verified_at\":\"2027-01-01T04:25:38.162Z\"}",
+        "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-graphics-006\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"head\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"verification\":\"compare_commits identical, zero ahead/behind, matching base and merge base\",\"issue43\":8273003006,\"recovered_error\":\"INVALID_ARGUMENT HTTP 400 encoded branch fetch path; independently recovered via compare_commits\",\"verified_at\":\"2027-01-01T04:26:25.379Z\"}"
       ],
       "checks": {
         "scope": "PASS",
         "coordination": "PASS",
-        "branch": "NOT_RUN",
+        "branch": "PASS",
         "local": "NOT_RUN",
         "regular": "NOT_RUN",
         "offline": "NOT_RUN",
@@ -87,7 +85,7 @@
         "ci": "NOT_RUN",
         "release": "NOT_RUN"
       },
-      "next": "CREATE_BRANCH: create reserved graphics-006 branch from freshly verified main; no duplicate branch or PR.",
+      "next": "PATCH_TEST: parameterize existing lodge camera fixture and capture labels to preserve 10-voxel approach and add matched 20-voxel west approach baseline; maintain original assertions/cache restoration. Report actual differential and visible cue separately; CI and visual NOT_RUN until verified.",
       "acceptance": "Preserve existing close-range cyan/lintel evidence, same-seed same-pose actual Canvas/WebGL amber vs brown control at 20 voxels west of lodge; validate camera position, no obstruction, identical view/control, record differential counts/bounds and actual PNGs. Never interpret absent cue as success; actual image inspection required before readiness. Preserve original pickup/build/craft/reload and restore original cache; no gameplay changes unless measured deficiency warrants separate reserved runtime patch.",
       "history": [
         {
@@ -477,6 +475,16 @@
             "verified_at": "2027-01-01T03:12:16.360Z"
           }
         }
+      },
+      "branch_receipt": {
+        "operation": "CREATE_BRANCH",
+        "branch": "automation/v4-graphics-006",
+        "base": "8952656bf301a1a90658f04013bbd84b54777a01",
+        "head": "8952656bf301a1a90658f04013bbd84b54777a01",
+        "verification": "compare_commits identical, zero ahead/behind, matching base and merge base",
+        "issue43": 8273003006,
+        "recovered_error": "INVALID_ARGUMENT HTTP 400 encoded branch fetch path; independently recovered via compare_commits",
+        "verified_at": "2027-01-01T04:26:25.379Z"
       }
     },
     "physics": {
