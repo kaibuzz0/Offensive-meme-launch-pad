@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 460,
+  "revision": 461,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1288,23 +1288,20 @@
       }
     },
     "world": {
-      "ticket": "MC-V4-WORLD-003",
-      "goal": "Expose read-only crafting availability in existing terrain HUD using sandbox controller, with no changes to saves or rewards.",
-      "stage": "NEXT_TICKET",
-      "step": "NEXT_TICKET",
-      "next": "NEXT_TICKET: coordinate player-visible placement feedback using released sandbox placementAvailability; inspect existing HUD and browser route, agree nonoverlapping ownership with sandbox before reserving paths.",
-      "branch": "automation/v4-world-003",
-      "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
-      "head": "d30ba9eebfc675316f22412308b9026987f21ecb",
-      "pr": 279,
+      "ticket": "MC-V4-WORLD-004",
+      "goal": "Expose read-only placement availability in existing visible terrain HUD, using released controller and canonical road site.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "next": "CREATE_BRANCH: create automation/v4-world-004 from fresh verified main; retain disjoint reservations.",
+      "branch": "automation/v4-world-004",
+      "base": null,
+      "head": null,
+      "pr": null,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "living-world-relay-run11",
-        "expires_at": "2027-01-01T00:43:20.372Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -1824,137 +1821,35 @@
         "NEXT_TICKET"
       ],
       "checks": {
-        "source": "PASS",
-        "regular": "PASS",
-        "offline": "PASS",
-        "cue_browser": "PASS",
-        "branch": "PASS",
-        "scope": "PASS",
-        "ready": "PASS",
         "local": "NOT_RUN",
-        "ci": "PASS",
-        "visual": "NOT_RUN",
-        "merge": "PASS",
-        "release": "PASS"
+        "source": "NOT_RUN",
+        "regular": "NOT_RUN",
+        "offline": "NOT_RUN",
+        "cue_browser": "NOT_RUN",
+        "visual": "NOT_RUN"
       },
       "dependency": {
-        "pr": 276,
-        "ticket": "MC-V4-SANDBOX-004",
-        "required": "verified release before branch creation"
+        "pr": 282,
+        "ticket": "MC-V4-SANDBOX-007",
+        "merge_sha": "5b93d9b89b90723d4ddce9104b65e6f1c5e8afdc",
+        "required": "verified release",
+        "status": "PASS"
       },
-      "acceptance": "Existing terrain HUD displays controller availability reasons without mutating storage, rewards or interaction priority; browser exercises unavailable, available and crafted states, keyboard/mobile and offline route.",
-      "after_branch": "SCOPE_READ: inspect released craftAvailability contract and terrain HUD lines 476–477; reserve regression path if needed and identify exact anchors.",
-      "evidence": [
-        "{\"main\":\"90eeb06c1d66d7d1a7ad5e26247d66425b8fdb2a\",\"open_prs_checked\":[276,267,264],\"paths\":[\"city-terrain-mode.js\",\"scripts/city-terrain-browser-smoke.mjs\"],\"dependency\":276,\"source_anchor\":\"city-terrain-mode.js lines 476–477\",\"local\":\"NOT_RUN\"}",
-        "{\"branch\":\"automation/v4-world-003\",\"base\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"head\":\"1a578723a8943fc7baadbfe0dbb836c2053e336a\",\"verification\":\"compare main identical, zero ahead/behind\"}",
-        "{\"scope\":{\"source\":\"city-terrain-mode.js\",\"location\":\"updateHud lines 476–477; periodic refresh line 645\",\"behavior\":\"Append human-readable craftAvailability({x:player.x,z:player.y}).reason to existing save-state HUD, preserving existing built/crafted labels and all actions. Map nine controller reasons; optional controller fallback. No storage writes added.\",\"test\":\"scripts/city-terrain-browser-smoke.mjs: assert no-bench, out-of-range, ready and already-crafted HUD states through existing route, keyboard/mobile and offline; preserve durable storage assertions.\"},\"source_blob\":\"ed25c6d0d1539e1a6da6b294a732afb51373b47a\",\"controller_blob\":\"e3ddb796c54ac2548a096d9a5b9ca492fe7a2b56\",\"open_prs_checked\":[277,267,264],\"local\":\"NOT_RUN\"}",
-        "{\"commit_sha\":\"c2a98909c9c78cff5996c09e3d749826044aa2c8\",\"content_sha\":\"fc503ada407bdf1cfa21af4c2d7b10f742fd03a5\",\"path\":\"city-terrain-mode.js\",\"added_lines\":3,\"added_bytes\":537,\"verified\":true,\"local\":\"NOT_RUN\"}",
-        "{\"action\":\"PATCH_TEST\",\"commit_sha\":\"b3c2e047323e9047adb76e69b3f29e7b2aaf9839\",\"content_sha\":\"17728c10ffcdf97b0ff4cf443eea3352cf8ba453\",\"readback\":\"PASS\",\"local\":\"NOT_RUN\",\"added_lines\":36}",
-        "{\"operation\":\"recover existing draft\",\"pr\":279,\"head\":\"b3c2e047323e9047adb76e69b3f29e7b2aaf9839\",\"source\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/279\"}",
-        "{\"repair\":\"save-state is inside terrain-hidden under-game; use shared first-person status instead\",\"receipts\":[],\"error\":\"Error: lease guard\",\"local\":\"NOT_RUN\"}",
-        "{\"repair\":\"city-terrain-mode.js\",\"commit_sha\":\"e1c017a735d8d509f55c8bd7e903b310633bab1b\",\"content_sha\":\"9521f146638f50f25d089f3450cdd51262351678\",\"local\":\"NOT_RUN\"}",
-        "{\"operation\":\"PATCH_TEST\",\"commit\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"blob\":\"745ad5f3425023ebc738a2e0f17ff33587906225\",\"change\":\"craft HUD selector only\",\"local\":\"NOT_RUN\"}",
-        "{\"head\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"regular\":\"PASS\",\"offline\":\"PASS\",\"runs\":[{\"id\":50487307520,\"job\":155782045551,\"conclusion\":\"success\"},{\"id\":50487307453,\"job\":155782045764,\"conclusion\":\"success\"}],\"verified\":\"2026-12-19T12:29:11.2186592Z PASS: rendered crafting HUD four-state acceptance\"}",
-        "{\"pr\":279,\"head\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"draft\":false,\"verified_at\":\"2026-12-19T16:41:07.383Z\"}",
-        "{\"operation\":\"ENQUEUE\",\"pr\":279,\"head\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"jobs\":[155782045551,155782045764],\"conclusion\":\"success\",\"draft\":false,\"mergeable\":true}",
-        "{\"operation\":\"MERGE\",\"worker\":\"physics-combat-world-integration-run11\",\"pr\":279,\"head\":\"d30ba9eebfc675316f22412308b9026987f21ecb\",\"merge_sha\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"verified_at\":\"2027-01-01T00:16:22.946Z\",\"premerge_main\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"regular_job\":155782045551,\"offline_job\":155782045764,\"interface_review\":\"craftAvailability contract unchanged; candidate and intervening paths disjoint; placement change preserves craft contract\",\"pr_url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/279\"}",
-        "{\"operation\":\"RELEASE_VERIFY\",\"worker\":\"engine-qa-relay-v47-run11\",\"pr\":279,\"release\":{\"sha\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53060880675,\"job\":164305321623,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53060880705,\"job\":164305321367,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2027-01-01T00:20:40.303Z\"},\"main\":\"eaa73676f11c382d3532a2c174f2119286d92a14\"}"
-      ],
-      "last_task": "Living World",
-      "branch_receipt": {
-        "branch": "automation/v4-world-003",
-        "base": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
-        "head": "1a578723a8943fc7baadbfe0dbb836c2053e336a",
-        "verification": "compare main identical, zero ahead/behind"
-      },
+      "acceptance": "Existing first-person HUD distinguishes missing supplies, out of range, requirements met and occupied/invalid records without writes. Browser fixtures assert visible text and unchanged durable storage; preserve crafting and original traversal; no claim of playable placement until controls and geometry are integrated.",
       "scope": {
         "source": "city-terrain-mode.js",
-        "location": "updateHud lines 476–477; periodic refresh line 645",
-        "behavior": "Append human-readable craftAvailability({x:player.x,z:player.y}).reason to existing save-state HUD, preserving existing built/crafted labels and all actions. Map nine controller reasons; optional controller fallback. No storage writes added.",
-        "test": "scripts/city-terrain-browser-smoke.mjs: assert no-bench, out-of-range, ready and already-crafted HUD states through existing route, keyboard/mobile and offline; preserve durable storage assertions."
+        "location": "craftingHudHint at lines 479–483 and visible first-person status at line 630",
+        "controller": "city-road-building.js lines 85–101",
+        "test": "scripts/city-terrain-browser-smoke.mjs",
+        "test_anchor": "after existing reversible crafting HUD fixture, before forced Canvas fallback (line 339)",
+        "handoff": "World owns terrain HUD and browser smoke; sandbox retains controller and controller tests; no shared-path edits. Sandbox worker acknowledgement not yet received.",
+        "constraint": "Verify canonical site argument before source patch; actual placement controls/geometry remain separate. No storage writes or reward/interaction changes."
       },
-      "source_receipt": {
-        "commit_sha": "c2a98909c9c78cff5996c09e3d749826044aa2c8",
-        "content_sha": "fc503ada407bdf1cfa21af4c2d7b10f742fd03a5",
-        "path": "city-terrain-mode.js",
-        "added_lines": 3,
-        "added_bytes": 537,
-        "verified": true,
-        "local": "NOT_RUN"
-      },
-      "ci_receipt": {
-        "head": "d30ba9eebfc675316f22412308b9026987f21ecb",
-        "regular": "PASS",
-        "offline": "PASS",
-        "runs": [
-          {
-            "id": 50487307520,
-            "job": 155782045551,
-            "conclusion": "success"
-          },
-          {
-            "id": 50487307453,
-            "job": 155782045764,
-            "conclusion": "success"
-          }
-        ],
-        "verified": "2026-12-19T12:29:11.2186592Z PASS: rendered crafting HUD four-state acceptance"
-      },
-      "source_repair_receipt": {
-        "commit_sha": "e1c017a735d8d509f55c8bd7e903b310633bab1b",
-        "content_sha": "9521f146638f50f25d089f3450cdd51262351678"
-      },
-      "ready_receipt": {
-        "pr": 279,
-        "head": "d30ba9eebfc675316f22412308b9026987f21ecb",
-        "draft": false,
-        "verified_at": "2026-12-19T16:41:07.383Z"
-      },
-      "merge_sha": "eaa73676f11c382d3532a2c174f2119286d92a14",
-      "release": {
-        "sha": "eaa73676f11c382d3532a2c174f2119286d92a14",
-        "pages": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "runs": [
-          {
-            "id": 53060880675,
-            "job": 164305321623,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
-          },
-          {
-            "id": 53060880705,
-            "job": 164305321367,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ],
-        "verified_at": "2027-01-01T00:20:40.303Z"
-      },
-      "release_receipt": {
-        "sha": "eaa73676f11c382d3532a2c174f2119286d92a14",
-        "pages": "PASS",
-        "offline": "PASS",
-        "physicalAndroid": "NOT_RUN",
-        "runs": [
-          {
-            "id": 53060880675,
-            "job": 164305321623,
-            "conclusion": "success",
-            "deploy": "success",
-            "chromium": "success"
-          },
-          {
-            "id": 53060880705,
-            "job": 164305321367,
-            "conclusion": "success",
-            "chromium": "success"
-          }
-        ],
-        "verified_at": "2027-01-01T00:20:40.303Z"
-      }
+      "evidence": [
+        "{\"operation\":\"NEXT_TICKET\",\"previous\":\"MC-V4-WORLD-003\",\"worker\":\"living-world-relay-run11\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"open_prs\":[283,264],\"checked_paths\":[[\"scripts/city-physics-fixed-step.test.mjs\"],[\"AGENTS.md\"]],\"scope\":{\"source\":\"city-terrain-mode.js\",\"location\":\"craftingHudHint at lines 479–483 and visible first-person status at line 630\",\"controller\":\"city-road-building.js lines 85–101\",\"test\":\"scripts/city-terrain-browser-smoke.mjs\",\"test_anchor\":\"after existing reversible crafting HUD fixture, before forced Canvas fallback (line 339)\",\"handoff\":\"World owns terrain HUD and browser smoke; sandbox retains controller and controller tests; no shared-path edits. Sandbox worker acknowledgement not yet received.\",\"constraint\":\"Verify canonical site argument before source patch; actual placement controls/geometry remain separate. No storage writes or reward/interaction changes.\"},\"dependency_pr\":282,\"branch_absent\":true}"
+      ],
+      "after_branch": "SCOPE_READ: confirm canonical placement site contract and coordinate sandbox handoff; then PATCH_SOURCE visible status only, followed by reversible browser fixtures.",
+      "last_task": "Living World"
     },
     "sandbox": {
       "ticket": "MC-V4-SANDBOX-007",
