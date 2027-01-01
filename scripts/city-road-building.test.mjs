@@ -414,3 +414,51 @@ test('placement availability reports frozen read-only reasons and agrees with ca
  assert.equal(records.get(craft),'future-marker');
  assert.equal(writes,1);
 });
+
+test('placement preview coordinates match persisted workbench without query writes',()=>{
+ const a=api(),seed='placement-preview',key=a.KEY+seed,craft=a.CRAFT_KEY+seed;
+ const records=new Map([[craft,'future-marker']]);let writes=0,denied=null;
+ const b=a.create(seed,{
+  getItem(k){if(k===denied)throw Error('read denied');return records.get(k)??null;},
+  setItem(k,v){writes++;records.set(k,v);}
+ });
+ function check(s,p,siteArg,reason){
+  const before=writes,preview=b.placementPreview(s,p,siteArg);
+  const status=b.placementAvailability(s,p,siteArg);
+  assert.equal(preview.reason,reason);
+  assert.equal(preview.available,status.available);
+  assert.equal(preview.reason,status.reason);
+  assert.equal(Object.isFrozen(preview),true);
+  if(reason==='ready'){
+   assert.equal(Object.isFrozen(preview.position),true);
+   assert.equal(preview.position.x,siteArg.x+5);
+   assert.equal(preview.position.z,siteArg.z+4);
+  }else assert.equal(preview.position,null);
+  assert.equal(writes,before);
+  return preview;
+ }
+ check(false,player,site,'supplies-required');
+ check(true,player,null,'invalid-site');
+ check(true,{x:NaN,z:20},site,'invalid-position');
+ check(true,{x:20,z:20},site,'out-of-range');
+ for(const k of [key,craft]){
+  denied=k;check(true,player,site,'storage-unavailable');
+ }
+ denied=null;
+ records.set(key,'{invalid');check(true,player,site,'occupied-record');
+ records.delete(key);
+ const negativeSite={x:-40,z:-80};
+ check(true,negativeSite,negativeSite,'ready');
+ const preview=check(true,player,site,'ready');
+ assert.equal(writes,0);
+ assert.equal(b.place(true,player,site),true);
+ const saved=JSON.parse(records.get(key));
+ assert.equal(saved.x,preview.position.x);
+ assert.equal(saved.z,preview.position.z);
+ assert.equal(saved.craftBlocked,true);
+ assert.equal(records.get(craft),'future-marker');
+ check(true,player,site,'occupied-record');
+ records.delete(key);check(true,player,site,'bench-invalidated');
+ assert.equal(b.place(true,player,site),false);
+ assert.equal(writes,1);
+});
