@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 520,
+  "revision": 521,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -9,23 +9,18 @@
   "base": "8952656bf301a1a90658f04013bbd84b54777a01",
   "lanes": {
     "graphics": {
-      "ticket": "MC-V4-GRAPHICS-005",
-      "goal": "Improve starter lodge doorway recognition from the roadside approach with a shared-renderer material-only change.",
-      "stage": "NEXT_TICKET",
-      "step": "NEXT_TICKET",
-      "base": "939245f62ea3788c7d96f75bb2dfa347d395e598",
-      "branch": "automation/v4-graphics-005",
-      "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
-      "pr": 285,
+      "ticket": "MC-V4-GRAPHICS-006",
+      "goal": "Establish renderer-parity evidence for lodge entrance readability at a longer west approach, then use evidence to decide whether a runtime visual improvement is needed.",
+      "stage": "CREATE_BRANCH",
+      "step": "CREATE_BRANCH",
+      "base": "8952656bf301a1a90658f04013bbd84b54777a01",
+      "branch": "automation/v4-graphics-006",
+      "head": null,
+      "pr": null,
       "paths": [
-        "city-voxel-world.js",
-        "scripts/city-voxel-world.test.mjs",
         "scripts/city-offline-browser-acceptance.mjs"
       ],
-      "lease": {
-        "owner": "Engine QA/20270101T042432Z/graphics-006",
-        "expires_at": "2027-01-01T04:28:35.273Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -74,26 +69,23 @@
         "{\"operation\":\"READY_PR\",\"worker\":\"Physics Combat/20270101T031132Z/assist-285\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"draft\":false,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/285\",\"regular_job\":164344281443,\"offline_job\":164344281532,\"visual_artifact\":18373334885,\"verified_at\":\"2027-01-01T03:12:16.360Z\"}",
         "{\"operation\":\"ENQUEUE\",\"worker\":\"Physics Combat/20270101T031132Z/enqueue-285\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"regular_job\":164344281443,\"offline_job\":164344281532,\"visual_artifact\":18373334885,\"verified_at\":\"2027-01-01T03:12:45.456Z\"}",
         "{\"operation\":\"guarded squash merge\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"merge_sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"previous_main\":\"1392a6236e942cee89d3fc7be285a66cbea33acc\",\"pr_base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"regular_run\":53072892963,\"offline_run\":53072892923,\"visual\":\"PASS (existing exact-head artifact receipt)\",\"compatibility\":\"two main commits; disjoint crafting HUD, physics regression and workflow trigger; no geometry/material interface changes\",\"at\":\"2027-01-01T03:21:16.369Z\"}",
-        "{\"worker\":\"LivingWorld/run11/20270101T033741Z/reconcile285\",\"operation\":\"RELEASE_VERIFY\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"merge_sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"release\":{\"sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53081544464,\"job\":164372208615,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53081544387,\"job\":164372208571,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2027-01-01T03:39:03.457Z\"},\"reconciliation\":\"Count archival receipts by exact merge SHA and passed release jobs, including five legacy entries retaining RELEASE_VERIFY stage.\"}"
+        "{\"worker\":\"LivingWorld/run11/20270101T033741Z/reconcile285\",\"operation\":\"RELEASE_VERIFY\",\"pr\":285,\"head\":\"c3891221dac05eddab99f5ccf6014c068e9f435d\",\"merge_sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"release\":{\"sha\":\"62119e123c08b20cc6cf92c7acb434005713ce9f\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53081544464,\"job\":164372208615,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53081544387,\"job\":164372208571,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2027-01-01T03:39:03.457Z\"},\"reconciliation\":\"Count archival receipts by exact merge SHA and passed release jobs, including five legacy entries retaining RELEASE_VERIFY stage.\"}",
+        "{\"operation\":\"NEXT_TICKET\",\"worker\":\"Engine QA/20270101T042432Z/graphics-006\",\"base\":\"8952656bf301a1a90658f04013bbd84b54777a01\",\"previous_pr\":285,\"ticket\":\"MC-V4-GRAPHICS-006\",\"paths\":[\"scripts/city-offline-browser-acceptance.mjs\"],\"scope\":\"Existing close-range lodge lintel capture at x=f.x-10; distant readability unverified. Add matched west approach at x=f.x-20 (5 m in 0.25 m voxels), validate actual unobstructed camera pose, compare amber/brown in both renderers, preserve close captures and restore cache. Measure and report occlusion or low contrast rather than claiming visibility. No runtime material/geometry changes before baseline. Open #264 AGENTS.md only; other reservations disjoint.\",\"verified_at\":\"2027-01-01T04:25:38.162Z\"}"
       ],
       "checks": {
         "scope": "PASS",
-        "branch": "PASS",
-        "source": "PASS",
+        "coordination": "PASS",
+        "branch": "NOT_RUN",
         "local": "NOT_RUN",
-        "regular": "PASS",
-        "offline": "PASS",
-        "visual": "PASS",
+        "regular": "NOT_RUN",
+        "offline": "NOT_RUN",
+        "visual": "NOT_RUN",
         "physicalAndroid": "NOT_RUN",
-        "ci": "PASS",
-        "ready": "PASS",
-        "merge": "PASS",
-        "release": "PASS",
-        "regression": "PASS",
-        "coordination": "PASS"
+        "ci": "NOT_RUN",
+        "release": "NOT_RUN"
       },
-      "next": "NEXT_TICKET: reserve next meaningful nonoverlapping canonical route graphics increment; establish visual baseline and acceptance before source changes.",
-      "acceptance": "Exact geometry and solid collision unchanged across seeds; lintel uses existing amber palette; other lodge walls and cyan flag unchanged; same-pose Canvas/WebGL actual before/after west approach captures using disposable offline cache control; distinguish the lintel region, no cue acceptance without image content; regular and offline exact-head CI, original pickup/build/craft/reload, physical Android NOT_RUN unless tested.",
+      "next": "CREATE_BRANCH: create reserved graphics-006 branch from freshly verified main; no duplicate branch or PR.",
+      "acceptance": "Preserve existing close-range cyan/lintel evidence, same-seed same-pose actual Canvas/WebGL amber vs brown control at 20 voxels west of lodge; validate camera position, no obstruction, identical view/control, record differential counts/bounds and actual PNGs. Never interpret absent cue as success; actual image inspection required before readiness. Preserve original pickup/build/craft/reload and restore original cache; no gameplay changes unless measured deficiency warrants separate reserved runtime patch.",
       "history": [
         {
           "lane": "graphics",
@@ -257,7 +249,7 @@
         }
       ],
       "queue": [],
-      "after_branch": "PATCH_SOURCE: change only existing west lodge doorway lintel material in city-voxel-world.js from lodgeWall to amber at lodge(0,3,9,1,2,3,lodgeWall); preserve dimensions, solid flag, IDs, original sign and supply flag. Then PATCH_TEST.",
+      "after_branch": "PATCH_TEST: parameterize existing lodge camera fixture and capture labels to preserve 10-voxel approach and add matched 20-voxel west approach baseline; maintain original assertions/cache restoration. Report actual differential and visible cue separately; CI and visual NOT_RUN until verified.",
       "microsteps": [
         "CREATE_BRANCH",
         "SCOPE_READ",
@@ -272,7 +264,7 @@
         "RELEASE_VERIFY",
         "NEXT_TICKET"
       ],
-      "last_task": "Graphics Integration",
+      "last_task": "Engine QA/20270101T042432Z/graphics-006",
       "ticket_archive": {
         "MC-RELAY-004": {
           "ticket": "MC-RELAY-004",
@@ -355,83 +347,133 @@
             "draft": false,
             "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/267"
           }
+        },
+        "MC-V4-GRAPHICS-005": {
+          "ticket": "MC-V4-GRAPHICS-005",
+          "goal": "Improve starter lodge doorway recognition from the roadside approach with a shared-renderer material-only change.",
+          "stage": "NEXT_TICKET",
+          "step": "NEXT_TICKET",
+          "base": "939245f62ea3788c7d96f75bb2dfa347d395e598",
+          "branch": "automation/v4-graphics-005",
+          "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
+          "pr": 285,
+          "paths": [
+            "city-voxel-world.js",
+            "scripts/city-voxel-world.test.mjs",
+            "scripts/city-offline-browser-acceptance.mjs"
+          ],
+          "checks": {
+            "scope": "PASS",
+            "branch": "PASS",
+            "source": "PASS",
+            "local": "NOT_RUN",
+            "regular": "PASS",
+            "offline": "PASS",
+            "visual": "PASS",
+            "physicalAndroid": "NOT_RUN",
+            "ci": "PASS",
+            "ready": "PASS",
+            "merge": "PASS",
+            "release": "PASS",
+            "regression": "PASS",
+            "coordination": "PASS"
+          },
+          "next": "NEXT_TICKET: reserve next meaningful nonoverlapping canonical route graphics increment; establish visual baseline and acceptance before source changes.",
+          "acceptance": "Exact geometry and solid collision unchanged across seeds; lintel uses existing amber palette; other lodge walls and cyan flag unchanged; same-pose Canvas/WebGL actual before/after west approach captures using disposable offline cache control; distinguish the lintel region, no cue acceptance without image content; regular and offline exact-head CI, original pickup/build/craft/reload, physical Android NOT_RUN unless tested.",
+          "queue": [],
+          "after_branch": "PATCH_SOURCE: change only existing west lodge doorway lintel material in city-voxel-world.js from lodgeWall to amber at lodge(0,3,9,1,2,3,lodgeWall); preserve dimensions, solid flag, IDs, original sign and supply flag. Then PATCH_TEST.",
+          "microsteps": [
+            "CREATE_BRANCH",
+            "SCOPE_READ",
+            "PATCH_SOURCE",
+            "PATCH_TEST",
+            "CI_CONFIG",
+            "OPEN_DRAFT_PR",
+            "CI_REVIEW",
+            "READY_PR",
+            "ENQUEUE",
+            "MERGE",
+            "RELEASE_VERIFY",
+            "NEXT_TICKET"
+          ],
+          "last_task": "Graphics Integration",
+          "branch_receipt": {
+            "branch": "automation/v4-graphics-005",
+            "sha": "939245f62ea3788c7d96f75bb2dfa347d395e598",
+            "comparison": "identical"
+          },
+          "patch_receipt": {
+            "commit_sha": "242f8991177c26a48e5c1fe378059e9fcdcaf342",
+            "content_sha": "e9cdee28db394126c8056fcbf4b9d42731b70394"
+          },
+          "test_receipt": {
+            "commit_sha": "4d14cc3c823ac7d7ce0458d2f368b2b2577dcf85",
+            "content_sha": "3f20ca9b82f8c371c76ec2db83d418289cc5d38a"
+          },
+          "browser_test_receipt": {
+            "commit_sha": "c3891221dac05eddab99f5ccf6014c068e9f435d",
+            "content_sha": "631e5064e81a7cc0b41648c2262d5dd3faade450"
+          },
+          "pr_receipt": {
+            "number": 285,
+            "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
+            "draft": true,
+            "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/285"
+          },
+          "ci_receipt": {
+            "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
+            "pr": 285,
+            "regular": {
+              "run": 53072892963,
+              "job": 164344281443,
+              "conclusion": "success",
+              "pass": 1285,
+              "fail": 0,
+              "todo": 3,
+              "regression": 958
+            },
+            "offline": {
+              "run": 53072892923,
+              "job": 164344281532,
+              "conclusion": "success"
+            },
+            "artifact": 18373334885,
+            "artifact_sha256": "08810308f5043d0bb81f36d85302f499d9c3597f68ed8c7d3c9c026da9aa5206",
+            "visual": "PASS",
+            "canvasDifferential": {
+              "count": 5587,
+              "bounds": [
+                370,
+                271,
+                520,
+                307
+              ]
+            },
+            "webglDifferential": {
+              "count": 8366,
+              "bounds": [
+                353,
+                262,
+                537,
+                307
+              ]
+            },
+            "inspection": "Downloaded exact-head ZIP, verified SHA256, inspected four actual 891x411 PNGs. Independent recomputation exactly matches logged amber-specific counts/bounds. Within-renderer brown/amber comparison shows same lintel position and visible amber cue in both; WebGL darker under lighting. Close approach only, not full-route readability. Physical Android NOT_RUN.",
+            "verified_at": "2027-01-01T03:06:57.820Z"
+          },
+          "ready_receipt": {
+            "operation": "READY_PR",
+            "worker": "Physics Combat/20270101T031132Z/assist-285",
+            "pr": 285,
+            "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
+            "draft": false,
+            "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/285",
+            "regular_job": 164344281443,
+            "offline_job": 164344281532,
+            "visual_artifact": 18373334885,
+            "verified_at": "2027-01-01T03:12:16.360Z"
+          }
         }
-      },
-      "branch_receipt": {
-        "branch": "automation/v4-graphics-005",
-        "sha": "939245f62ea3788c7d96f75bb2dfa347d395e598",
-        "comparison": "identical"
-      },
-      "patch_receipt": {
-        "commit_sha": "242f8991177c26a48e5c1fe378059e9fcdcaf342",
-        "content_sha": "e9cdee28db394126c8056fcbf4b9d42731b70394"
-      },
-      "test_receipt": {
-        "commit_sha": "4d14cc3c823ac7d7ce0458d2f368b2b2577dcf85",
-        "content_sha": "3f20ca9b82f8c371c76ec2db83d418289cc5d38a"
-      },
-      "browser_test_receipt": {
-        "commit_sha": "c3891221dac05eddab99f5ccf6014c068e9f435d",
-        "content_sha": "631e5064e81a7cc0b41648c2262d5dd3faade450"
-      },
-      "pr_receipt": {
-        "number": 285,
-        "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
-        "draft": true,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/285"
-      },
-      "ci_receipt": {
-        "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
-        "pr": 285,
-        "regular": {
-          "run": 53072892963,
-          "job": 164344281443,
-          "conclusion": "success",
-          "pass": 1285,
-          "fail": 0,
-          "todo": 3,
-          "regression": 958
-        },
-        "offline": {
-          "run": 53072892923,
-          "job": 164344281532,
-          "conclusion": "success"
-        },
-        "artifact": 18373334885,
-        "artifact_sha256": "08810308f5043d0bb81f36d85302f499d9c3597f68ed8c7d3c9c026da9aa5206",
-        "visual": "PASS",
-        "canvasDifferential": {
-          "count": 5587,
-          "bounds": [
-            370,
-            271,
-            520,
-            307
-          ]
-        },
-        "webglDifferential": {
-          "count": 8366,
-          "bounds": [
-            353,
-            262,
-            537,
-            307
-          ]
-        },
-        "inspection": "Downloaded exact-head ZIP, verified SHA256, inspected four actual 891x411 PNGs. Independent recomputation exactly matches logged amber-specific counts/bounds. Within-renderer brown/amber comparison shows same lintel position and visible amber cue in both; WebGL darker under lighting. Close approach only, not full-route readability. Physical Android NOT_RUN.",
-        "verified_at": "2027-01-01T03:06:57.820Z"
-      },
-      "ready_receipt": {
-        "operation": "READY_PR",
-        "worker": "Physics Combat/20270101T031132Z/assist-285",
-        "pr": 285,
-        "head": "c3891221dac05eddab99f5ccf6014c068e9f435d",
-        "draft": false,
-        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/285",
-        "regular_job": 164344281443,
-        "offline_job": 164344281532,
-        "visual_artifact": 18373334885,
-        "verified_at": "2027-01-01T03:12:16.360Z"
       }
     },
     "physics": {
