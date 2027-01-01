@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 450,
+  "revision": 451,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -11,21 +11,18 @@
     "graphics": {
       "ticket": "MC-V4-GRAPHICS-005",
       "goal": "Improve starter lodge doorway recognition from the roadside approach with a shared-renderer material-only change.",
-      "stage": "PATCH_SOURCE",
-      "step": "PATCH_SOURCE",
+      "stage": "PATCH_TEST",
+      "step": "PATCH_TEST",
       "base": "939245f62ea3788c7d96f75bb2dfa347d395e598",
       "branch": "automation/v4-graphics-005",
-      "head": "939245f62ea3788c7d96f75bb2dfa347d395e598",
+      "head": "242f8991177c26a48e5c1fe378059e9fcdcaf342",
       "pr": null,
       "paths": [
         "city-voxel-world.js",
         "scripts/city-voxel-world.test.mjs",
         "scripts/city-offline-browser-acceptance.mjs"
       ],
-      "lease": {
-        "owner": "Graphics Integration/20270101T000206Z",
-        "expires_at": "2027-01-01T00:08:21.207Z"
-      },
+      "lease": null,
       "evidence": [
         "MC-RELAY-003 archived; PR #264 remains open and unmerged, excluded from active relay. Required policy endpoint returned HTTP 403; Pages PASS recorded.",
         "MC-RELAY-004 scope: improve existing non-solid supply flag color only (amber to distinct bright cyan, e.g. [.20,.85,.95]) in city-voxel-world.js; add focused assertions in scripts/city-voxel-world.test.mjs. Base eaaa4dfb6cff556c7e2a29184ccdda01c51155f2. Existing flag is 4 x 2.8 x .22 at supplies.x+1.6, y+7, z+1.1; both WebGL chunk mesh and Canvas projected silhouettes consume shared part.color. Preserve all coordinates, dimensions, IDs, solid flags, other parts, pickup and saves. Test multiple seeds: exact flag color and geometry, non-solid, chunk fragments retain color, deterministic replay; browser both backends same seed/player-eye capture toward supply flag, visible cyan cue and unchanged pickup/movement/reload. Screenshots and budgets NOT_RUN. #264 only AGENTS.md, disjoint; no other open PR returned. Next consumer CREATE_BRANCH.",
@@ -64,12 +61,13 @@
         "{\"operation\":\"RELEASE_VERIFY\",\"pr\":267,\"head\":\"419bf6095dcb539aedbada0b444af835bd8940eb\",\"merge_sha\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"release\":{\"sha\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"pages\":\"PASS\",\"offline\":\"PASS\",\"physicalAndroid\":\"NOT_RUN\",\"runs\":[{\"id\":53056466560,\"job\":164290847145,\"conclusion\":\"success\",\"deploy\":\"success\",\"chromium\":\"success\"},{\"id\":53056466636,\"job\":164290847036,\"conclusion\":\"success\",\"chromium\":\"success\"}],\"verified_at\":\"2026-12-31T23:47:11.244Z\"},\"worker\":\"Sandbox Combat/release-267/20261231T234618Z\"}",
         "{\"operation\":\"METRIC_RECONCILIATION\",\"previous\":10,\"corrected\":15,\"reason\":\"Five legacy archived verified releases retain RELEASE_VERIFY stage labels\",\"prs\":[268,269,270,271,272,273,274,275,276,277,278,280,282,281,267],\"at\":\"2026-12-31T23:47:37.836Z\"}",
         "{\"operation\":\"NEXT_TICKET\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"base\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"paths\":[\"city-voxel-world.js\",\"scripts/city-voxel-world.test.mjs\",\"scripts/city-offline-browser-acceptance.mjs\"],\"checked_open_prs\":[283,279,264],\"source_anchor\":\"city-voxel-world.js:99 lodge(0,3,9,1,2,3,lodgeWall);\",\"released_path\":\".github/workflows/offline-browser-acceptance.yml\",\"handoff\":\"Physics may reserve released workflow path after its own overlap checks; no physics lane mutation.\",\"worker\":\"Graphics Integration/20270101T000206Z\"}",
-        "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-graphics-005\",\"head\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"reconciled\":true,\"compare\":\"identical\",\"worker\":\"Graphics Integration/20270101T000206Z\",\"prior_verification_error\":\"HTTP 400 encoded branch fetch path\"}"
+        "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-graphics-005\",\"head\":\"939245f62ea3788c7d96f75bb2dfa347d395e598\",\"reconciled\":true,\"compare\":\"identical\",\"worker\":\"Graphics Integration/20270101T000206Z\",\"prior_verification_error\":\"HTTP 400 encoded branch fetch path\"}",
+        "{\"operation\":\"PATCH_SOURCE\",\"ticket\":\"MC-V4-GRAPHICS-005\",\"path\":\"city-voxel-world.js\",\"commit_sha\":\"242f8991177c26a48e5c1fe378059e9fcdcaf342\",\"content_sha\":\"e9cdee28db394126c8056fcbf4b9d42731b70394\",\"readback\":\"PASS\",\"runtime_lines_added\":1,\"runtime_lines_deleted\":1,\"runtime_net_bytes\":-4,\"local\":\"NOT_RUN\",\"visual\":\"NOT_RUN\",\"worker\":\"Graphics Integration/20270101T000206Z\"}"
       ],
       "checks": {
         "scope": "PASS",
         "branch": "PASS",
-        "source": "NOT_RUN",
+        "source": "PASS",
         "local": "NOT_RUN",
         "regular": "NOT_RUN",
         "offline": "NOT_RUN",
@@ -80,7 +78,7 @@
         "merge": "NOT_RUN",
         "release": "NOT_RUN"
       },
-      "next": "PATCH_SOURCE: change only existing west lodge doorway lintel material in city-voxel-world.js from lodgeWall to amber at lodge(0,3,9,1,2,3,lodgeWall); preserve dimensions, solid flag, IDs, original sign and supply flag. Then PATCH_TEST.",
+      "next": "PATCH_TEST: extend scripts/city-voxel-world.test.mjs with seeded exact west lodge lintel amber material, unchanged solid geometry and stable chunk fragment IDs; assert other lodge wall and cyan supply flag unchanged. Then add matched west-approach browser captures in reserved offline script.",
       "acceptance": "Exact geometry and solid collision unchanged across seeds; lintel uses existing amber palette; other lodge walls and cyan flag unchanged; same-pose Canvas/WebGL actual before/after west approach captures using disposable offline cache control; distinguish the lintel region, no cue acceptance without image content; regular and offline exact-head CI, original pickup/build/craft/reload, physical Android NOT_RUN unless tested.",
       "history": [
         {
@@ -257,6 +255,10 @@
         "branch": "automation/v4-graphics-005",
         "sha": "939245f62ea3788c7d96f75bb2dfa347d395e598",
         "comparison": "identical"
+      },
+      "patch_receipt": {
+        "commit_sha": "242f8991177c26a48e5c1fe378059e9fcdcaf342",
+        "content_sha": "e9cdee28db394126c8056fcbf4b9d42731b70394"
       }
     },
     "physics": {
