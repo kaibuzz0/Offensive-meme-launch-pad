@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "protocol": "ESCAPE V11.1 RELAY V4.7 — DETERMINISTIC EXECUTION + VERIFIED HANDOFF",
-  "revision": 478,
+  "revision": 479,
   "mode": "parallel_feature_lanes_serial_integration",
   "last_task": "user-authorized V4.7 configuration update",
   "next": "World #274 first queued integration, physics #275 READY_PR, graphics exact fixture patch, sandbox 004 CREATE_BRANCH. QA priority release/eligible merge then executable readiness and code operations.",
@@ -1344,21 +1344,18 @@
     "world": {
       "ticket": "MC-V4-WORLD-004",
       "goal": "Expose read-only placement availability in existing visible terrain HUD, using released controller and canonical road site.",
-      "stage": "OPEN_DRAFT_PR",
-      "step": "OPEN_DRAFT_PR",
-      "next": "OPEN_DRAFT_PR: open scoped World 004 draft for construction HUD and four-state reversible browser regression; require regular and offline exact-head CI.",
+      "stage": "CI_REVIEW",
+      "step": "CI_REVIEW",
+      "next": "CI_REVIEW: verify exact-head regular and offline jobs, rendered construction HUD four-state acceptance log and durable record preservation; repair failures before readiness.",
       "branch": "automation/v4-world-004",
       "base": "eaa73676f11c382d3532a2c174f2119286d92a14",
       "head": "4c87602e8a6912a7311613c4dbf1e27d29fbff92",
-      "pr": null,
+      "pr": 284,
       "paths": [
         "city-terrain-mode.js",
         "scripts/city-terrain-browser-smoke.mjs"
       ],
-      "lease": {
-        "owner": "sandbox-combat-world-assist-draft-run11",
-        "expires_at": "2027-01-01T01:56:23.568Z"
-      },
+      "lease": null,
       "history": [
         {
           "ticket": "MC-V4-WORLD-001",
@@ -1915,7 +1912,8 @@
         "{\"operation\":\"CREATE_BRANCH\",\"branch\":\"automation/v4-world-004\",\"base\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"head\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"verification\":\"compare identical; zero ahead/behind\",\"worker\":\"living-world-relay-run11\"}",
         "{\"operation\":\"SCOPE_READ\",\"head\":\"eaa73676f11c382d3532a2c174f2119286d92a14\",\"controller_blob\":\"a2675c1eb2408ddb76830964e99d8a8b50577fd6\",\"terrain_blob\":\"9521f146638f50f25d089f3450cdd51262351678\",\"browser_blob\":\"745ad5f3425023ebc738a2e0f17ff33587906225\",\"anchors\":[\"city-terrain-mode.js:318-326,479-483,630\",\"city-voxel-world.js:79,114\",\"scripts/city-road-building.test.mjs:16,382-413\",\"scripts/city-terrain-browser-smoke.mjs:303-338\"],\"dependency_pr\":282,\"issue_comment\":8270326801,\"site\":\"voxel.gateRoad.supplies; canonical candidate inferred from cache-radius regression, no existing placement caller\",\"sandbox_ack\":\"NOT_RUN\",\"scope\":\"PASS\",\"local\":\"NOT_RUN\"}",
         "{\"operation\":\"PATCH_SOURCE\",\"path\":\"city-terrain-mode.js\",\"commit\":\"b6cbe5a11e42ca0caaef086f58322c8d60007116\",\"blob\":\"93d0bcc73c75a098063a0ac65e49f54a335dfb99\",\"additions\":6,\"deletions\":1,\"net_bytes\":595,\"readback\":\"PASS\",\"recovery\":\"Source write succeeded; TextEncoder was unavailable during receipt serialization; reconciled exact full-file expected diff and actual parent, branch and blob\",\"behavior\":\"Read-only construction eligibility reason in existing 3D status; no placement action or save writes\",\"site\":\"roadside supplies candidate; sandbox acknowledgement pending\",\"local\":\"NOT_RUN\"}",
-        "{\"operation\":\"PATCH_TEST\",\"worker\":\"sandbox-combat-world-assist-run11\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"commit_sha\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"content_sha\":\"f652afa4c1295cc15bb4835cb4bf4bc3c1b30bc2\",\"added_lines\":45,\"added_bytes\":3620,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}"
+        "{\"operation\":\"PATCH_TEST\",\"worker\":\"sandbox-combat-world-assist-run11\",\"path\":\"scripts/city-terrain-browser-smoke.mjs\",\"commit_sha\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"content_sha\":\"f652afa4c1295cc15bb4835cb4bf4bc3c1b30bc2\",\"added_lines\":45,\"added_bytes\":3620,\"local\":\"NOT_RUN\",\"readback\":\"PASS\"}",
+        "{\"operation\":\"OPEN_DRAFT_PR\",\"worker\":\"sandbox-combat-world-assist-draft-run11\",\"number\":284,\"head_sha\":\"4c87602e8a6912a7311613c4dbf1e27d29fbff92\",\"draft\":true,\"url\":\"https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/284\",\"ci\":\"NOT_RUN\",\"readback\":\"PASS\"}"
       ],
       "after_branch": "SCOPE_READ: confirm canonical placement site contract and coordinate sandbox handoff; then PATCH_SOURCE visible status only, followed by reversible browser fixtures.",
       "last_task": "Living World",
@@ -1934,6 +1932,16 @@
         "added_lines": 45,
         "added_bytes": 3620,
         "local": "NOT_RUN",
+        "readback": "PASS"
+      },
+      "pr_receipt": {
+        "operation": "OPEN_DRAFT_PR",
+        "worker": "sandbox-combat-world-assist-draft-run11",
+        "number": 284,
+        "head_sha": "4c87602e8a6912a7311613c4dbf1e27d29fbff92",
+        "draft": true,
+        "url": "https://github.com/kaibuzz0/Offensive-meme-launch-pad/pull/284",
+        "ci": "NOT_RUN",
         "readback": "PASS"
       }
     },
